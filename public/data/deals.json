@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-24T16:32:38.621Z",
+ "generatedAt": "2026-12-24T18:24:38.600Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-24T16:32:38.621Z"
+   "updatedAt": "2026-12-24T18:24:38.600Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-24T16:32:38.621Z"
+   "updatedAt": "2026-12-24T18:24:38.600Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-24T16:32:38.621Z"
+   "updatedAt": "2026-12-24T18:24:38.600Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-24T16:32:38.621Z"
+   "updatedAt": "2026-12-24T18:24:38.600Z"
   }
  ],
  "deals": [
@@ -148,20 +148,6 @@
    "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b0a0de4276dc.jpg",
    "endsAt": "2026-12-31T23:59:00.000Z"
-  },
-  {
-   "id": "cheapshark:h431UOKCN2yyjeAtPqvMPMNOKjmHSXiQsp9PE%2BtEr9Q%3D",
-   "source": "cheapshark",
-   "title": "Fortune Seller",
-   "store": "Epic Games Store",
-   "category": "Gaming",
-   "price": 0,
-   "oldPrice": 6.99,
-   "currency": "USD",
-   "discount": 100,
-   "url": "https://www.cheapshark.com/redirect?dealID=h431UOKCN2yyjeAtPqvMPMNOKjmHSXiQsp9PE%2BtEr9Q%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3874000/1be265ee6432da0e950fe26a7d09e3427b5b8f0b/capsule_231x87.jpg?t=1797935172",
-   "endsAt": null
   },
   {
    "id": "gamerpower:3886",
@@ -1070,7 +1056,7 @@
    "currency": "USD",
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1572270/capsule_231x87.jpg?t=1678492398",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4312850/debd684f836f828c88ac9b9997cc619a16350181/capsule_231x87.jpg?t=1796970338",
    "endsAt": null
   },
   {
@@ -2768,6 +2754,20 @@
    "endsAt": null
   },
   {
+   "id": "cheapshark:kXiQ%2BndEXwllXt%2BofckXr6A9fme6hcPZsOOmlf%2FVhC0%3D",
+   "source": "cheapshark",
+   "title": "Eiyuden Chronicle: Hundred Heroes - Digital Deluxe Edition",
+   "store": "WinGameStore",
+   "category": "Gaming",
+   "price": 16.79,
+   "oldPrice": 79.99,
+   "currency": "USD",
+   "discount": 79,
+   "url": "https://www.cheapshark.com/redirect?dealID=kXiQ%2BndEXwllXt%2BofckXr6A9fme6hcPZsOOmlf%2FVhC0%3D",
+   "image": "https://sttc.gamersgate.com/images/product/eiyuden-chronicle-hundred-heroes-digital-deluxe-edition/cover-180-66b3d8.jpg",
+   "endsAt": null
+  },
+  {
    "id": "cheapshark:aymbLiXk9HqRzVGZS%2B2cilmOHdlPAnRyWpf6%2FrdJM%2Bg%3D",
    "source": "cheapshark",
    "title": "Disco Elysium - The Final Cut",
@@ -2807,20 +2807,6 @@
    "discount": 70,
    "url": "https://store.steampowered.com/app/1091500/",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
-   "endsAt": "2027-01-04T18:00:00.000Z"
-  },
-  {
-   "id": "steam:3768760",
-   "source": "steam",
-   "title": "007 First Light",
-   "store": "Steam",
-   "category": "Gaming",
-   "price": 34.99,
-   "oldPrice": 69.99,
-   "currency": "USD",
-   "discount": 50,
-   "url": "https://store.steampowered.com/app/3768760/",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
    "endsAt": "2027-01-04T18:00:00.000Z"
   }
  ]
