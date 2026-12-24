@@ -1,28 +1,42 @@
 {
- "generatedAt": "2026-12-24T16:24:22.957Z",
+ "generatedAt": "2026-12-24T16:32:38.621Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-24T16:24:22.957Z"
+   "updatedAt": "2026-12-24T16:32:38.621Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-24T16:24:22.957Z"
+   "updatedAt": "2026-12-24T16:32:38.621Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-24T16:24:22.957Z"
+   "updatedAt": "2026-12-24T16:32:38.621Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-24T16:24:22.957Z"
+   "updatedAt": "2026-12-24T16:32:38.621Z"
   }
  ],
  "deals": [
+  {
+   "id": "gamerpower:3908",
+   "source": "gamerpower",
+   "title": "Sea of Stars: Sunset Edition",
+   "store": "Epic Games Store",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 34.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/sea-of-stars-sunset-edition-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6b2d42b0af04d.jpg",
+   "endsAt": "2026-12-25T23:59:00.000Z"
+  },
   {
    "id": "gamerpower:3331",
    "source": "gamerpower",
@@ -80,6 +94,20 @@
    "endsAt": null
   },
   {
+   "id": "gamerpower:3909",
+   "source": "gamerpower",
+   "title": "Calico (Mobile)",
+   "store": "GamerPower",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 11.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6b2d4400c38b7.jpg",
+   "endsAt": "2026-12-31T23:59:00.000Z"
+  },
+  {
    "id": "gamerpower:3716",
    "source": "gamerpower",
    "title": "Dwarven Realms",
@@ -92,20 +120,6 @@
    "url": "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6a59119a8eb8d.jpg",
    "endsAt": null
-  },
-  {
-   "id": "gamerpower:3907",
-   "source": "gamerpower",
-   "title": "Fortune Seller",
-   "store": "Epic Games Store",
-   "category": "Gaming",
-   "price": 0,
-   "oldPrice": 6.99,
-   "currency": "USD",
-   "discount": 100,
-   "url": "https://www.gamerpower.com/open/fortune-seller-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1/6b2bf0e2338ad.jpg",
-   "endsAt": "2026-12-24T23:59:00.000Z"
   },
   {
    "id": "gamerpower:3887",
@@ -136,18 +150,18 @@
    "endsAt": "2026-12-31T23:59:00.000Z"
   },
   {
-   "id": "gamerpower:3889",
-   "source": "gamerpower",
-   "title": "The Dark Meadow (Mobile)",
-   "store": "GamerPower",
+   "id": "cheapshark:h431UOKCN2yyjeAtPqvMPMNOKjmHSXiQsp9PE%2BtEr9Q%3D",
+   "source": "cheapshark",
+   "title": "Fortune Seller",
+   "store": "Epic Games Store",
    "category": "Gaming",
    "price": 0,
-   "oldPrice": 5.99,
+   "oldPrice": 6.99,
    "currency": "USD",
    "discount": 100,
-   "url": "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway",
-   "image": "https://www.gamerpower.com/offers/1/6b24205b9fe591.jpg",
-   "endsAt": "2026-12-24T23:59:00.000Z"
+   "url": "https://www.cheapshark.com/redirect?dealID=h431UOKCN2yyjeAtPqvMPMNOKjmHSXiQsp9PE%2BtEr9Q%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3874000/1be265ee6432da0e950fe26a7d09e3427b5b8f0b/capsule_231x87.jpg?t=1797935172",
+   "endsAt": null
   },
   {
    "id": "gamerpower:3886",
@@ -2751,20 +2765,6 @@
    "discount": 79,
    "url": "https://www.cheapshark.com/redirect?dealID=DbCLoFftyFNLwCYV2Kf2svpu3YBQf%2FgZ3HZrg9SAh%2Bw%3D",
    "image": "https://sttc.gamersgate.com/images/product/il-2-sturmovik-tank-crew-clash-at-prokhorovka/cover-180-4ada10.jpg",
-   "endsAt": null
-  },
-  {
-   "id": "cheapshark:kXiQ%2BndEXwllXt%2BofckXr6A9fme6hcPZsOOmlf%2FVhC0%3D",
-   "source": "cheapshark",
-   "title": "Eiyuden Chronicle: Hundred Heroes - Digital Deluxe Edition",
-   "store": "WinGameStore",
-   "category": "Gaming",
-   "price": 16.79,
-   "oldPrice": 79.99,
-   "currency": "USD",
-   "discount": 79,
-   "url": "https://www.cheapshark.com/redirect?dealID=kXiQ%2BndEXwllXt%2BofckXr6A9fme6hcPZsOOmlf%2FVhC0%3D",
-   "image": "https://sttc.gamersgate.com/images/product/eiyuden-chronicle-hundred-heroes-digital-deluxe-edition/cover-180-66b3d8.jpg",
    "endsAt": null
   },
   {
