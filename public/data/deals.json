@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-24T20:13:51.403Z",
+ "generatedAt": "2026-12-24T20:22:58.758Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-24T20:13:51.403Z"
+   "updatedAt": "2026-12-24T20:22:58.758Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-24T20:13:51.403Z"
+   "updatedAt": "2026-12-24T20:22:58.758Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-24T20:13:51.403Z"
+   "updatedAt": "2026-12-24T20:22:58.758Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-24T20:13:51.403Z"
+   "updatedAt": "2026-12-24T20:22:58.758Z"
   }
  ],
  "deals": [
@@ -2171,6 +2171,7 @@
    "endsAt": null,
    "rating": 92,
    "reviews": 59012,
+   "appId": 632470,
    "genres": [
     "rpg"
    ]
@@ -2190,6 +2191,7 @@
    "endsAt": null,
    "rating": 86,
    "reviews": 12089,
+   "appId": 373420,
    "genres": [
     "adventure",
     "indie",
@@ -2232,6 +2234,7 @@
    "endsAt": null,
    "rating": 99,
    "reviews": 3582,
+   "appId": 1307580,
    "genres": [
     "adventure",
     "casual",
@@ -2270,6 +2273,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 66495,
+   "appId": 433340,
    "genres": [
     "action",
     "adventure",
@@ -2292,6 +2296,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 16317,
+   "appId": 1082430,
    "genres": [
     "adventure",
     "indie"
@@ -4122,6 +4127,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 175843,
+   "appId": 620,
    "genres": [
     "action",
     "adventure"
@@ -4142,6 +4148,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 85845,
+   "appId": 400,
    "genres": [
     "action"
    ]
@@ -4161,6 +4168,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 5105,
+   "appId": 337340,
    "genres": [
     "adventure",
     "indie",
@@ -4324,7 +4332,8 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898244,
+   "reviews": 898264,
+   "appId": 1174180,
    "genres": [
     "action",
     "adventure"
@@ -4345,6 +4354,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 62216,
+   "appId": 546560,
    "genres": [
     "action",
     "adventure"
@@ -4365,6 +4375,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 143994,
+   "appId": 1145360,
    "genres": [
     "action",
     "indie",
@@ -4473,6 +4484,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 12207,
+   "appId": 1424330,
    "genres": [
     "casual",
     "indie",
@@ -4515,6 +4527,7 @@
    "endsAt": null,
    "rating": 99,
    "reviews": 1418,
+   "appId": 2166050,
    "genres": [
     "action",
     "adventure",
@@ -4538,6 +4551,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 9172,
+   "appId": 1361320,
    "genres": [
     "adventure"
    ]
@@ -4557,6 +4571,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 9129,
+   "appId": 264200,
    "genres": [
     "action",
     "casual",
@@ -4746,7 +4761,8 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 929666,
+   "reviews": 929683,
+   "appId": 1091500,
    "genres": [
     "rpg"
    ]
@@ -4808,6 +4824,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 3054,
+   "appId": 1644940,
    "genres": [
     "adventure",
     "casual",
@@ -4829,6 +4846,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 7220,
+   "appId": 1059990,
    "genres": [
     "casual",
     "indie"
@@ -4912,6 +4930,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 8735,
+   "appId": 597220,
    "genres": [
     "adventure",
     "indie",
@@ -4975,6 +4994,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 8175,
+   "appId": 341800,
    "genres": [
     "indie"
    ]
@@ -5015,6 +5035,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 85800,
+   "appId": 508440,
    "genres": [
     "indie",
     "simulation",
@@ -5078,6 +5099,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 12863,
+   "appId": 1533420,
    "genres": [
     "action",
     "adventure",
@@ -5180,6 +5202,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 41492,
+   "appId": 1089980,
    "genres": [
     "adventure",
     "casual",
@@ -5222,6 +5245,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 33539,
+   "appId": 420530,
    "genres": [
     "adventure",
     "casual",
@@ -5243,6 +5267,7 @@
    "endsAt": null,
    "rating": 99,
    "reviews": 2109,
+   "appId": 1969080,
    "genres": [
     "casual"
    ]
@@ -5344,6 +5369,7 @@
    "endsAt": null,
    "rating": 99,
    "reviews": 512,
+   "appId": 1747050,
    "genres": [
     "adventure",
     "indie"
@@ -5364,6 +5390,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 6682,
+   "appId": 1677770,
    "genres": [
     "adventure",
     "indie"
@@ -5424,6 +5451,7 @@
    "endsAt": null,
    "rating": 99,
    "reviews": 537,
+   "appId": 3309750,
    "genres": [
     "adventure",
     "indie"
@@ -5444,6 +5472,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 5160,
+   "appId": 3862670,
    "genres": [
     "action",
     "adventure"
@@ -5525,6 +5554,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 10488,
+   "appId": 1353230,
    "genres": [
     "action",
     "adventure",
@@ -5546,6 +5576,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 29453,
+   "appId": 253230,
    "genres": [
     "adventure",
     "indie"
@@ -5566,6 +5597,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 2878,
+   "appId": 432350,
    "genres": [
     "adventure",
     "rpg",
@@ -5587,6 +5619,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 45903,
+   "appId": 2231450,
    "genres": [
     "action",
     "indie"
@@ -5607,6 +5640,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 13834,
+   "appId": 1931770,
    "genres": [
     "adventure",
     "indie"
@@ -5707,6 +5741,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 4537,
+   "appId": 1201270,
    "genres": [
     "adventure",
     "indie"
@@ -5727,6 +5762,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 4072,
+   "appId": 1586800,
    "genres": [
     "action",
     "adventure",
@@ -5809,6 +5845,7 @@
    "endsAt": null,
    "rating": 99,
    "reviews": 669,
+   "appId": 2912430,
    "genres": [
     "action",
     "indie"
@@ -5829,6 +5866,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 2627,
+   "appId": 483980,
    "genres": [
     "adventure",
     "indie"
@@ -5849,6 +5887,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 3649,
+   "appId": 2088840,
    "genres": [
     "action"
    ]
@@ -5868,6 +5907,7 @@
    "endsAt": null,
    "rating": 99,
    "reviews": 2426,
+   "appId": 2070550,
    "genres": [
     "adventure",
     "casual"
@@ -5888,6 +5928,7 @@
    "endsAt": null,
    "rating": 98,
    "reviews": 6044,
+   "appId": 397740,
    "genres": [
     "indie",
     "rpg"
@@ -5927,6 +5968,7 @@
    "endsAt": null,
    "rating": 99,
    "reviews": 1550,
+   "appId": 3793580,
    "genres": [
     "adventure",
     "indie"
