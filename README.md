@@ -5,9 +5,17 @@ Collecte les promotions de jeux vidéo de 50% et plus, et les affiche sur un sit
 - `npm run update` : récupère les deals dans `public/data/deals.json`
 - `npm start` : ouvre le site sur http://localhost:3000
 - `npm test` : lance les tests
+- `npm run build` : prépare le site publié dans `dist/`
 
 Mise en ligne : pousser sur GitHub, puis Settings > Pages > Source : **GitHub Actions**.
 Le workflow `.github/workflows/update.yml` tourne deux fois par heure, car GitHub retarde ou saute parfois une exécution.
+
+## Mise à jour automatique
+
+Deux mécanismes se complètent :
+- l'horaire GitHub (deux fois par heure), que GitHub retarde ou saute parfois ;
+- le job `next` : après chaque mise à jour, il attend le délai de l'environnement `hourly`, puis lance la suivante.
+  Régler ce délai dans Settings > Environments > hourly > Wait timer : **45** minutes. Une exécution plus récente annule l'attente en cours.
 
 ## Ajouter un magasin
 

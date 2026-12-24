@@ -6,6 +6,7 @@
   "scripts": {
     "update": "node src/update.mjs",
     "test": "node --test",
+    "build": "node src/build.mjs",
     "start": "node src/serve.mjs"
   }
 }

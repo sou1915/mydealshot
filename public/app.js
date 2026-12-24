@@ -1,5 +1,5 @@
-import { groupDeals } from './group.js';
-import { NAMES, TEXT, detect, dateLocale, moneyLocale } from './i18n.js';
+import { groupDeals } from './group.js?v=__V__';
+import { NAMES, TEXT, detect, dateLocale, moneyLocale } from './i18n.js?v=__V__';
 const $ = (id) => document.getElementById(id), PAGE = 36, HOUR = 36e5, root = document.documentElement;
 let games = [], shown = PAGE, chip = 'all', stamp = null, failed = false;
 
@@ -119,4 +119,12 @@ for (const id of ['q', 'store', 'sort']) $(id).addEventListener('input', () => {
 $('filters').addEventListener('submit', (e) => e.preventDefault());
 $('more').onclick = () => { shown += PAGE; renderGrid(); };
 setLang(lang); root.classList.remove('wait');
-load(); setInterval(load, 10 * 60 * 1000);
+// GitHub lets browsers keep a page for ten minutes. When a newer version is out, reload once to get it.
+async function checkVersion() {
+  try {
+    const { version } = await (await fetch('version.json', { cache: 'no-store' })).json();
+    if (version === '__V__' || sessionStorage.version === version) return;
+    sessionStorage.version = version; location.reload();
+  } catch { /* offline, or storage refused: keep the page as it is */ }
+}
+load(); checkVersion(); setInterval(load, 10 * 60 * 1000);
