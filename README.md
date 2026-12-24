@@ -45,6 +45,12 @@ Une page de moins de 4 jeux reste en ligne, mais sort du plan du site et demande
 
 `public/google03cc51a739028369.html` prouve à Google Search Console que le site est à nous : ne pas le supprimer.
 
+## Logo et couleurs
+
+Violet et vert citron ; toutes les couleurs (clair et sombre) sont en haut de `public/style.css`, plus `theme-color` dans `index.html`, `app.js` et `src/pages.mjs`.
+`logo.svg` (en-tête), `icon.svg` (onglet), `shooter.svg` (le joueur et la cible), `preview.png` (1200 x 630, image des liens partagés).
+Si `preview.png` change, lui donner un nouveau nom : Discord et WhatsApp gardent l'ancienne en mémoire.
+
 ## Publicités
 
 Trois emplacements carrés au maximum, dans `public/ads.json`. Une liste vide `[]` n'affiche rien.

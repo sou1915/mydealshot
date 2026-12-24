@@ -139,7 +139,7 @@ const system = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
 function showTheme() {
   root.toggleAttribute('data-dark', isDark()); $('theme').setAttribute('aria-label', isDark() ? t.light : t.dark); $('theme').title = isDark() ? t.light : t.dark;
-  document.querySelector('meta[name=theme-color]').content = isDark() ? '#b80d24' : '#d9102b';
+  document.querySelector('meta[name=theme-color]').content = isDark() ? '#38209a' : '#5a34d6';
 }
 $('theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; save('theme', root.dataset.theme); showTheme(); };
 system.addEventListener('change', showTheme);

@@ -6,7 +6,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hreflang, renderPages, topicLinks } from './pages.mjs';
 const from = new URL('../public/', import.meta.url), to = new URL('../dist/', import.meta.url);
-const files = (await readdir(from)).filter((f) => /\.(html|js|css)$/.test(f)).sort();
+const files = (await readdir(from)).filter((f) => /\.(html|js|css|svg)$/.test(f)).sort();
 const text = Object.fromEntries(await Promise.all(files.map(async (f) => [f, await readFile(new URL(f, from), 'utf8')])));
 const version = createHash('sha256').update(JSON.stringify(text)).digest('hex').slice(0, 12);
 await rm(to, { recursive: true, force: true });

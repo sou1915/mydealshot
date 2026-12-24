@@ -73,7 +73,7 @@ function page(topic, lang, list, stamp, csp) {
   const name = topic ? topic.name[lang] : w.hub, heading = topic && !RULES[topic.key] ? `${name} ${w.deals}` : name;
   const text = facts(list, topic, lang, day), plain = text.join(' ').replace(/<\/?bdi>/g, '');
   const game = topic && list.find((d) => /steamstatic|gamerpower/.test(d.image ?? ''))?.image;
-  const image = game ? game.replace('capsule_231x87', 'header') : `${SITE}/share.png`; // shown when the link is shared
+  const image = game ? game.replace('capsule_231x87', 'header') : `${SITE}/preview.png`; // shown when the link is shared
   const updated = new Date(stamp).toLocaleString(dateLocale(lang), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: zone });
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
@@ -88,15 +88,15 @@ ${hreflang(topic)}
 <meta property="og:title" content="${esc(heading)}"><meta property="og:description" content="${plain}">
 <meta property="og:url" content="${SITE}${pathOf(topic, lang)}"><meta property="og:type" content="website"><meta property="og:site_name" content="MyDealShot">
 <meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#d9102b">
+<meta name="theme-color" content="#5a34d6">
 <script src="/first.js?v=__V__"></script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=__V__">
 </head>
 <body data-dark-label="${esc(t.dark)}" data-light-label="${esc(t.light)}">
 <header class="band hero short">
   <nav>
-    <a class="logo" href="/?lang=${lang}"><img src="/favicon.svg" alt="" width="32" height="32">MyDealShot</a>
+    <a class="logo" href="/?lang=${lang}"><img src="/logo.svg?v=__V__" alt="" width="43" height="42">MyDealShot</a>
     <label class="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span aria-hidden="true">${lang === 'ar' ? 'ع' : lang.toUpperCase()}</span><select id="lang" aria-label="${esc(t.language)}">${LANGS.map((l) => `<option value="${pathOf(topic, l)}" data-lang="${l}"${l === lang ? ' selected' : ''}>${NAMES[l]}</option>`).join('')}</select></label>
     <button class="ctl" id="theme" type="button" aria-label="${esc(t.dark)}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
   </nav>
