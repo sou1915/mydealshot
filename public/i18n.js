@@ -16,7 +16,10 @@ export function detect(timeZone = '', preferred = []) {
 }
 export const dateLocale = (lang, timeZone = '') => ({ fr: 'fr-FR', en: 'en-GB', es: 'es-ES',
   ar: /Casablanca|El_Aaiun/.test(timeZone) ? 'ar-MA-u-nu-latn' : 'ar-EG-u-nu-latn' })[lang]; // Morocco has its own month names
-export const moneyLocale = (lang) => ({ fr: 'fr-FR', es: 'es-ES' })[lang] ?? 'en-US';
+const moneyLocale = (lang) => ({ fr: 'fr-FR', es: 'es-ES' })[lang] ?? 'en-US';
+export const formatMoney = (lang, n, currency, digits = 2) => n === 0 ? TEXT[lang].free
+  : new Intl.NumberFormat(moneyLocale(lang), { style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: digits }).format(n);
+export const formatPercent = (lang, n) => new Intl.NumberFormat(moneyLocale(lang), { style: 'percent' }).format(-n / 100);
 
 const arGames = (n) => n === 1 ? 'لعبة واحدة' : n === 2 ? 'لعبتان' : n % 100 >= 3 && n % 100 <= 10 ? `${n} ألعاب` : `${n} لعبة`;
 

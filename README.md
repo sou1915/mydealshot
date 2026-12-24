@@ -21,6 +21,12 @@ Deux mécanismes se complètent :
 
 `data/genres.json` garde les genres trouvés sur Steam. Un jeu sans genre peut y être complété à la main (`"genres": ["action"]`).
 
+## Pages pour Google
+
+`src/pages.mjs` génère à chaque mise à jour une page HTML par sujet et par langue (`/fr/jeux-gratuits/`, `/en/rpg-games/`...),
+ainsi que `sitemap.xml` et `robots.txt`. Les sujets et leurs adresses sont dans `public/topics.js` : ne pas changer une adresse déjà publiée.
+Une page de moins de 4 jeux reste en ligne, mais sort du plan du site et demande à Google de ne pas l'indexer.
+
 ## Publicités
 
 Trois emplacements carrés au maximum, dans `public/ads.json`. Une liste vide `[]` n'affiche rien.

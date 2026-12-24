@@ -1,7 +1,10 @@
 // Copies public/ to dist/ and stamps every asset address with a hash of the site's code,
 // so a browser never mixes an old script or stylesheet with a new page.
 import { createHash } from 'node:crypto';
-import { cp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { hreflang, renderPages, topicLinks } from './pages.mjs';
 const from = new URL('../public/', import.meta.url), to = new URL('../dist/', import.meta.url);
 const files = (await readdir(from)).filter((f) => /\.(html|js|css)$/.test(f)).sort();
 const text = Object.fromEntries(await Promise.all(files.map(async (f) => [f, await readFile(new URL(f, from), 'utf8')])));
@@ -9,5 +12,15 @@ const version = createHash('sha256').update(JSON.stringify(text)).digest('hex').
 await rm(to, { recursive: true, force: true });
 await cp(from, to, { recursive: true });
 for (const f of files) await writeFile(new URL(f, to), text[f].replaceAll('__V__', version));
+const csp = text['index.html'].match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)[0];
+await writeFile(new URL('index.html', to), text['index.html'].replaceAll('__V__', version)
+  .replace('<!--HREFLANG-->', hreflang(null)).replace('<!--TOPICS-->', topicLinks('fr', null)));
+const pages = renderPages(JSON.parse(await readFile(new URL('data/deals.json', from), 'utf8')), csp);
+for (const [path, body] of pages) {
+  const file = fileURLToPath(new URL(path, to));
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, body.replaceAll('__V__', version));
+}
+console.log(`${pages.size - 2} topic pages`);
 await writeFile(new URL('version.json', to), JSON.stringify({ version }));
 console.log(`dist/ version ${version}`);

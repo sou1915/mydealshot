@@ -8,6 +8,8 @@ import * as steam from '../src/sources/steam.mjs';
 import * as epic from '../src/sources/epic.mjs';
 import * as gamerpower from '../src/sources/gamerpower.mjs';
 import { groupDeals } from '../public/group.js';
+import { renderPages } from '../src/pages.mjs';
+import { TOPICS } from '../public/topics.js';
 import { validAds, withAds } from '../public/ads.js';
 import { GENRES, addGenres, baseTitle, pick } from '../src/genres.mjs';
 import { NAMES, TEXT, detect } from '../public/i18n.js';
@@ -119,4 +121,15 @@ test('ads: three at most, safe links only, never at the end of a short list', ()
   assert.deepEqual(withAds(cards(6), ads), cards(6));
   assert.deepEqual(withAds(cards(7), ads), [0, 1, 2, 3, 4, 5, 'a', 6]);
   assert.equal(withAds(cards(72), ads).filter((x) => typeof x === 'string').length, 3);
+});
+test('topic pages: escaped text, unique titles, thin pages kept out of search', () => {
+  const g = (i, o) => ({ ...deal({ id: i, title: `Game ${i}`, price: 3, reviews: 900, rating: 90 + i }), genres: ['rpg'], ...o });
+  const deals = [g(1, { title: '<img src=x onerror=alert(1)> "A" & B' }), g(2), g(3), g(4), g(5, { genres: ['racing'], price: 30, title: 'Fast' })];
+  const files = renderPages({ generatedAt: new Date(now).toISOString(), deals }, '<meta>', now);
+  assert.equal(files.size, (TOPICS.length + 1) * 4 + 2);
+  const html = [...files].filter(([p]) => p.endsWith('.html')).map(([, h]) => h);
+  assert.ok(html.every((h) => !h.includes('<img src=x') && !/undefined|NaN|\[object/.test(h)));
+  const titles = html.map((h) => h.match(/<title>(.*?)<\/title>/)[1]); assert.equal(new Set(titles).size, titles.length);
+  assert.doesNotMatch(files.get('fr/jeux-rpg/index.html'), /noindex/); assert.match(files.get('fr/jeux-course/index.html'), /noindex/);
+  const map = files.get('sitemap.xml'); assert.ok(map.includes('/fr/jeux-rpg/</loc>')); assert.ok(!map.includes('/fr/jeux-course/</loc>'));
 });

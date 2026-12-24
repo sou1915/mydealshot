@@ -1,6 +1,7 @@
 import { groupDeals } from './group.js?v=__V__';
+import { TOPICS, pathOf } from './topics.js?v=__V__';
 import { validAds, withAds } from './ads.js?v=__V__';
-import { NAMES, TEXT, detect, dateLocale, moneyLocale } from './i18n.js?v=__V__';
+import { NAMES, TEXT, detect, dateLocale, formatMoney, formatPercent } from './i18n.js?v=__V__';
 const $ = (id) => document.getElementById(id), PAGE = 36, HOUR = 36e5, root = document.documentElement;
 let ads = [], games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, failed = false;
 
@@ -8,12 +9,13 @@ let ads = [], games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, 
 const saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-let lang = NAMES[saved('lang')] ? saved('lang') : detect(zone, navigator.languages), t = TEXT[lang];
+const asked = new URLSearchParams(location.search).get('lang'); // set by the links on the topic pages
+let lang = [asked, saved('lang')].find((l) => Object.hasOwn(NAMES, l ?? '')) ?? detect(zone, navigator.languages), t = TEXT[lang];
 
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null)); return e; };
 const ltr = (e) => { e.dir = 'ltr'; return e; }; // prices and percentages keep their order inside Arabic text
-const money = (n, currency, digits = 2) => n === 0 ? t.free : new Intl.NumberFormat(moneyLocale(lang), { style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: digits }).format(n);
-const percent = (n) => new Intl.NumberFormat(moneyLocale(lang), { style: 'percent' }).format(-n / 100);
+const money = (n, currency, digits) => formatMoney(lang, n, currency, digits);
+const percent = (n) => formatPercent(lang, n);
 const isolate = (s) => `\u2066${s}\u2069`;
 const day = (d, time) => new Date(d).toLocaleString(dateLocale(lang, zone), { day: 'numeric', month: 'long', ...(time && { hour: '2-digit', minute: '2-digit' }) });
 const link = (cls, d, ...kids) => { const a = el('a', cls, ...kids); a.href = d.url; a.target = '_blank'; a.rel = 'noopener nofollow'; return a; };
@@ -108,6 +110,7 @@ function setLang(next) {
   document.title = t.title; document.querySelector('meta[name=description]').content = t.description;
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
   $('q').placeholder = t.search;
+  $('topics').replaceChildren(...TOPICS.map((x) => { const a = el('a', '', x.name[lang]); a.href = pathOf(x, lang); return a; }));
   for (const [id, key] of [['q', 'search'], ['store', 'store'], ['sort', 'sort'], ['lang', 'language']]) $(id).setAttribute('aria-label', t[key]);
   $('lang').value = lang; $('langcode').textContent = lang === 'ar' ? 'ع' : lang.toUpperCase();
   $('chips').replaceChildren(...Object.entries(CHIPS).map(([k, [label]]) => {

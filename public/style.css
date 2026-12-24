@@ -68,6 +68,11 @@ footer{background:var(--deep);color:#fff;display:grid;gap:12px}footer p{max-widt
 /* Sections overlap like stacked sheets, so every edge is rounded. */
 .free,#promos,footer{border-radius:36px 36px 0 0;margin-top:-36px;position:relative}.hero,.free,#promos{padding-bottom:calc(36px + clamp(28px,4vw,56px))}#promos{background:var(--bg)}main,footer{position:relative}
 
+.short{padding-bottom:calc(36px + clamp(24px,3vw,40px))!important}.short h1{max-width:18ch}.facts{max-width:62ch;font-size:1.1rem}.when{margin-top:10px;font-size:.95rem}
+.pic .wide{object-fit:cover}a.reset{width:fit-content;text-decoration:none;display:flex;align-items:center}.also{margin-top:48px}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin:0}#topics{margin-top:44px}.topics a{display:flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:light-dark(#fdeaec,#3a1a20);font-weight:650;text-decoration:none}.topics a:hover{text-decoration:underline}
+.langs a{display:inline-block;padding:8px 14px 8px 0}
+
 @media(max-width:820px){.lead{grid-template-columns:minmax(0,1fr);gap:44px}#feature{min-height:0;margin-inline-end:10px}.hero{padding-bottom:84px}.hero::before{width:820px;top:auto;bottom:-300px;translate:0 0;inset-inline-end:-260px}}
 @media(max-width:560px){.jump{display:none}#filters{grid-template-columns:1fr 1fr}#q{grid-column:1/-1}select{padding-inline:14px 6px;font-size:.95rem}
 #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.card{padding:8px 8px 10px}.card>a{gap:7px}.card h3{font-size:1rem}.card .price{gap:6px;flex-wrap:wrap}.card .price b{font-size:1.3rem}.card .price s{font-size:.9rem}.tag{font-size:1.1rem;padding:7px 10px}.card .row{display:grid}.burst{width:88px;font-size:1.4rem;inset-inline-end:-6px}.burst,.burst::before,.burst::after{border-radius:22px}.big .info{padding-top:12px}}
