@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-24T18:24:38.600Z",
+ "generatedAt": "2026-12-24T18:56:01.550Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-24T18:24:38.600Z"
+   "updatedAt": "2026-12-24T18:56:01.550Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-24T18:24:38.600Z"
+   "updatedAt": "2026-12-24T18:56:01.550Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-24T18:24:38.600Z"
+   "updatedAt": "2026-12-24T18:56:01.550Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-24T18:24:38.600Z"
+   "updatedAt": "2026-12-24T18:56:01.550Z"
   }
  ],
  "deals": [
@@ -35,7 +35,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/sea-of-stars-sunset-edition-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b2d42b0af04d.jpg",
-   "endsAt": "2026-12-25T23:59:00.000Z"
+   "endsAt": "2026-12-25T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3331",
@@ -49,7 +51,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/last-room-pc-giveaway",
    "image": "https://www.gamerpower.com/offers/1/68f91bd81c328.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3328",
@@ -63,7 +67,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/best-plumber-pc-giveaway",
    "image": "https://www.gamerpower.com/offers/1/68f40b259de93.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3324",
@@ -77,7 +83,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/battle-ram-pc-giveaway",
    "image": "https://www.gamerpower.com/offers/1/68efabd65f913.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3446",
@@ -91,7 +99,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/gigabash-pc-giveaway",
    "image": "https://www.gamerpower.com/offers/1/69567c4ee0fa3.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3909",
@@ -105,7 +115,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b2d4400c38b7.jpg",
-   "endsAt": "2026-12-31T23:59:00.000Z"
+   "endsAt": "2026-12-31T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3716",
@@ -119,7 +131,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6a59119a8eb8d.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3887",
@@ -133,7 +147,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b21cfbee416f.jpg",
-   "endsAt": "2027-01-03T23:59:00.000Z"
+   "endsAt": "2027-01-03T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3861",
@@ -147,7 +163,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b0a0de4276dc.jpg",
-   "endsAt": "2026-12-31T23:59:00.000Z"
+   "endsAt": "2026-12-31T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3886",
@@ -161,7 +179,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/bunnyhop-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b207153c5fa5.jpg",
-   "endsAt": "2026-12-31T23:59:00.000Z"
+   "endsAt": "2026-12-31T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3877",
@@ -175,7 +195,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/pinlody-midnight-gold-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b1a077733ee3.jpg",
-   "endsAt": "2027-01-09T23:59:00.000Z"
+   "endsAt": "2027-01-09T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3876",
@@ -189,7 +211,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b1a056d75138.jpg",
-   "endsAt": "2027-01-09T23:59:00.000Z"
+   "endsAt": "2027-01-09T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3346",
@@ -203,7 +227,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/my-darkest-witch-pc-giveaway",
    "image": "https://www.gamerpower.com/offers/1/69061997da81d.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3340",
@@ -217,7 +243,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/ancient-evil-pc-giveaway",
    "image": "https://www.gamerpower.com/offers/1/69024dade7c16.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3316",
@@ -231,7 +259,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/leaper-pc-giveaway",
    "image": "https://www.gamerpower.com/offers/1/68e6513c31514.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:1482",
@@ -245,7 +275,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio",
    "image": "https://www.gamerpower.com/offers/1/626ffdf25e02f.jpg",
-   "endsAt": "2027-01-05T23:59:59.000Z"
+   "endsAt": "2027-01-05T23:59:59.000Z",
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:2204",
@@ -259,7 +291,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/dual-chroma-academy-carols-itch-io-giveaway",
    "image": "https://www.gamerpower.com/offers/1/63c6f67bb9c8b.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3251",
@@ -273,7 +307,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/sharknado-vr-rift-giveaway",
    "image": "https://www.gamerpower.com/offers/1/689aece93310e.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "gamerpower:3334",
@@ -287,7 +323,9 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/mysterious-house-pc-giveaway",
    "image": "https://www.gamerpower.com/offers/1/68fcca241e9d0.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:pL0ycMYPaE%2BwgqKKjSfUcEa3U1w8H9Zg6ao93asq7g0%3D",
@@ -301,7 +339,9 @@
    "discount": 96,
    "url": "https://www.cheapshark.com/redirect?dealID=pL0ycMYPaE%2BwgqKKjSfUcEa3U1w8H9Zg6ao93asq7g0%3D",
    "image": "https://images.greenmangaming.com/e1cdac10807b4dd78337834ab4ca1837/a21ed18dfb334b8481276f4d5a4a538b.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:p2AOvB6%2Fr6U%2BXzz3L2Lbna4ncaHDcU9vV%2BS6gPtMHuI%3D",
@@ -315,7 +355,9 @@
    "discount": 96,
    "url": "https://www.cheapshark.com/redirect?dealID=p2AOvB6%2Fr6U%2BXzz3L2Lbna4ncaHDcU9vV%2BS6gPtMHuI%3D",
    "image": "https://sttc.gamersgate.com/images/product/destiny-2-the-final-shape/cover-180-cccf3a.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:U2ne5odE6WKyoSROQN8D2OX2aRN8CJrxoFxZ%2BktLaHg%3D",
@@ -329,7 +371,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=U2ne5odE6WKyoSROQN8D2OX2aRN8CJrxoFxZ%2BktLaHg%3D",
    "image": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:7WwX02D7gjHZXVEQR%2BugfXXSpa%2BkIt17dNTq0RrSx%2BE%3D",
@@ -343,7 +387,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=7WwX02D7gjHZXVEQR%2BugfXXSpa%2BkIt17dNTq0RrSx%2BE%3D",
    "image": "https://images.greenmangaming.com/98fb0e76d36341cea0f0ca36ce9c08c6/f08e60d2766549d6b1e89e25444a00e8.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:qABXj1mN4Hqv9P83I6qar1%2F0SUMV3%2FUrlFOLRRQ3tS0%3D",
@@ -357,7 +403,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=qABXj1mN4Hqv9P83I6qar1%2F0SUMV3%2FUrlFOLRRQ3tS0%3D",
    "image": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Sq38R25AnlmmDRXdmA%2BFMmLJ4crjxNxmlVFh5xXBMpE%3D",
@@ -371,7 +419,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=Sq38R25AnlmmDRXdmA%2BFMmLJ4crjxNxmlVFh5xXBMpE%3D",
    "image": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:iirL%2BohewxhLZZSW7iig94q3r286K4MCAiVCYnSS%2FZg%3D",
@@ -385,7 +435,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=iirL%2BohewxhLZZSW7iig94q3r286K4MCAiVCYnSS%2FZg%3D",
    "image": "https://images.greenmangaming.com/98fb0e76d36341cea0f0ca36ce9c08c6/f08e60d2766549d6b1e89e25444a00e8.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:R5%2BjR4JAIKfsladpdimmTohNsOEZvvqE%2Fd1PVTV6eUQ%3D",
@@ -399,7 +451,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=R5%2BjR4JAIKfsladpdimmTohNsOEZvvqE%2Fd1PVTV6eUQ%3D",
    "image": "https://cdn2.unrealengine.com/egs-battlefield2042eliteedition-dice-editions-s2-1200x1600-ba446511ada9.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:nF9%2FdPXYPajMwowT9vhxtb%2BbzqK%2FsuFSBFt5snmLx24%3D",
@@ -413,7 +467,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=nF9%2FdPXYPajMwowT9vhxtb%2BbzqK%2FsuFSBFt5snmLx24%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 62,
+   "reviews": 7872
   },
   {
    "id": "cheapshark:m%2FsKq5YJtafrqXCHu2VvhFiT76qQsq8SFeS4CsVQzjg%3D",
@@ -427,7 +483,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=m%2FsKq5YJtafrqXCHu2VvhFiT76qQsq8SFeS4CsVQzjg%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 62,
+   "reviews": 7872
   },
   {
    "id": "cheapshark:cefZQLjvGKTOXshTaqdtyKvglsechNWY4drsxnQSGDc%3D",
@@ -441,7 +499,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=cefZQLjvGKTOXshTaqdtyKvglsechNWY4drsxnQSGDc%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 62,
+   "reviews": 7872
   },
   {
    "id": "cheapshark:3dl9bBL%2FTCGTKmcgIZK%2BoGiQwxhJnYZLOPbVtWzFy0U%3D",
@@ -455,7 +515,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=3dl9bBL%2FTCGTKmcgIZK%2BoGiQwxhJnYZLOPbVtWzFy0U%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 62,
+   "reviews": 7872
   },
   {
    "id": "cheapshark:ER%2FfOp0PmIbG%2BkoMMkNkd8JljZgzqnQqdZLU%2Bz1MekQ%3D",
@@ -469,7 +531,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=ER%2FfOp0PmIbG%2BkoMMkNkd8JljZgzqnQqdZLU%2Bz1MekQ%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 62,
+   "reviews": 7872
   },
   {
    "id": "cheapshark:oyadBOu1z6MVss1%2BMfCBqCSpNd8cUcuA9cl2j7PtgMc%3D",
@@ -483,7 +547,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=oyadBOu1z6MVss1%2BMfCBqCSpNd8cUcuA9cl2j7PtgMc%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 62,
+   "reviews": 7872
   },
   {
    "id": "cheapshark:GQYhHzOtQcCuICwD5sXBHG91ZHdsyxYRQbVgR%2Bs4Kbc%3D",
@@ -497,7 +563,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=GQYhHzOtQcCuICwD5sXBHG91ZHdsyxYRQbVgR%2Bs4Kbc%3D",
    "image": "https://cdn1.epicgames.com/spt-assets/f4241a8649244c5693450ebda42f935b/need-for-speed-heat-1lhdh.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:r5WMNvjeIMvCavj0Pe1YLAdiIdKLxN%2FdfvROJbUNLH4%3D",
@@ -511,7 +579,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=r5WMNvjeIMvCavj0Pe1YLAdiIdKLxN%2FdfvROJbUNLH4%3D",
    "image": "https://sttc.gamersgate.com/images/product/rims-ultimate-edition/cover-180-18e225.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Tp8gemBsqhKHEqPDDOz5JOjPlwucgGPN%2FcrwDnWT%2FGE%3D",
@@ -525,7 +595,9 @@
    "discount": 95,
    "url": "https://www.cheapshark.com/redirect?dealID=Tp8gemBsqhKHEqPDDOz5JOjPlwucgGPN%2FcrwDnWT%2FGE%3D",
    "image": "https://images.greenmangaming.com/e1cdac10807b4dd78337834ab4ca1837/a21ed18dfb334b8481276f4d5a4a538b.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:tgoizJLrmwbzR5Zj8j3F%2Fhc9TxYMIv7AtH31aRp6Li4%3D",
@@ -539,7 +611,9 @@
    "discount": 94,
    "url": "https://www.cheapshark.com/redirect?dealID=tgoizJLrmwbzR5Zj8j3F%2Fhc9TxYMIv7AtH31aRp6Li4%3D",
    "image": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:nElHdz4mfGHOefEMRTpTnrjE5pvPoQzCxzW%2BG51Wd1s%3D",
@@ -553,7 +627,9 @@
    "discount": 94,
    "url": "https://www.cheapshark.com/redirect?dealID=nElHdz4mfGHOefEMRTpTnrjE5pvPoQzCxzW%2BG51Wd1s%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 62,
+   "reviews": 7872
   },
   {
    "id": "cheapshark:2BbgxlaahYJ1j4WADvqNSikr42H%2FB8h8bo%2BNJ5In4Ic%3D",
@@ -567,7 +643,9 @@
    "discount": 94,
    "url": "https://www.cheapshark.com/redirect?dealID=2BbgxlaahYJ1j4WADvqNSikr42H%2FB8h8bo%2BNJ5In4Ic%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 62,
+   "reviews": 7872
   },
   {
    "id": "cheapshark:n6QCiG9FKdQSNO3qxF9g2yOdez8wpOkbnc%2FhrgVXTDw%3D",
@@ -581,7 +659,9 @@
    "discount": 93,
    "url": "https://www.cheapshark.com/redirect?dealID=n6QCiG9FKdQSNO3qxF9g2yOdez8wpOkbnc%2FhrgVXTDw%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418240/capsule_231x87.jpg?t=1789475696",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 94,
+   "reviews": 9131
   },
   {
    "id": "cheapshark:IlslsB6jzX5j8mU8JSHse3u1e2o7lT378z2aA9nryMg%3D",
@@ -595,7 +675,9 @@
    "discount": 92,
    "url": "https://www.cheapshark.com/redirect?dealID=IlslsB6jzX5j8mU8JSHse3u1e2o7lT378z2aA9nryMg%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-world-seeker-deluxe-edition/cover-180-75a5b1.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:XNLfSibt9B6d1uyUvuG17gpPsAuk0RUubajBDVGdXvY%3D",
@@ -609,7 +691,9 @@
    "discount": 92,
    "url": "https://www.cheapshark.com/redirect?dealID=XNLfSibt9B6d1uyUvuG17gpPsAuk0RUubajBDVGdXvY%3D",
    "image": "https://sttc.gamersgate.com/images/product/sniper-elite-4-deluxe-edition/cover-180-1ebfb1.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Bq2LLzlAGJK5DYlt2NV7xu14hAR%2Fbw%2FkIiACu1nXROE%3D",
@@ -623,7 +707,9 @@
    "discount": 92,
    "url": "https://www.cheapshark.com/redirect?dealID=Bq2LLzlAGJK5DYlt2NV7xu14hAR%2Fbw%2FkIiACu1nXROE%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-punch-man-a-hero-nobody-knows-deluxe-edition/cover-180-0c33a4.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:SjzaQRGDCsaSveuq4KA%2BGTb9D9DajsytAm9%2FoICBtg8%3D",
@@ -637,7 +723,9 @@
    "discount": 92,
    "url": "https://www.cheapshark.com/redirect?dealID=SjzaQRGDCsaSveuq4KA%2BGTb9D9DajsytAm9%2FoICBtg8%3D",
    "image": "https://sttc.gamersgate.com/images/product/strange-brigade-deluxe-edition/cover-180-0ff6d5.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:tbfhAnpKWgIw3AyPA%2BDmIaYpwSY8JzEReS2X69F3zo4%3D",
@@ -651,7 +739,9 @@
    "discount": 92,
    "url": "https://www.cheapshark.com/redirect?dealID=tbfhAnpKWgIw3AyPA%2BDmIaYpwSY8JzEReS2X69F3zo4%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 79,
+   "reviews": 13118
   },
   {
    "id": "cheapshark:Oj%2BUjaX6K4rH86mMlObqfYe8QX9a59H%2BdFrhGvKycZg%3D",
@@ -665,7 +755,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=Oj%2BUjaX6K4rH86mMlObqfYe8QX9a59H%2BdFrhGvKycZg%3D",
    "image": "https://images.greenmangaming.com/2c00020f66ba4b389d796a2aed7c998b/874f41163d094c3db81e08785f4a7190.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:AGqv%2BQJYPC9%2FwPZRz2tstMSFq3w%2Fu2Sco44wlnNPpC4%3D",
@@ -679,7 +771,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=AGqv%2BQJYPC9%2FwPZRz2tstMSFq3w%2Fu2Sco44wlnNPpC4%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:1FgTMMUmnTfwWDP8weQUh35nmwjV0PXWMZVkdRscq9o%3D",
@@ -693,7 +787,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=1FgTMMUmnTfwWDP8weQUh35nmwjV0PXWMZVkdRscq9o%3D",
    "image": "https://www.indiegalacdn.com/get_store_img?img=store-img_game/games/medium/924970_ultimate.jpg&s=medium",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Ng6JrLJzj1gW7fV1H%2B0TMTp9kXgaapWTk6%2FG8tyGE%2F4%3D",
@@ -707,7 +803,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=Ng6JrLJzj1gW7fV1H%2B0TMTp9kXgaapWTk6%2FG8tyGE%2F4%3D",
    "image": "https://sttc.gamersgate.com/images/product/back-4-blood-ultimate-edition/cover-180-91231d.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:VRc0M%2FrWmOzHgAcez%2Fvi3vJXwA%2B9GwwiA3tbJo2imHQ%3D",
@@ -721,7 +819,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=VRc0M%2FrWmOzHgAcez%2Fvi3vJXwA%2B9GwwiA3tbJo2imHQ%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:TtQ7e%2FsaPwMa4ukJZERlwijo6Spazr3mVVm0J5V4%2F10%3D",
@@ -735,7 +835,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=TtQ7e%2FsaPwMa4ukJZERlwijo6Spazr3mVVm0J5V4%2F10%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:SrJH4INuz34Fy32cd7crAFbmOGnRQaoy5XthxdBwfMA%3D",
@@ -749,7 +851,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=SrJH4INuz34Fy32cd7crAFbmOGnRQaoy5XthxdBwfMA%3D",
    "image": "https://images.greenmangaming.com/200c326e025f461193c42db0cb1a8e5c/4aef9c32fe6441e2bc16d2bbd0ab3560.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:GNSJ6dbZbywWmATCo05yDhp1blGAr8g0CUAKcYgWnGA%3D",
@@ -763,7 +867,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=GNSJ6dbZbywWmATCo05yDhp1blGAr8g0CUAKcYgWnGA%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-world-seeker-deluxe-edition/cover-180-75a5b1.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:QP6em8WtgtgOaxwGaGnzPv%2BQbXmJ1dYi9B%2B6ORb%2BuVk%3D",
@@ -777,7 +883,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=QP6em8WtgtgOaxwGaGnzPv%2BQbXmJ1dYi9B%2B6ORb%2BuVk%3D",
    "image": "https://www.indiegalacdn.com/get_store_img?img=store-img_game/games/medium/924970_deluxe.jpg&s=medium",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:3KSJhvaWwOhyk2KkCbCL4bXwZ12EZko2FsHA61E4vjs%3D",
@@ -791,7 +899,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=3KSJhvaWwOhyk2KkCbCL4bXwZ12EZko2FsHA61E4vjs%3D",
    "image": "https://sttc.gamersgate.com/images/product/back-4-blood-deluxe-edition/cover-180-267524.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:JW7kyRhzEdbZMsW%2Fu3uxrHWeFtLFbYEmO9mFGv46HEk%3D",
@@ -805,7 +915,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=JW7kyRhzEdbZMsW%2Fu3uxrHWeFtLFbYEmO9mFGv46HEk%3D",
    "image": "https://sttc.gamersgate.com/images/product/code-vein-deluxe-edition/cover-180-26ad0a.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:TGM3P%2BJVNjWL9Uk3Ir11UutqCitIJxMa9X%2F2QSA827c%3D",
@@ -819,7 +931,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=TGM3P%2BJVNjWL9Uk3Ir11UutqCitIJxMa9X%2F2QSA827c%3D",
    "image": "https://sttc.gamersgate.com/images/product/code-vein-deluxe-edition/cover-180-26ad0a.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:FxJGIbeyeOrLnV9Y4R%2BZU4S2GRfQV8P2ZzUxekn7szM%3D",
@@ -833,7 +947,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=FxJGIbeyeOrLnV9Y4R%2BZU4S2GRfQV8P2ZzUxekn7szM%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-punch-man-a-hero-nobody-knows-deluxe-edition/cover-180-0c33a4.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Rq5q1q7w6jdc8AR9z%2FSNQVM8OFID3tMIxpIEHwLU9SI%3D",
@@ -847,7 +963,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=Rq5q1q7w6jdc8AR9z%2FSNQVM8OFID3tMIxpIEHwLU9SI%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:4RnTrGtxny7DX7k%2FrtgmDkYlFRiDVRSRkMdQ%2F6%2FmcCI%3D",
@@ -861,7 +979,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=4RnTrGtxny7DX7k%2FrtgmDkYlFRiDVRSRkMdQ%2F6%2FmcCI%3D",
    "image": "https://sttc.gamersgate.com/images/product/code-vein-deluxe-edition/cover-180-26ad0a.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:je67P%2FxzjbovTBSuw1SnffTSE5DFX7RLZ8Caps0EG3c%3D",
@@ -875,7 +995,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=je67P%2FxzjbovTBSuw1SnffTSE5DFX7RLZ8Caps0EG3c%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:TsnIChIEn600PkSebzYkhl7TfPkZ7k3OHEuvdfPFKok%3D",
@@ -889,7 +1011,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=TsnIChIEn600PkSebzYkhl7TfPkZ7k3OHEuvdfPFKok%3D",
    "image": "https://images.greenmangaming.com/760a3a77cfb44210aef4b4d4aa6b8227/6ce0dda072cf4a78bf166ca85a9c7450.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:1F%2Fs0kTRNaj6kR1b%2Fc7nUJHql%2FiZ3IW1pWHnXEOwVX4%3D",
@@ -903,7 +1027,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=1F%2Fs0kTRNaj6kR1b%2Fc7nUJHql%2FiZ3IW1pWHnXEOwVX4%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 79,
+   "reviews": 13118
   },
   {
    "id": "cheapshark:TuRQ6HOlQe%2FygkRY5JFvdCjk8RHc8Ey1S%2BhLLaylDQw%3D",
@@ -917,7 +1043,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=TuRQ6HOlQe%2FygkRY5JFvdCjk8RHc8Ey1S%2BhLLaylDQw%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 79,
+   "reviews": 13118
   },
   {
    "id": "cheapshark:pkOw12UM562BX4yJfDagrkUDQ6I1fP%2BgCb%2FWXyzD1gg%3D",
@@ -931,7 +1059,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=pkOw12UM562BX4yJfDagrkUDQ6I1fP%2BgCb%2FWXyzD1gg%3D",
    "image": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:YA5YdsQ5N0yUJAGtkKyEdSKUmGbDKnFA8SibPQCr044%3D",
@@ -945,7 +1075,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=YA5YdsQ5N0yUJAGtkKyEdSKUmGbDKnFA8SibPQCr044%3D",
    "image": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:OdeM7qNg%2BMU8PRSFbbLMRYEP33iCTpZ%2BoG1PLLyuG%2Bw%3D",
@@ -959,7 +1091,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=OdeM7qNg%2BMU8PRSFbbLMRYEP33iCTpZ%2BoG1PLLyuG%2Bw%3D",
    "image": "https://sttc.gamersgate.com/images/product/hogwarts-legacy-deluxe-edition/cover-180-5788a0.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:FSntRT8r4zzPEj51KfIIucloVbaMvIltw03ZFe79V2I%3D",
@@ -973,7 +1107,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=FSntRT8r4zzPEj51KfIIucloVbaMvIltw03ZFe79V2I%3D",
    "image": "https://cdn.fanatical.com/production/product/400x225/84c9abcd-0085-40bf-bb00-c3ff9b423e4a.jpeg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:o1xlhLpb3VyKF7qgLENW3eVPY0GWlZJTHsDUoEY%2FUvU%3D",
@@ -987,7 +1123,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=o1xlhLpb3VyKF7qgLENW3eVPY0GWlZJTHsDUoEY%2FUvU%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 90,
+   "reviews": 38791
   },
   {
    "id": "cheapshark:OdCKe107lqKxgMVPq1CjObTbgF0lF3ewrwLsKibrAS8%3D",
@@ -1001,7 +1139,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=OdCKe107lqKxgMVPq1CjObTbgF0lF3ewrwLsKibrAS8%3D",
    "image": "https://sttc.gamersgate.com/images/product/the-quarry-deluxe-edition/cover-180-c14ad4.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:GbuwYYGcMsW8hFsmf9xqtSqxJDG2ePqShKtL%2B3hcgdM%3D",
@@ -1015,7 +1155,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=GbuwYYGcMsW8hFsmf9xqtSqxJDG2ePqShKtL%2B3hcgdM%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 90,
+   "reviews": 154385
   },
   {
    "id": "cheapshark:Kb%2BnKWG5d0q31D7pg5D0qPXKbHSfb210HrYKC%2FYe%2Bjw%3D",
@@ -1029,7 +1171,9 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=Kb%2BnKWG5d0q31D7pg5D0qPXKbHSfb210HrYKC%2FYe%2Bjw%3D",
    "image": "https://sttc.gamersgate.com/images/product/the-quarry-deluxe-edition/cover-180-c14ad4.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:atVBzdCGbdc5VWjW6wtGCD%2Fa190qthDq45We4qtokmY%3D",
@@ -1043,7 +1187,57 @@
    "discount": 91,
    "url": "https://www.cheapshark.com/redirect?dealID=atVBzdCGbdc5VWjW6wtGCD%2Fa190qthDq45We4qtokmY%3D",
    "image": "https://sttc.gamersgate.com/images/product/the-book-of-unwritten-tales-collection/cover-180-72dc4c.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
+  },
+  {
+   "id": "cheapshark:BU1Fj2V3F8IvO2bsAM294fuYRRiJTcdfWxAXJoLYz00%3D",
+   "source": "cheapshark",
+   "title": "TOEM: A Photo Adventure",
+   "store": "Gamesplanet",
+   "category": "Gaming",
+   "price": 1.75,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 91,
+   "url": "https://www.cheapshark.com/redirect?dealID=BU1Fj2V3F8IvO2bsAM294fuYRRiJTcdfWxAXJoLYz00%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 3582
+  },
+  {
+   "id": "cheapshark:vJga85oVNhBmjluMqJ9XlAENgw5EdAQbsTU63q9%2FDxw%3D",
+   "source": "cheapshark",
+   "title": "TOEM: A Photo Adventure",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 1.79,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 91,
+   "url": "https://www.cheapshark.com/redirect?dealID=vJga85oVNhBmjluMqJ9XlAENgw5EdAQbsTU63q9%2FDxw%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 3582
+  },
+  {
+   "id": "cheapshark:OPiYG5%2FTfQR80338Hbdl3jBSUNlWb0ENPfv4c6kmBtM%3D",
+   "source": "cheapshark",
+   "title": "TOEM: A Photo Adventure",
+   "store": "GreenManGaming",
+   "category": "Gaming",
+   "price": 1.64,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 91,
+   "url": "https://www.cheapshark.com/redirect?dealID=OPiYG5%2FTfQR80338Hbdl3jBSUNlWb0ENPfv4c6kmBtM%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 3582
   },
   {
    "id": "cheapshark:6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
@@ -1056,8 +1250,10 @@
    "currency": "USD",
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4312850/debd684f836f828c88ac9b9997cc619a16350181/capsule_231x87.jpg?t=1796970338",
-   "endsAt": null
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572270/header.jpg?t=1678492398",
+   "endsAt": null,
+   "rating": 95,
+   "reviews": 981
   },
   {
    "id": "cheapshark:QYhql97B97%2FuR12SvyldvONlAjPj47k5%2BvbKUgOIzfA%3D",
@@ -1071,7 +1267,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=QYhql97B97%2FuR12SvyldvONlAjPj47k5%2BvbKUgOIzfA%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:SHm0PzINklnS4eIOvD0CankOkmwvURXkm45xmNaB9iY%3D",
@@ -1085,7 +1283,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=SHm0PzINklnS4eIOvD0CankOkmwvURXkm45xmNaB9iY%3D",
    "image": "https://sttc.gamersgate.com/images/product/back-4-blood-ultimate-edition/cover-180-91231d.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:8HYHURZt39sPXVOd7IICt9LLRptPzXP93psA8ZZIGsY%3D",
@@ -1099,7 +1299,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=8HYHURZt39sPXVOd7IICt9LLRptPzXP93psA8ZZIGsY%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:rTAz4UKJkHCB5GlBjTIsg0AFg0JVkN68hwDo2s1hbnk%3D",
@@ -1113,7 +1315,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=rTAz4UKJkHCB5GlBjTIsg0AFg0JVkN68hwDo2s1hbnk%3D",
    "image": "https://sttc.gamersgate.com/images/product/back-4-blood-ultimate-edition/cover-180-91231d.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:l1C70TiQIufJbgwAI9v6vGTcOUO1oZ9MIXuR11P1Qto%3D",
@@ -1127,7 +1331,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=l1C70TiQIufJbgwAI9v6vGTcOUO1oZ9MIXuR11P1Qto%3D",
    "image": "https://sttc.gamersgate.com/images/product/back-4-blood-deluxe-edition/cover-180-267524.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:ZIzZrE6BjswFVMaqufst%2FfSmnwkflv4qTT7OKMU6%2BUs%3D",
@@ -1141,7 +1347,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=ZIzZrE6BjswFVMaqufst%2FfSmnwkflv4qTT7OKMU6%2BUs%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-world-seeker-deluxe-edition/cover-180-75a5b1.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:dzI3PcMtBl2Wc1FJ4XdTn7en7vJjFhq3rjY8OvMzdek%3D",
@@ -1155,7 +1363,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=dzI3PcMtBl2Wc1FJ4XdTn7en7vJjFhq3rjY8OvMzdek%3D",
    "image": "https://sttc.gamersgate.com/images/product/back-4-blood-deluxe-edition/cover-180-267524.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:LP38E%2B2cb%2FoH25XYKA8vb7HF2FKGDFoiFvgUaul9VCE%3D",
@@ -1169,7 +1379,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=LP38E%2B2cb%2FoH25XYKA8vb7HF2FKGDFoiFvgUaul9VCE%3D",
    "image": "https://cdn2.unrealengine.com/egs-easportspgatourdeluxeedition-electronicartstiburon-editions-s2-1200x1600-c4d418a0e7fb.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:jUIksCf7OKL1gDeMjhT%2Fx%2Bi7HWhFLcE2qWzPWrrvzmI%3D",
@@ -1183,7 +1395,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=jUIksCf7OKL1gDeMjhT%2Fx%2Bi7HWhFLcE2qWzPWrrvzmI%3D",
    "image": "https://sttc.gamersgate.com/images/product/darksiders-blades-whip-franchise-pack/cover-180-1f9c00.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:F8faVcyMkqQ%2F3pG%2FpBGHVLhCp4E3chFoA23zHsowhyk%3D",
@@ -1197,7 +1411,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=F8faVcyMkqQ%2F3pG%2FpBGHVLhCp4E3chFoA23zHsowhyk%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:K1rtaolsZ2MBMBBGr30QwFqsFu5xlTtLk6NWkvoQkdE%3D",
@@ -1211,7 +1427,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=K1rtaolsZ2MBMBBGr30QwFqsFu5xlTtLk6NWkvoQkdE%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:lgR2oJhDiuucX355XgwOrnQkNMNdb%2BHjWB%2BwfEtwXNE%3D",
@@ -1225,7 +1443,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=lgR2oJhDiuucX355XgwOrnQkNMNdb%2BHjWB%2BwfEtwXNE%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:KBoOMJ%2FTEfwoJIOkt9E8krE8DVhmpCEbtdc5wvhyU3c%3D",
@@ -1239,7 +1459,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=KBoOMJ%2FTEfwoJIOkt9E8krE8DVhmpCEbtdc5wvhyU3c%3D",
    "image": "https://sttc.gamersgate.com/images/product/code-vein-deluxe-edition/cover-180-26ad0a.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Nrp9%2FezmVqu4MkDIP1LdKvgfmZNL6I4nqyCcL6KDtn4%3D",
@@ -1253,7 +1475,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=Nrp9%2FezmVqu4MkDIP1LdKvgfmZNL6I4nqyCcL6KDtn4%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-punch-man-a-hero-nobody-knows-deluxe-edition/cover-180-0c33a4.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:zt29FWQda8E5SsHpdDx7Juu7DwZKqdFbQsF5Kp4L5lI%3D",
@@ -1267,7 +1491,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=zt29FWQda8E5SsHpdDx7Juu7DwZKqdFbQsF5Kp4L5lI%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-ultimate-edition/cover-180-f62047.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:h42GmVc1goTFFfS9L3ZPRTKJqHScTT2XJNiCdw4YgJk%3D",
@@ -1281,7 +1507,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=h42GmVc1goTFFfS9L3ZPRTKJqHScTT2XJNiCdw4YgJk%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-ultimate-edition/cover-180-f62047.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:%2BP71X%2FiFoTcefYyLrJjAe4kGb4D%2Fe7rIXS4CYn4oJ4g%3D",
@@ -1295,7 +1523,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=%2BP71X%2FiFoTcefYyLrJjAe4kGb4D%2Fe7rIXS4CYn4oJ4g%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-ultimate-edition/cover-180-f62047.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Vxh3CX2udAzzCzvvEBrax6dN93%2F45uwRSje4RbNhiKs%3D",
@@ -1309,7 +1539,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=Vxh3CX2udAzzCzvvEBrax6dN93%2F45uwRSje4RbNhiKs%3D",
    "image": "https://images.greenmangaming.com/8178012beda34591830be2d4bc1268d2/57f195d5acb8494e8c28b3f273903cf3.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:H%2FPwo1uwJLViFenAyTCaQROFtbvdShesBLajq01BrGk%3D",
@@ -1323,7 +1555,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=H%2FPwo1uwJLViFenAyTCaQROFtbvdShesBLajq01BrGk%3D",
    "image": "https://images.greenmangaming.com/1837294240fc448e8afa6ec2c11cd29e/8090bc416fe74039a2c1cd3d0807eeff.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:d%2F76kKc8wzdFvnXE2GTj0ruDps28NPqKIfIvQ4AjZ8c%3D",
@@ -1337,7 +1571,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=d%2F76kKc8wzdFvnXE2GTj0ruDps28NPqKIfIvQ4AjZ8c%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677350/capsule_231x87.jpg?t=1777395708",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 55,
+   "reviews": 1999
   },
   {
    "id": "cheapshark:MLrlqP3OBVN2G%2B%2BuhlDAcwkf8%2FlSghW%2F%2BG7D2he6lWM%3D",
@@ -1351,7 +1587,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=MLrlqP3OBVN2G%2B%2BuhlDAcwkf8%2FlSghW%2F%2BG7D2he6lWM%3D",
    "image": "https://sttc.gamersgate.com/images/product/the-quarry-deluxe-edition/cover-180-c14ad4.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:R8HMZp4cBuAht96%2BmDNh3j4d6D1v6OXm2z1y33qBJnk%3D",
@@ -1365,7 +1603,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=R8HMZp4cBuAht96%2BmDNh3j4d6D1v6OXm2z1y33qBJnk%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 79,
+   "reviews": 169574
   },
   {
    "id": "cheapshark:208yhgjh518vN%2B5cEsocJqnKMb4aD9Q%2FWbpF6LTiKNg%3D",
@@ -1379,7 +1619,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=208yhgjh518vN%2B5cEsocJqnKMb4aD9Q%2FWbpF6LTiKNg%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-deluxe-edition/cover-180-974999.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:L76iPBP9kv0l4A8kRqPFddzyGTqhiupNSGha2WsWw9g%3D",
@@ -1393,7 +1635,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=L76iPBP9kv0l4A8kRqPFddzyGTqhiupNSGha2WsWw9g%3D",
    "image": "https://sttc.gamersgate.com/images/product/the-quarry-deluxe-edition/cover-180-c14ad4.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:klV1Bwx1v9oua6sOUb6eM4d1P2S3K7Nhthrz7zeCxs4%3D",
@@ -1407,7 +1651,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=klV1Bwx1v9oua6sOUb6eM4d1P2S3K7Nhthrz7zeCxs4%3D",
    "image": "https://cdn.fanatical.com/production/product/400x225/84c9abcd-0085-40bf-bb00-c3ff9b423e4a.jpeg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:%2BMny25dyV5SGXGe7sfWBwjVHtE7cbq%2BnbzyFqE9RzOE%3D",
@@ -1421,7 +1667,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=%2BMny25dyV5SGXGe7sfWBwjVHtE7cbq%2BnbzyFqE9RzOE%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 79,
+   "reviews": 169574
   },
   {
    "id": "cheapshark:BtOOTDPXsLF8gHY%2Bgc48c8t2TS1Dm0rw4wsntWVxAq4%3D",
@@ -1435,7 +1683,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=BtOOTDPXsLF8gHY%2Bgc48c8t2TS1Dm0rw4wsntWVxAq4%3D",
    "image": "https://cdn.fanatical.com/production/product/400x225/84c9abcd-0085-40bf-bb00-c3ff9b423e4a.jpeg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:1eR0mhExotXaadsXrxUTWvvRrbcwsVX6FTM8h4aLgqU%3D",
@@ -1449,7 +1699,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=1eR0mhExotXaadsXrxUTWvvRrbcwsVX6FTM8h4aLgqU%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 90,
+   "reviews": 38791
   },
   {
    "id": "cheapshark:apute2oUDnlYkOxL5vgIPdChSF9UyIyTjUs6PjYpO50%3D",
@@ -1463,7 +1715,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=apute2oUDnlYkOxL5vgIPdChSF9UyIyTjUs6PjYpO50%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-deluxe-edition/cover-180-974999.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:z98e5B1VEaWAX2gHkUKVvDl3hYcsNnfeWsB0mFkJLRM%3D",
@@ -1477,7 +1731,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=z98e5B1VEaWAX2gHkUKVvDl3hYcsNnfeWsB0mFkJLRM%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-deluxe-edition/cover-180-974999.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:5u2%2Brrz%2BTcuDR9HAefNkfN%2BJsj6LIP8YpMQLuI%2F%2B16o%3D",
@@ -1491,7 +1747,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=5u2%2Brrz%2BTcuDR9HAefNkfN%2BJsj6LIP8YpMQLuI%2F%2B16o%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 90,
+   "reviews": 154385
   },
   {
    "id": "cheapshark:RZhlFCQLVKUks%2FykjcAefNLIHFmeeMbJ7wdFOkkusvE%3D",
@@ -1505,7 +1763,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=RZhlFCQLVKUks%2FykjcAefNLIHFmeeMbJ7wdFOkkusvE%3D",
    "image": "https://sttc.gamersgate.com/images/product/the-quarry-deluxe-edition/cover-180-c14ad4.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Go76Xfz1d6FYF1CeZfy0FHKlMoW029FzeEims4aB60Q%3D",
@@ -1519,7 +1779,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=Go76Xfz1d6FYF1CeZfy0FHKlMoW029FzeEims4aB60Q%3D",
    "image": "https://cdn2.unrealengine.com/egs-immortalsofaveumdeluxeedition-ascendantstudios-editions-s2-1200x1600-dde52375a8ad.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:u9m2H8N2D%2ByxbxIY5C2h45mtdfIsbIoMhRnsSxkUCXo%3D",
@@ -1533,7 +1795,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=u9m2H8N2D%2ByxbxIY5C2h45mtdfIsbIoMhRnsSxkUCXo%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 79,
+   "reviews": 169574
   },
   {
    "id": "cheapshark:Uk9pH81%2BgPUwbkh9YzwMnYLT%2B%2FEaktqN8AgwMr6Y2wQ%3D",
@@ -1546,8 +1810,10 @@
    "currency": "USD",
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=Uk9pH81%2BgPUwbkh9YzwMnYLT%2B%2FEaktqN8AgwMr6Y2wQ%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/e2afca9fe9b3e70e0da58b3006c893f6d07d10d6/capsule_231x87.jpg?t=1780913406",
-   "endsAt": null
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/816ea59d6d8ac525f79a07c3a7afa94eddb3437c/header.jpg?t=1780913406",
+   "endsAt": null,
+   "rating": 92,
+   "reviews": 59012
   },
   {
    "id": "cheapshark:vTZ81A14wUS99zrsTQ2UVPE%2BbPMgndYC%2BNJbOgQZ7Fs%3D",
@@ -1561,7 +1827,9 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=vTZ81A14wUS99zrsTQ2UVPE%2BbPMgndYC%2BNJbOgQZ7Fs%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/373420/capsule_231x87.jpg?t=1765505119",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 86,
+   "reviews": 12089
   },
   {
    "id": "cheapshark:ZLniwdY%2BXppO6gBCgyKEBZHHPbgDOGqeHSSJOzYSTbo%3D",
@@ -1575,7 +1843,73 @@
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=ZLniwdY%2BXppO6gBCgyKEBZHHPbgDOGqeHSSJOzYSTbo%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238010/capsule_231x87.jpg?t=1779722099",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 91,
+   "reviews": 13703
+  },
+  {
+   "id": "cheapshark:S3D8h5a8Zj3s4rJN3yDaVRe4sZYiS9UGfpaVxoI524I%3D",
+   "source": "cheapshark",
+   "title": "TOEM: A Photo Adventure",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 1.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 90,
+   "url": "https://www.cheapshark.com/redirect?dealID=S3D8h5a8Zj3s4rJN3yDaVRe4sZYiS9UGfpaVxoI524I%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 3582
+  },
+  {
+   "id": "cheapshark:moG%2BDvkGGRe5aeOmBMSXl8JfwO945k9RfQapWUBWgE0%3D",
+   "source": "cheapshark",
+   "title": "TOEM",
+   "store": "IndieGala",
+   "category": "Gaming",
+   "price": 1.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 90,
+   "url": "https://www.cheapshark.com/redirect?dealID=moG%2BDvkGGRe5aeOmBMSXl8JfwO945k9RfQapWUBWgE0%3D",
+   "image": "https://images.gog-statics.com/ec2493f50e8945e04ccf2f5708fced7bd38606cc47bc68ced58d410fff21b120_product_tile_117h.webp",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 3520
+  },
+  {
+   "id": "cheapshark:UnszkBVW7hGv1zuXaCFrnkS8Kpy6tovfSm2I7r2nU4o%3D",
+   "source": "cheapshark",
+   "title": "Slime Rancher",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 1.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 90,
+   "url": "https://www.cheapshark.com/redirect?dealID=UnszkBVW7hGv1zuXaCFrnkS8Kpy6tovfSm2I7r2nU4o%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 66495
+  },
+  {
+   "id": "cheapshark:zeU4JoXhmRl1nAdq5EQpr1HfjDyMwEr4ovlnOtjjx5U%3D",
+   "source": "cheapshark",
+   "title": "Before Your Eyes",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 0.99,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 90,
+   "url": "https://www.cheapshark.com/redirect?dealID=zeU4JoXhmRl1nAdq5EQpr1HfjDyMwEr4ovlnOtjjx5U%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1082430/capsule_231x87.jpg?t=1791145610",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 16317
   },
   {
    "id": "cheapshark:oLlrEGQWpEzdpQw7FY46TMMC1OO4vU7%2BHHbSu3KRe6U%3D",
@@ -1589,7 +1923,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=oLlrEGQWpEzdpQw7FY46TMMC1OO4vU7%2BHHbSu3KRe6U%3D",
    "image": "https://images.greenmangaming.com/2c00020f66ba4b389d796a2aed7c998b/874f41163d094c3db81e08785f4a7190.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:E7r0bnVIU9UjC0jukwqY5NzX20XGI9o65jlAoWy9m%2Fk%3D",
@@ -1603,7 +1939,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=E7r0bnVIU9UjC0jukwqY5NzX20XGI9o65jlAoWy9m%2Fk%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-legendary-edition-steam/cover-180-27439c.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:xE7s2aIoacWIR7KUB5JKVzQl7e6dKRuaKRN8R1%2F2QcU%3D",
@@ -1617,7 +1955,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=xE7s2aIoacWIR7KUB5JKVzQl7e6dKRuaKRN8R1%2F2QcU%3D",
    "image": "https://sttc.gamersgate.com/images/product/back-4-blood-ultimate-edition/cover-180-91231d.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:0gQoRmCRmNtZfAESkK%2FUrusXPEUmKYXwzNoKnK5Xh1A%3D",
@@ -1631,7 +1971,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=0gQoRmCRmNtZfAESkK%2FUrusXPEUmKYXwzNoKnK5Xh1A%3D",
    "image": "https://store.ubisoft.com/dw/image/v2/ABBS_PRD/on/demandware.static/-/Sites-masterCatalog/default/dw4e1602ee/images/large/616eda300d253c42d49fa64b.jpg?sw=197&amp;sh=261&amp;sm=fit",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:DsVZksUaY6cejk55RLjG0ewbZKRdc1yZb2dvIpgMRkE%3D",
@@ -1645,7 +1987,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=DsVZksUaY6cejk55RLjG0ewbZKRdc1yZb2dvIpgMRkE%3D",
    "image": "https://sttc.gamersgate.com/images/product/back-4-blood-deluxe-edition/cover-180-267524.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:WQCW2xQ1FoIULI1bUjf9LdcVXCX4wdAYV2GGgVq88ko%3D",
@@ -1659,7 +2003,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=WQCW2xQ1FoIULI1bUjf9LdcVXCX4wdAYV2GGgVq88ko%3D",
    "image": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:EDSB0AGaGdrNTx5Xg2WHx9U2vJ%2FYKZ%2By3aJhmI95HUY%3D",
@@ -1673,7 +2019,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=EDSB0AGaGdrNTx5Xg2WHx9U2vJ%2FYKZ%2By3aJhmI95HUY%3D",
    "image": "https://images.greenmangaming.com/760a3a77cfb44210aef4b4d4aa6b8227/6ce0dda072cf4a78bf166ca85a9c7450.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:y7ujahjHzWcqASOz7OUxi2qjKEgmf9vbOXOxobV30mE%3D",
@@ -1687,7 +2035,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=y7ujahjHzWcqASOz7OUxi2qjKEgmf9vbOXOxobV30mE%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-ultimate-edition/cover-180-f62047.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:IZE0Ktezh1S5r0%2BqSsR5WLWa1iGWK1%2ByLqV5ThFmzUM%3D",
@@ -1701,7 +2051,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=IZE0Ktezh1S5r0%2BqSsR5WLWa1iGWK1%2ByLqV5ThFmzUM%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-burning-blood-gold-edition/cover-180-1732a9.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:y%2BUrEv0qWBzr4SuHYQBb4fgxACBgARiOg3hG1ZijK6A%3D",
@@ -1715,7 +2067,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=y%2BUrEv0qWBzr4SuHYQBb4fgxACBgARiOg3hG1ZijK6A%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-ultimate-edition/cover-180-f62047.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:sO70XwHpkA1x9zU9DsM%2BZZK2y1FqAKKJjb%2FV4RZyHCQ%3D",
@@ -1729,7 +2083,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=sO70XwHpkA1x9zU9DsM%2BZZK2y1FqAKKJjb%2FV4RZyHCQ%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-burning-blood-gold-edition/cover-180-1732a9.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
@@ -1743,7 +2099,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-deluxe-edition/cover-180-974999.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:bnAsLRweSt3W4v1LlBw95h4tz8%2BffZZl4roicuNNGTs%3D",
@@ -1757,7 +2115,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=bnAsLRweSt3W4v1LlBw95h4tz8%2BffZZl4roicuNNGTs%3D",
    "image": "https://sttc.gamersgate.com/images/product/remnant-ii-ultimate-edition/cover-180-7b7111.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:9tPnec%2FwZuA%2FRJMCXuoMWg7u7G9Wryn%2BcuchsepznAQ%3D",
@@ -1771,7 +2131,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=9tPnec%2FwZuA%2FRJMCXuoMWg7u7G9Wryn%2BcuchsepznAQ%3D",
    "image": "https://sttc.gamersgate.com/images/product/the-quarry-deluxe-edition/cover-180-c14ad4.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:%2B%2Bqonz2O2pix6i%2BBujmBzdMdMK5fwXXQLSlrrwz33s4%3D",
@@ -1785,7 +2147,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=%2B%2Bqonz2O2pix6i%2BBujmBzdMdMK5fwXXQLSlrrwz33s4%3D",
    "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-deluxe-edition/cover-180-974999.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:%2FzdAUEWh%2BKzFBQIWs8DYBYK%2FolSDyg66qYo%2BJIQ3Pww%3D",
@@ -1799,7 +2163,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=%2FzdAUEWh%2BKzFBQIWs8DYBYK%2FolSDyg66qYo%2BJIQ3Pww%3D",
    "image": "https://sttc.gamersgate.com/images/product/hogwarts-legacy-deluxe-edition/cover-180-5788a0.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:pOSFvcoR2JunSDMzQCTwsDx6qSuqb0HeAaPmD9lE6a8%3D",
@@ -1813,7 +2179,9 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=pOSFvcoR2JunSDMzQCTwsDx6qSuqb0HeAaPmD9lE6a8%3D",
    "image": "https://sttc.gamersgate.com/images/product/tennis-world-tour-legends-edition/cover-180-641a7e.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:yXWoPbOU0lIAUrHfByAcNgDjUGy3oCM%2FKu0M%2BtHgbTM%3D",
@@ -1827,7 +2195,25 @@
    "discount": 89,
    "url": "https://www.cheapshark.com/redirect?dealID=yXWoPbOU0lIAUrHfByAcNgDjUGy3oCM%2FKu0M%2BtHgbTM%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1815570/capsule_231x87.jpg?t=1731955791",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 88,
+   "reviews": 640
+  },
+  {
+   "id": "cheapshark:x%2Bfc8AdmOXtbsxkaAsieMIj5Rhk66JOosqjYwchGXcA%3D",
+   "source": "cheapshark",
+   "title": "TOEM: A Photo Adventure",
+   "store": "DreamGame",
+   "category": "Gaming",
+   "price": 2,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 89,
+   "url": "https://www.cheapshark.com/redirect?dealID=x%2Bfc8AdmOXtbsxkaAsieMIj5Rhk66JOosqjYwchGXcA%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 3582
   },
   {
    "id": "cheapshark:1WFoPpAV%2FAXqp03JX66U23YPOpzStGk%2FEWSEk%2Frw%2FfY%3D",
@@ -1841,7 +2227,9 @@
    "discount": 88,
    "url": "https://www.cheapshark.com/redirect?dealID=1WFoPpAV%2FAXqp03JX66U23YPOpzStGk%2FEWSEk%2Frw%2FfY%3D",
    "image": "https://sttc.gamersgate.com/images/product/scarlet-nexus-deluxe/cover-180-b1cf17.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:jvYdAhJexcrvD7IFEJiPzaTrrawLfp80WYsraKhijUI%3D",
@@ -1855,7 +2243,9 @@
    "discount": 88,
    "url": "https://www.cheapshark.com/redirect?dealID=jvYdAhJexcrvD7IFEJiPzaTrrawLfp80WYsraKhijUI%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-burning-blood-gold-edition/cover-180-1732a9.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:6LXWVgJraLRKEccbvc7Aa0oZRLv4BBFd5mX7H6nrAwY%3D",
@@ -1869,7 +2259,9 @@
    "discount": 88,
    "url": "https://www.cheapshark.com/redirect?dealID=6LXWVgJraLRKEccbvc7Aa0oZRLv4BBFd5mX7H6nrAwY%3D",
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1371690/capsule_231x87.jpg?t=1760108537",
-   "endsAt": null
+   "endsAt": null,
+   "rating": 54,
+   "reviews": 1080
   },
   {
    "id": "cheapshark:TE6ODOmTzpbHHpzrv4RqfP%2BL2r%2FSpDyM3zwLmKwGVZg%3D",
@@ -1883,7 +2275,9 @@
    "discount": 87,
    "url": "https://www.cheapshark.com/redirect?dealID=TE6ODOmTzpbHHpzrv4RqfP%2BL2r%2FSpDyM3zwLmKwGVZg%3D",
    "image": "https://sttc.gamersgate.com/images/product/tekken-7-definitive-edition/cover-180-f0adc6.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:xyH30hHxgsNhK8NDWA2uSWW%2BoPGrKC6gMFfQsVB%2BHpQ%3D",
@@ -1897,7 +2291,9 @@
    "discount": 87,
    "url": "https://www.cheapshark.com/redirect?dealID=xyH30hHxgsNhK8NDWA2uSWW%2BoPGrKC6gMFfQsVB%2BHpQ%3D",
    "image": "https://sttc.gamersgate.com/images/product/tekken-7-definitive-edition/cover-180-f0adc6.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:k8EVYfEYyJxTvKSpVo2TIsZtBdwMhq8Fhtj0a5%2BxRn8%3D",
@@ -1911,7 +2307,9 @@
    "discount": 87,
    "url": "https://www.cheapshark.com/redirect?dealID=k8EVYfEYyJxTvKSpVo2TIsZtBdwMhq8Fhtj0a5%2BxRn8%3D",
    "image": "https://images.greenmangaming.com/ce77d02334d0460da2c70207fe3e9a2a/ee7127ac849d40a4979a0437bc9f2b23.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:nAzDinT%2FFzZMrwEyhlW%2FnbkgiT7Nogm77Tq4PAL6a%2BE%3D",
@@ -1925,7 +2323,9 @@
    "discount": 87,
    "url": "https://www.cheapshark.com/redirect?dealID=nAzDinT%2FFzZMrwEyhlW%2FnbkgiT7Nogm77Tq4PAL6a%2BE%3D",
    "image": "https://images.greenmangaming.com/ce77d02334d0460da2c70207fe3e9a2a/ee7127ac849d40a4979a0437bc9f2b23.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:MPCjswiIjElCZZau8W23nE39vyXSb%2FUd00SQQrfjSyw%3D",
@@ -1939,7 +2339,9 @@
    "discount": 87,
    "url": "https://www.cheapshark.com/redirect?dealID=MPCjswiIjElCZZau8W23nE39vyXSb%2FUd00SQQrfjSyw%3D",
    "image": "https://sttc.gamersgate.com/images/product/tekken-7-originals-edition/cover-180-80f2e1.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:RKpDfTkja6hvA%2FotuH6FnIuUEk4BtZDwGm0DJ2xsyss%3D",
@@ -1953,7 +2355,9 @@
    "discount": 87,
    "url": "https://www.cheapshark.com/redirect?dealID=RKpDfTkja6hvA%2FotuH6FnIuUEk4BtZDwGm0DJ2xsyss%3D",
    "image": "https://sttc.gamersgate.com/images/product/tekken-7-originals-edition/cover-180-80f2e1.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:KKwQ6766FtagX2nPLLoyc%2FpWQ9Qv2TKRK%2F52mxgXxEw%3D",
@@ -1967,7 +2371,9 @@
    "discount": 87,
    "url": "https://www.cheapshark.com/redirect?dealID=KKwQ6766FtagX2nPLLoyc%2FpWQ9Qv2TKRK%2F52mxgXxEw%3D",
    "image": "https://sttc.gamersgate.com/images/product/scarlet-nexus-deluxe/cover-180-b1cf17.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:1B13cehLIR625D7BKAyCQgIzwyPAK7%2BT2J6beGDwJmg%3D",
@@ -1981,7 +2387,9 @@
    "discount": 87,
    "url": "https://www.cheapshark.com/redirect?dealID=1B13cehLIR625D7BKAyCQgIzwyPAK7%2BT2J6beGDwJmg%3D",
    "image": "https://sttc.gamersgate.com/images/product/ni-no-kunitm-ii-revenant-kingdom-the-princes-edition/cover-180-b6d878.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:LiMSqxt11RNPWRYjNLaI9o4gGviVZxA1gFRXZHdaXMg%3D",
@@ -1995,7 +2403,9 @@
    "discount": 87,
    "url": "https://www.cheapshark.com/redirect?dealID=LiMSqxt11RNPWRYjNLaI9o4gGviVZxA1gFRXZHdaXMg%3D",
    "image": "https://sttc.gamersgate.com/images/product/ni-no-kunitm-ii-revenant-kingdom-the-princes-edition/cover-180-b6d878.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:K63B1dbz%2BjHnZbU4nuJfNjrnfIKFnOg5gFj41vap2Dw%3D",
@@ -2009,7 +2419,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=K63B1dbz%2BjHnZbU4nuJfNjrnfIKFnOg5gFj41vap2Dw%3D",
    "image": "https://sttc.gamersgate.com/images/product/tekken-7-definitive-edition/cover-180-f0adc6.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:GxsqRhzzE4ZHhlugrlfAMCK0XCu7RMyLBTdjgeUX%2B5s%3D",
@@ -2023,7 +2435,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=GxsqRhzzE4ZHhlugrlfAMCK0XCu7RMyLBTdjgeUX%2B5s%3D",
    "image": "https://images.greenmangaming.com/ce77d02334d0460da2c70207fe3e9a2a/ee7127ac849d40a4979a0437bc9f2b23.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:iI73scNsvgDNnB7pp2Pe37IulyN9EDHgVZHKemt4jlA%3D",
@@ -2037,7 +2451,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=iI73scNsvgDNnB7pp2Pe37IulyN9EDHgVZHKemt4jlA%3D",
    "image": "https://images.greenmangaming.com/ce77d02334d0460da2c70207fe3e9a2a/ee7127ac849d40a4979a0437bc9f2b23.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:xnePOtkxBGnqEnsFzwDU2woPFcBfDwTSS81HMWtucMc%3D",
@@ -2051,7 +2467,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=xnePOtkxBGnqEnsFzwDU2woPFcBfDwTSS81HMWtucMc%3D",
    "image": "https://sttc.gamersgate.com/images/product/dragon-ball-fighterz-fighterz-edition/cover-180-0fe2cb.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:92SQ6YGXvM24Gm5h%2FRWdlcLRV8G2OLDw7PJCjPr5v8A%3D",
@@ -2065,7 +2483,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=92SQ6YGXvM24Gm5h%2FRWdlcLRV8G2OLDw7PJCjPr5v8A%3D",
    "image": "https://sttc.gamersgate.com/images/product/dragon-ball-fighterz-fighterz-edition/cover-180-0fe2cb.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Cav6oKlj%2BL5I8FselmT5V1OkRcWjeLDP3fiAPAFgTt8%3D",
@@ -2079,7 +2499,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=Cav6oKlj%2BL5I8FselmT5V1OkRcWjeLDP3fiAPAFgTt8%3D",
    "image": "https://sttc.gamersgate.com/images/product/soulcalibur-vi-deluxe-edition/cover-180-b25d00.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:qkneUx6hNRg93MhTqd5KuDuW17N1KwhWrOELOcDbjhI%3D",
@@ -2093,7 +2515,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=qkneUx6hNRg93MhTqd5KuDuW17N1KwhWrOELOcDbjhI%3D",
    "image": "https://sttc.gamersgate.com/images/product/tekken-7-originals-edition/cover-180-80f2e1.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:5cP3avC72LuAevH3A8%2Fz170vpSgcwcZfHnJQrXljloA%3D",
@@ -2107,7 +2531,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=5cP3avC72LuAevH3A8%2Fz170vpSgcwcZfHnJQrXljloA%3D",
    "image": "https://sttc.gamersgate.com/images/product/soulcalibur-vi-deluxe-edition/cover-180-b25d00.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:KdzTvoHlOoaV5bvJSmHhg1S3uxZOc1SdpDKM6Gnxqc4%3D",
@@ -2121,7 +2547,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=KdzTvoHlOoaV5bvJSmHhg1S3uxZOc1SdpDKM6Gnxqc4%3D",
    "image": "https://sttc.gamersgate.com/images/product/soulcalibur-vi-deluxe-edition/cover-180-b25d00.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:FRCNVH1Fj2qa%2FItuKV8r1TnPim9ri5srv8m%2BZLEcyZE%3D",
@@ -2135,7 +2563,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=FRCNVH1Fj2qa%2FItuKV8r1TnPim9ri5srv8m%2BZLEcyZE%3D",
    "image": "https://sttc.gamersgate.com/images/product/gotham-knights-deluxe-edition/cover-180-e1de87.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:U9NbKz2Xwv%2FRiVIuG8lF%2BLrtSRpVPqkaoLL0uamoKWg%3D",
@@ -2149,7 +2579,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=U9NbKz2Xwv%2FRiVIuG8lF%2BLrtSRpVPqkaoLL0uamoKWg%3D",
    "image": "https://sttc.gamersgate.com/images/product/borderlands-3-super-deluxe-edition-epic/cover-180-de82df.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:TEntN3h%2FysXDBSIP1upOImxNL5ivn9v79DXhn20N16k%3D",
@@ -2163,7 +2595,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=TEntN3h%2FysXDBSIP1upOImxNL5ivn9v79DXhn20N16k%3D",
    "image": "https://sttc.gamersgate.com/images/product/borderlands-3-super-deluxe-edition-steam/cover-180-2209f5.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Swx2fXXZz7qxEVoT%2F%2FPB4EbtD0BOgBOpoSOs%2FqdS5eU%3D",
@@ -2177,7 +2611,9 @@
    "discount": 86,
    "url": "https://www.cheapshark.com/redirect?dealID=Swx2fXXZz7qxEVoT%2F%2FPB4EbtD0BOgBOpoSOs%2FqdS5eU%3D",
    "image": "https://www.cheapshark.com/img/default_box_art.png",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:0npTTbyIibS7PccCIYWmXNoYvWfgkdrjIVXXWBnU888%3D",
@@ -2191,7 +2627,9 @@
    "discount": 85,
    "url": "https://www.cheapshark.com/redirect?dealID=0npTTbyIibS7PccCIYWmXNoYvWfgkdrjIVXXWBnU888%3D",
    "image": "https://sttc.gamersgate.com/images/product/dragon-ball-fighterz-fighterz-edition/cover-180-0fe2cb.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:U5zdRK93uU5rqLy%2Fx6yAMM1OR1qM3gKKx8jFnvT96Gg%3D",
@@ -2205,7 +2643,9 @@
    "discount": 85,
    "url": "https://www.cheapshark.com/redirect?dealID=U5zdRK93uU5rqLy%2Fx6yAMM1OR1qM3gKKx8jFnvT96Gg%3D",
    "image": "https://sttc.gamersgate.com/images/product/soulcalibur-vi-deluxe-edition/cover-180-b25d00.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:7OcfiS%2FKrSPmTcmzfTKJZplsXtjHTJxdU9DolhSKCwQ%3D",
@@ -2219,7 +2659,9 @@
    "discount": 85,
    "url": "https://www.cheapshark.com/redirect?dealID=7OcfiS%2FKrSPmTcmzfTKJZplsXtjHTJxdU9DolhSKCwQ%3D",
    "image": "https://sttc.gamersgate.com/images/product/sword-art-online-alicization-lycoris-deluxe-edition/cover-180-a72c06.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:fYnuwa6Wo4bsWJriS6m72su%2BXwtlDaqzaMQuTaQY%2Bj4%3D",
@@ -2233,7 +2675,9 @@
    "discount": 85,
    "url": "https://www.cheapshark.com/redirect?dealID=fYnuwa6Wo4bsWJriS6m72su%2BXwtlDaqzaMQuTaQY%2Bj4%3D",
    "image": "https://sttc.gamersgate.com/images/product/omega-labyrinth-life-deluxe-edition/cover-180-4b5d80.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:3rgBb8xIvOfBnopbSf4w6KSr6r6TLrh49ibl0MKXwoc%3D",
@@ -2247,7 +2691,9 @@
    "discount": 85,
    "url": "https://www.cheapshark.com/redirect?dealID=3rgBb8xIvOfBnopbSf4w6KSr6r6TLrh49ibl0MKXwoc%3D",
    "image": "https://www.wingamestore.com/images_boxshots/master/scarlet-nexus-1616171197.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:ND4fTq8f%2B5kNFMbs7or8J9kpXuNLYqgwSLE5%2BPthHeU%3D",
@@ -2261,7 +2707,9 @@
    "discount": 85,
    "url": "https://www.cheapshark.com/redirect?dealID=ND4fTq8f%2B5kNFMbs7or8J9kpXuNLYqgwSLE5%2BPthHeU%3D",
    "image": "https://cdn.fanatical.com/production/product/400x225/f5a4b0d0-e174-4426-bbbc-a7f8444639c9.jpeg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:kLfuyLyZJgNuObTJCt4wjmEqDdaf23ZyHy6AQzWv0dc%3D",
@@ -2275,7 +2723,9 @@
    "discount": 85,
    "url": "https://www.cheapshark.com/redirect?dealID=kLfuyLyZJgNuObTJCt4wjmEqDdaf23ZyHy6AQzWv0dc%3D",
    "image": "https://sttc.gamersgate.com/images/product/test-drive-unlimited-solar-crown-gold-edition/cover-180-c93df1.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:mOJ%2FmB1jn2rg3w9glS6WNVfngJOG%2Faknwfp%2FyOihTSA%3D",
@@ -2289,7 +2739,9 @@
    "discount": 85,
    "url": "https://www.cheapshark.com/redirect?dealID=mOJ%2FmB1jn2rg3w9glS6WNVfngJOG%2Faknwfp%2FyOihTSA%3D",
    "image": "https://cdn.fanatical.com/production/product/400x225/f5a4b0d0-e174-4426-bbbc-a7f8444639c9.jpeg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:UisNZi6Q2lZ%2FjNE3URw5a%2FA2Wd2hMgQ%2FOTjGpDYXaEY%3D",
@@ -2303,7 +2755,9 @@
    "discount": 85,
    "url": "https://www.cheapshark.com/redirect?dealID=UisNZi6Q2lZ%2FjNE3URw5a%2FA2Wd2hMgQ%2FOTjGpDYXaEY%3D",
    "image": "https://sttc.gamersgate.com/images/product/ni-no-kunitm-ii-revenant-kingdom-the-princes-edition/cover-180-b6d878.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:S1LKC3pgVVD1r%2B8kfy2VD6muNwFHkV2TlAmPKL%2BLoi0%3D",
@@ -2317,7 +2771,9 @@
    "discount": 84,
    "url": "https://www.cheapshark.com/redirect?dealID=S1LKC3pgVVD1r%2B8kfy2VD6muNwFHkV2TlAmPKL%2BLoi0%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-odyssey-deluxe-edition/cover-180-97c391.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:VYBdcteP7rvcZ8FZwYKs4Txafepgw8KTcVTmSAJdshE%3D",
@@ -2331,7 +2787,9 @@
    "discount": 84,
    "url": "https://www.cheapshark.com/redirect?dealID=VYBdcteP7rvcZ8FZwYKs4Txafepgw8KTcVTmSAJdshE%3D",
    "image": "https://sttc.gamersgate.com/images/product/darksiders-blades-whip-franchise-pack/cover-180-1f9c00.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:KzDaS8NKs5goX3ixL4bUZa9cUaU%2FB4fdrUmJ7LcmeM4%3D",
@@ -2345,7 +2803,9 @@
    "discount": 84,
    "url": "https://www.cheapshark.com/redirect?dealID=KzDaS8NKs5goX3ixL4bUZa9cUaU%2FB4fdrUmJ7LcmeM4%3D",
    "image": "https://sttc.gamersgate.com/images/product/test-drive-unlimited-solar-crown-gold-edition/cover-180-c93df1.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:s22EzRyHEr6hWEEvlR7o4VoM6EZsG80QhWiYIRVH040%3D",
@@ -2359,7 +2819,9 @@
    "discount": 84,
    "url": "https://www.cheapshark.com/redirect?dealID=s22EzRyHEr6hWEEvlR7o4VoM6EZsG80QhWiYIRVH040%3D",
    "image": "https://cdn.fanatical.com/production/product/400x225/f5a4b0d0-e174-4426-bbbc-a7f8444639c9.jpeg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:%2FWrB6PNeJvOf6mes6S%2B5El0ufoF3%2FZQRG0wXEyDZlKY%3D",
@@ -2373,7 +2835,9 @@
    "discount": 84,
    "url": "https://www.cheapshark.com/redirect?dealID=%2FWrB6PNeJvOf6mes6S%2B5El0ufoF3%2FZQRG0wXEyDZlKY%3D",
    "image": "https://sttc.gamersgate.com/images/product/gotham-knights-deluxe-edition/cover-180-e1de87.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:4EkSrrYLD%2FiAeRxElkRrbhbqILnmxJj22obxAna%2Bwds%3D",
@@ -2387,7 +2851,9 @@
    "discount": 83,
    "url": "https://www.cheapshark.com/redirect?dealID=4EkSrrYLD%2FiAeRxElkRrbhbqILnmxJj22obxAna%2Bwds%3D",
    "image": "https://sttc.gamersgate.com/images/product/borderlands-3-ultimate-edition-steam/cover-180-4b55a5.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:XMQHKV8JIN7i465lnPC81KM7R%2B0HYv3Kfx7mzHBO8mU%3D",
@@ -2401,7 +2867,9 @@
    "discount": 83,
    "url": "https://www.cheapshark.com/redirect?dealID=XMQHKV8JIN7i465lnPC81KM7R%2B0HYv3Kfx7mzHBO8mU%3D",
    "image": "https://sttc.gamersgate.com/images/product/omega-labyrinth-life-deluxe-edition/cover-180-4b5d80.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:90wST8tlULCWRPj8dLw4qVYmGEzueBlsqD36g5J6bRE%3D",
@@ -2415,7 +2883,9 @@
    "discount": 83,
    "url": "https://www.cheapshark.com/redirect?dealID=90wST8tlULCWRPj8dLw4qVYmGEzueBlsqD36g5J6bRE%3D",
    "image": "https://sttc.gamersgate.com/images/product/custom-mech-wars-ultimate-edition/cover-180-572cfa.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:%2Ftdh34Q1r4sdohdGD1I98NrIuUeeQjaA8VMPhhZ9b%2FE%3D",
@@ -2429,7 +2899,9 @@
    "discount": 82,
    "url": "https://www.cheapshark.com/redirect?dealID=%2Ftdh34Q1r4sdohdGD1I98NrIuUeeQjaA8VMPhhZ9b%2FE%3D",
    "image": "https://images.greenmangaming.com/e4c1f37020604b5b8049e6ebe57ce057/da9778dddda84565a13ee4748df3b9ab.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:VW00ciNJEsy7ri3aZzNzZVnWA0N%2BlSUbZk3rCyyVDLQ%3D",
@@ -2443,7 +2915,9 @@
    "discount": 82,
    "url": "https://www.cheapshark.com/redirect?dealID=VW00ciNJEsy7ri3aZzNzZVnWA0N%2BlSUbZk3rCyyVDLQ%3D",
    "image": "https://sttc.gamersgate.com/images/product/borderlands-3-ultimate-edition-steam/cover-180-4b55a5.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:ZTHx0MF9sK4IdZ%2B34gZvT9QY7f5c1i6pfvIixWIqhFM%3D",
@@ -2457,7 +2931,9 @@
    "discount": 82,
    "url": "https://www.cheapshark.com/redirect?dealID=ZTHx0MF9sK4IdZ%2B34gZvT9QY7f5c1i6pfvIixWIqhFM%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-pirate-warriors-4-ultimate-edition/cover-180-211f4c.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:3jKLaD8NUkoJzWEm9yqA4vWmdNTOYvF0E8%2BV9%2FoSI1o%3D",
@@ -2471,7 +2947,9 @@
    "discount": 82,
    "url": "https://www.cheapshark.com/redirect?dealID=3jKLaD8NUkoJzWEm9yqA4vWmdNTOYvF0E8%2BV9%2FoSI1o%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-pirate-warriors-4-ultimate-edition/cover-180-211f4c.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:cp9gk5Urg7saUYyPseqv7tTCSrPs9abYoXPBzszyFMA%3D",
@@ -2485,7 +2963,9 @@
    "discount": 82,
    "url": "https://www.cheapshark.com/redirect?dealID=cp9gk5Urg7saUYyPseqv7tTCSrPs9abYoXPBzszyFMA%3D",
    "image": "https://sttc.gamersgate.com/images/product/captain-tsubasa-rise-of-new-champions-ultimate-edition/cover-180-3e59d7.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:Ridzp4iQIn6TDlbzjMfYVcJbc2HEjcjQCdAmga1jTgo%3D",
@@ -2499,7 +2979,9 @@
    "discount": 82,
    "url": "https://www.cheapshark.com/redirect?dealID=Ridzp4iQIn6TDlbzjMfYVcJbc2HEjcjQCdAmga1jTgo%3D",
    "image": "https://sttc.gamersgate.com/images/product/captain-tsubasa-rise-of-new-champions-ultimate-edition/cover-180-3e59d7.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:oCk2pArU9zNFDA7zNAd0G8inisNPi8SPJHGK%2Bgfs6tU%3D",
@@ -2513,7 +2995,9 @@
    "discount": 82,
    "url": "https://www.cheapshark.com/redirect?dealID=oCk2pArU9zNFDA7zNAd0G8inisNPi8SPJHGK%2Bgfs6tU%3D",
    "image": "https://cdn.fanatical.com/production/product/400x225/79f8ba1b-0d7f-48d1-bd49-0420b1564e02.jpeg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:WqfO9WjjAaSDXDZVONBtNCA4rAzpAKEZK2Kf5TyV%2F9A%3D",
@@ -2527,7 +3011,9 @@
    "discount": 82,
    "url": "https://www.cheapshark.com/redirect?dealID=WqfO9WjjAaSDXDZVONBtNCA4rAzpAKEZK2Kf5TyV%2F9A%3D",
    "image": "https://cdn.fanatical.com/production/product/400x225/79f8ba1b-0d7f-48d1-bd49-0420b1564e02.jpeg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:wPwziaWUrM9rhFLmODamEDg3tDhITt1U4%2B6HR7XAbrI%3D",
@@ -2541,7 +3027,25 @@
    "discount": 82,
    "url": "https://www.cheapshark.com/redirect?dealID=wPwziaWUrM9rhFLmODamEDg3tDhITt1U4%2B6HR7XAbrI%3D",
    "image": "https://images.greenmangaming.com/9e3b73f01dae46508e761573a528c77e/c9016ae0975a460a886aaaaf443e0d6d.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
+  },
+  {
+   "id": "cheapshark:Cz6O5etCfG7xswRLe6yDSycpJ8Wp0VvJyRcuGWxJbLw%3D",
+   "source": "cheapshark",
+   "title": "Before Your Eyes",
+   "store": "GreenManGaming",
+   "category": "Gaming",
+   "price": 1.74,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 82,
+   "url": "https://www.cheapshark.com/redirect?dealID=Cz6O5etCfG7xswRLe6yDSycpJ8Wp0VvJyRcuGWxJbLw%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1082430/capsule_231x87.jpg?t=1791145610",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 16317
   },
   {
    "id": "cheapshark:BMzv6qYVNDfhheZpt8jcvLRfzfEewufPg8zr%2BSodj8A%3D",
@@ -2555,7 +3059,9 @@
    "discount": 81,
    "url": "https://www.cheapshark.com/redirect?dealID=BMzv6qYVNDfhheZpt8jcvLRfzfEewufPg8zr%2BSodj8A%3D",
    "image": "https://images.greenmangaming.com/0e2926b1cac64f3b9467dccae340a2a6/1744debca2084305ad2b92a84b184970.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:QJkw7x7cgXCJZowd1amRooP6mkgKE%2BExhHve6eHt0ks%3D",
@@ -2569,7 +3075,9 @@
    "discount": 81,
    "url": "https://www.cheapshark.com/redirect?dealID=QJkw7x7cgXCJZowd1amRooP6mkgKE%2BExhHve6eHt0ks%3D",
    "image": "https://images.greenmangaming.com/87ec27edd9e34afe8bbfe26be708be9e/b3eff4e22c8e4f408b9bcf2f199619aa.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:fC7uDqxlm%2F%2B1QRP5l%2FFOpAfWQC%2BjLKyGnzMS7j%2FCCBM%3D",
@@ -2583,7 +3091,9 @@
    "discount": 81,
    "url": "https://www.cheapshark.com/redirect?dealID=fC7uDqxlm%2F%2B1QRP5l%2FFOpAfWQC%2BjLKyGnzMS7j%2FCCBM%3D",
    "image": "https://images.greenmangaming.com/b90ac73b7b48460c96483736a10677c3/18fd4b0d639042e782f74ed4c9641ab2.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:uB6YJPoeMGmKWSPSMHgFVudEBt9QDf2raydTXV3IAKA%3D",
@@ -2597,7 +3107,9 @@
    "discount": 81,
    "url": "https://www.cheapshark.com/redirect?dealID=uB6YJPoeMGmKWSPSMHgFVudEBt9QDf2raydTXV3IAKA%3D",
    "image": "https://images.greenmangaming.com/1fc947d200d049e4ad63b7b72fe48c0e/fb360b675ee54fe0af3bdebc6ee7e2ee.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:rZ6UB1W46rSAInszCXWhRBZ4KKg%2BvJ8hXrKuBoocYf4%3D",
@@ -2611,7 +3123,9 @@
    "discount": 81,
    "url": "https://www.cheapshark.com/redirect?dealID=rZ6UB1W46rSAInszCXWhRBZ4KKg%2BvJ8hXrKuBoocYf4%3D",
    "image": "https://sttc.gamersgate.com/images/product/captain-tsubasa-rise-of-new-champions-ultimate-edition/cover-180-3e59d7.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:4gSTR7NG2599d6sBn%2Bk0P9%2FM3iiRfW6aoUo13jDQTQc%3D",
@@ -2625,7 +3139,9 @@
    "discount": 81,
    "url": "https://www.cheapshark.com/redirect?dealID=4gSTR7NG2599d6sBn%2Bk0P9%2FM3iiRfW6aoUo13jDQTQc%3D",
    "image": "https://sttc.gamersgate.com/images/product/custom-mech-wars-ultimate-edition/cover-180-572cfa.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:EyQ1Zu2%2B%2FdF2M6tiEPtGazYUDeEIreBRgPDK8yG2vnk%3D",
@@ -2639,7 +3155,41 @@
    "discount": 81,
    "url": "https://www.cheapshark.com/redirect?dealID=EyQ1Zu2%2B%2FdF2M6tiEPtGazYUDeEIreBRgPDK8yG2vnk%3D",
    "image": "https://cdn.fanatical.com/production/product/400x225/79f8ba1b-0d7f-48d1-bd49-0420b1564e02.jpeg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
+  },
+  {
+   "id": "cheapshark:GFkKSzzvXV3ci8ahQQnH3I5LF91gIP9z9MvE6B%2BJ7YM%3D",
+   "source": "cheapshark",
+   "title": "Wobbledogs",
+   "store": "GameBillet",
+   "category": "Gaming",
+   "price": 3.71,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 81,
+   "url": "https://www.cheapshark.com/redirect?dealID=GFkKSzzvXV3ci8ahQQnH3I5LF91gIP9z9MvE6B%2BJ7YM%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12207
+  },
+  {
+   "id": "cheapshark:XPZYNsen4pyb4mfriL6yatUk25QKg8tnffzWxcsJJHg%3D",
+   "source": "cheapshark",
+   "title": "Before Your Eyes",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 1.89,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 81,
+   "url": "https://www.cheapshark.com/redirect?dealID=XPZYNsen4pyb4mfriL6yatUk25QKg8tnffzWxcsJJHg%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1082430/capsule_231x87.jpg?t=1791145610",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 16317
   },
   {
    "id": "cheapshark:%2BXnmWsmBNYRITZSvzR%2Bbn3ZRiNQGQ1m7tNR%2BGIw%2FQAc%3D",
@@ -2653,7 +3203,9 @@
    "discount": 80,
    "url": "https://www.cheapshark.com/redirect?dealID=%2BXnmWsmBNYRITZSvzR%2Bbn3ZRiNQGQ1m7tNR%2BGIw%2FQAc%3D",
    "image": "https://images.greenmangaming.com/4f1f196a8d81469ba7e624359fe90224/bf10d501e1b746a3aef1b7792e00691b.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:EhPrzTAHM0k%2F1T9tl9uTUxM5xNO8wq8qB64aZrTUN5A%3D",
@@ -2667,7 +3219,9 @@
    "discount": 80,
    "url": "https://www.cheapshark.com/redirect?dealID=EhPrzTAHM0k%2F1T9tl9uTUxM5xNO8wq8qB64aZrTUN5A%3D",
    "image": "https://www.wingamestore.com/images_boxshots/master/soul-hackers-2-digital-premium-edition-1654885349.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:kylHOuzM%2BRR8XznpNK73LRyOFiEZzqnxuBEOw8jvgEA%3D",
@@ -2681,7 +3235,9 @@
    "discount": 80,
    "url": "https://www.cheapshark.com/redirect?dealID=kylHOuzM%2BRR8XznpNK73LRyOFiEZzqnxuBEOw8jvgEA%3D",
    "image": "https://images.greenmangaming.com/b4e5b2246ed240cbbc9e77f0a3c42b6c/e986965c3609409d90f0bb3d8172ee3b.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:XxI7k85zrk%2BgO8TO0BS%2FaaLY%2FOQPSbUmbTQfs6mRpTI%3D",
@@ -2695,7 +3251,9 @@
    "discount": 80,
    "url": "https://www.cheapshark.com/redirect?dealID=XxI7k85zrk%2BgO8TO0BS%2FaaLY%2FOQPSbUmbTQfs6mRpTI%3D",
    "image": "https://sttc.gamersgate.com/images/product/sword-art-online-last-recollection-deluxe-edition/cover-180-d51ce2.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:PGgXmcbHaSxP%2BRwugR%2FqhgyiaDBgCzgZd2QYy6UV5cg%3D",
@@ -2709,7 +3267,9 @@
    "discount": 80,
    "url": "https://www.cheapshark.com/redirect?dealID=PGgXmcbHaSxP%2BRwugR%2FqhgyiaDBgCzgZd2QYy6UV5cg%3D",
    "image": "https://sttc.gamersgate.com/images/product/sword-art-online-last-recollection-deluxe-edition/cover-180-d51ce2.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:yWLpA584SMwmQ%2BtTfxNk6fSRBMwBt7E3kHPOvDHHqmw%3D",
@@ -2723,7 +3283,9 @@
    "discount": 80,
    "url": "https://www.cheapshark.com/redirect?dealID=yWLpA584SMwmQ%2BtTfxNk6fSRBMwBt7E3kHPOvDHHqmw%3D",
    "image": "https://sttc.gamersgate.com/images/product/eiyuden-chronicle-hundred-heroes-digital-deluxe-edition/cover-180-66b3d8.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:hiN9iHPpGYI2kR3YGLO0gaXiTzcPgSLYN6KK1K67w2I%3D",
@@ -2737,7 +3299,105 @@
    "discount": 80,
    "url": "https://www.cheapshark.com/redirect?dealID=hiN9iHPpGYI2kR3YGLO0gaXiTzcPgSLYN6KK1K67w2I%3D",
    "image": "https://images.greenmangaming.com/9e3b73f01dae46508e761573a528c77e/c9016ae0975a460a886aaaaf443e0d6d.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
+  },
+  {
+   "id": "cheapshark:G%2BFnJxTogFZD1OXTZOFuq%2FwoR1KISJXdLq7ewBFhVYM%3D",
+   "source": "cheapshark",
+   "title": "Slime Rancher",
+   "store": "GameBillet",
+   "category": "Gaming",
+   "price": 3.81,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 80,
+   "url": "https://www.cheapshark.com/redirect?dealID=G%2BFnJxTogFZD1OXTZOFuq%2FwoR1KISJXdLq7ewBFhVYM%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 66495
+  },
+  {
+   "id": "cheapshark:rbBw7ZOE9OVY8M6YOk3nCSMRV37N6VMtnK1DEJOOXqk%3D",
+   "source": "cheapshark",
+   "title": "Slime Rancher",
+   "store": "GreenManGaming",
+   "category": "Gaming",
+   "price": 3.9,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 80,
+   "url": "https://www.cheapshark.com/redirect?dealID=rbBw7ZOE9OVY8M6YOk3nCSMRV37N6VMtnK1DEJOOXqk%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 66495
+  },
+  {
+   "id": "cheapshark:i3oMSC6uGZuNLKY4lSSWr8X0SBdpqeeY8w%2FLYd6o4X4%3D",
+   "source": "cheapshark",
+   "title": "Slime Rancher",
+   "store": "IndieGala",
+   "category": "Gaming",
+   "price": 3.85,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 80,
+   "url": "https://www.cheapshark.com/redirect?dealID=i3oMSC6uGZuNLKY4lSSWr8X0SBdpqeeY8w%2FLYd6o4X4%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 66495
+  },
+  {
+   "id": "cheapshark:rwQ2JCEr5NOySyBsAj6fyPuZg4qMlh9w67U%2BmM6b2VE%3D",
+   "source": "cheapshark",
+   "title": "Portal 2",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 1.99,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 80,
+   "url": "https://www.cheapshark.com/redirect?dealID=rwQ2JCEr5NOySyBsAj6fyPuZg4qMlh9w67U%2BmM6b2VE%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/faffc0f560786e2f05104a8d2fac837c6969bf13/header.jpg?t=1790187113",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 175843
+  },
+  {
+   "id": "cheapshark:rPSCN3%2FJpoZ0SjQ%2FgDXvmCifMHiePHA9JjbUPcGPS3w%3D",
+   "source": "cheapshark",
+   "title": "Portal",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 1.99,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 80,
+   "url": "https://www.cheapshark.com/redirect?dealID=rPSCN3%2FJpoZ0SjQ%2FgDXvmCifMHiePHA9JjbUPcGPS3w%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/400/capsule_231x87.jpg?t=1745368554",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 85845
+  },
+  {
+   "id": "cheapshark:tJwanDyRWiamr3SpdqQ1fzig%2FLDwaZfcB2ATvyO4lvI%3D",
+   "source": "cheapshark",
+   "title": "Finding Paradise",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 1.99,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 80,
+   "url": "https://www.cheapshark.com/redirect?dealID=tJwanDyRWiamr3SpdqQ1fzig%2FLDwaZfcB2ATvyO4lvI%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/337340/9ccd2472b64493cce208bb178d8c0705e849465a/header.jpg?t=1780927618",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 5105
   },
   {
    "id": "cheapshark:DbCLoFftyFNLwCYV2Kf2svpu3YBQf%2FgZ3HZrg9SAh%2Bw%3D",
@@ -2751,7 +3411,9 @@
    "discount": 79,
    "url": "https://www.cheapshark.com/redirect?dealID=DbCLoFftyFNLwCYV2Kf2svpu3YBQf%2FgZ3HZrg9SAh%2Bw%3D",
    "image": "https://sttc.gamersgate.com/images/product/il-2-sturmovik-tank-crew-clash-at-prokhorovka/cover-180-4ada10.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
   },
   {
    "id": "cheapshark:kXiQ%2BndEXwllXt%2BofckXr6A9fme6hcPZsOOmlf%2FVhC0%3D",
@@ -2765,7 +3427,41 @@
    "discount": 79,
    "url": "https://www.cheapshark.com/redirect?dealID=kXiQ%2BndEXwllXt%2BofckXr6A9fme6hcPZsOOmlf%2FVhC0%3D",
    "image": "https://sttc.gamersgate.com/images/product/eiyuden-chronicle-hundred-heroes-digital-deluxe-edition/cover-180-66b3d8.jpg",
-   "endsAt": null
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0
+  },
+  {
+   "id": "cheapshark:%2Bp8CLSqdCauFTfZfJRZtRQouYWb1F9Cdchv%2BfPJ1FUc%3D",
+   "source": "cheapshark",
+   "title": "Before Your Eyes",
+   "store": "Gamesplanet",
+   "category": "Gaming",
+   "price": 2.02,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 79,
+   "url": "https://www.cheapshark.com/redirect?dealID=%2Bp8CLSqdCauFTfZfJRZtRQouYWb1F9Cdchv%2BfPJ1FUc%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1082430/capsule_231x87.jpg?t=1791145610",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 16317
+  },
+  {
+   "id": "cheapshark:BVBHpNKetZdvNzbRnxma9ErQ5VTgc7m%2Flu2LnJkoK98%3D",
+   "source": "cheapshark",
+   "title": "Loddlenaut",
+   "store": "GameBillet",
+   "category": "Gaming",
+   "price": 4.31,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 78,
+   "url": "https://www.cheapshark.com/redirect?dealID=BVBHpNKetZdvNzbRnxma9ErQ5VTgc7m%2Flu2LnJkoK98%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1644940/header.jpg?t=1785749996",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 3054
   },
   {
    "id": "cheapshark:aymbLiXk9HqRzVGZS%2B2cilmOHdlPAnRyWpf6%2FrdJM%2Bg%3D",
@@ -2778,8 +3474,42 @@
    "currency": "USD",
    "discount": 77,
    "url": "https://www.cheapshark.com/redirect?dealID=aymbLiXk9HqRzVGZS%2B2cilmOHdlPAnRyWpf6%2FrdJM%2Bg%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/e2afca9fe9b3e70e0da58b3006c893f6d07d10d6/capsule_231x87.jpg?t=1780913406",
-   "endsAt": null
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/816ea59d6d8ac525f79a07c3a7afa94eddb3437c/header.jpg?t=1780913406",
+   "endsAt": null,
+   "rating": 92,
+   "reviews": 59012
+  },
+  {
+   "id": "cheapshark:9ZJRDFQg4b%2FP2j5MJ1RSGfotUCj3NRNruetGsGEmjCM%3D",
+   "source": "cheapshark",
+   "title": "Slime Rancher",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 4.59,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 77,
+   "url": "https://www.cheapshark.com/redirect?dealID=9ZJRDFQg4b%2FP2j5MJ1RSGfotUCj3NRNruetGsGEmjCM%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 66495
+  },
+  {
+   "id": "cheapshark:5cd%2B3SHT5cawnCNjBAFe9bMyKRe8yMh3ozxQu6GUTSA%3D",
+   "source": "cheapshark",
+   "title": "Wobbledogs",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 4.59,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 77,
+   "url": "https://www.cheapshark.com/redirect?dealID=5cd%2B3SHT5cawnCNjBAFe9bMyKRe8yMh3ozxQu6GUTSA%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12207
   },
   {
    "id": "steam:1174180",
@@ -2793,7 +3523,313 @@
    "discount": 75,
    "url": "https://store.steampowered.com/app/1174180/",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
-   "endsAt": "2027-01-04T18:00:00.000Z"
+   "endsAt": "2027-01-04T18:00:00.000Z",
+   "rating": null,
+   "reviews": 898227
+  },
+  {
+   "id": "cheapshark:o8vfakRP1Fk4UFNZPw3f7xCLtxfF5HJB%2BkifJVmV%2Bwo%3D",
+   "source": "cheapshark",
+   "title": "Half-Life: Alyx",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 14.99,
+   "oldPrice": 59.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=o8vfakRP1Fk4UFNZPw3f7xCLtxfF5HJB%2BkifJVmV%2Bwo%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/546560/capsule_231x87.jpg?t=1790202165",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 62216
+  },
+  {
+   "id": "cheapshark:%2FRRvRbW4trH2Me4HcfUIFk5pCGamwlMuyid9ZTDJ4do%3D",
+   "source": "cheapshark",
+   "title": "Hades",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 6.24,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=%2FRRvRbW4trH2Me4HcfUIFk5pCGamwlMuyid9ZTDJ4do%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/capsule_231x87.jpg?t=1758127023",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 143994
+  },
+  {
+   "id": "cheapshark:CRLYBSFKPasrXgQCCWvvqDMR2eln7gehZ%2FP4XgUG5%2Bg%3D",
+   "source": "cheapshark",
+   "title": "Totally Accurate Battle Simulator",
+   "store": "GreenManGaming",
+   "category": "Gaming",
+   "price": 4.96,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=CRLYBSFKPasrXgQCCWvvqDMR2eln7gehZ%2FP4XgUG5%2Bg%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 85800
+  },
+  {
+   "id": "cheapshark:sGCSQfcHZMtk404Vrsz0%2B8w3vkt7KpyX3OsICBxf9E8%3D",
+   "source": "cheapshark",
+   "title": "Slime Rancher",
+   "store": "Gamesplanet",
+   "category": "Gaming",
+   "price": 4.84,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=sGCSQfcHZMtk404Vrsz0%2B8w3vkt7KpyX3OsICBxf9E8%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 66495
+  },
+  {
+   "id": "cheapshark:wzVNfgLX0im4jtiokc0BA8wskpl0ukdYzJzPmHES04k%3D",
+   "source": "cheapshark",
+   "title": "Slime Rancher",
+   "store": "WinGameStore",
+   "category": "Gaming",
+   "price": 4.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=wzVNfgLX0im4jtiokc0BA8wskpl0ukdYzJzPmHES04k%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 66495
+  },
+  {
+   "id": "cheapshark:KLM1838gIHnbKrHRJd9GXhemny9pl3hfnoscuT0YG3M%3D",
+   "source": "cheapshark",
+   "title": "Slime Rancher",
+   "store": "GOG",
+   "category": "Gaming",
+   "price": 4.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=KLM1838gIHnbKrHRJd9GXhemny9pl3hfnoscuT0YG3M%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 66495
+  },
+  {
+   "id": "cheapshark:b95Hae%2FqihmzQ1P%2BjiL1Qqb9yTMcrcMCKI7rodZ12DM%3D",
+   "source": "cheapshark",
+   "title": "Wobbledogs",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 4.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=b95Hae%2FqihmzQ1P%2BjiL1Qqb9yTMcrcMCKI7rodZ12DM%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12207
+  },
+  {
+   "id": "cheapshark:68f9145hYYqycyIb3wbTCfhNyfhTRhhkJZ7It76JTkE%3D",
+   "source": "cheapshark",
+   "title": "Wobbledogs",
+   "store": "Gamesplanet",
+   "category": "Gaming",
+   "price": 4.9,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=68f9145hYYqycyIb3wbTCfhNyfhTRhhkJZ7It76JTkE%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12207
+  },
+  {
+   "id": "cheapshark:JAnglKHfJxMj68apr%2BVc9lmxCCjUAe7Rv%2BUjq30%2BgtY%3D",
+   "source": "cheapshark",
+   "title": "Moonleap",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 2.24,
+   "oldPrice": 8.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=JAnglKHfJxMj68apr%2BVc9lmxCCjUAe7Rv%2BUjq30%2BgtY%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2166050/capsule_231x87.jpg?t=1715915858",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 1418
+  },
+  {
+   "id": "cheapshark:MvuFWkJx1wIQibygsWpOGbPihPGBC9TEDE7enOP28V8%3D",
+   "source": "cheapshark",
+   "title": "The Room 4: Old Sins",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 2.24,
+   "oldPrice": 8.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=MvuFWkJx1wIQibygsWpOGbPihPGBC9TEDE7enOP28V8%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1361320/capsule_231x87.jpg?t=1646758366",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 9172
+  },
+  {
+   "id": "cheapshark:36GvpEL8PqZMfqlWsfbeG78Gj0d2tO3uq3VRIYqjIHA%3D",
+   "source": "cheapshark",
+   "title": "One Finger Death Punch",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 1.24,
+   "oldPrice": 4.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://www.cheapshark.com/redirect?dealID=36GvpEL8PqZMfqlWsfbeG78Gj0d2tO3uq3VRIYqjIHA%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/264200/capsule_231x87.jpg?t=1669226772",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 9129
+  },
+  {
+   "id": "cheapshark:OYGFJ1mm0RFq60hI138AQPgFFvUTVFgZm5UrW7p3ktw%3D",
+   "source": "cheapshark",
+   "title": "Minishoot Adventures",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 7.02,
+   "oldPrice": 27.98,
+   "currency": "USD",
+   "discount": 74,
+   "url": "https://www.cheapshark.com/redirect?dealID=OYGFJ1mm0RFq60hI138AQPgFFvUTVFgZm5UrW7p3ktw%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1634860/header.jpg?t=1778570664",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 4264
+  },
+  {
+   "id": "cheapshark:EelcrxKqbfbU%2FuFoXUcUdgi%2BsXMnUSWUP8DmpdH7eHY%3D",
+   "source": "cheapshark",
+   "title": "Wobbledogs",
+   "store": "GamersGate",
+   "category": "Gaming",
+   "price": 5,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 74,
+   "url": "https://www.cheapshark.com/redirect?dealID=EelcrxKqbfbU%2FuFoXUcUdgi%2BsXMnUSWUP8DmpdH7eHY%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12207
+  },
+  {
+   "id": "cheapshark:vQUVPactNYLE%2BvzNL00mbmbRVvGaOD%2BqHsseU6G2%2B34%3D",
+   "source": "cheapshark",
+   "title": "Wobbledogs",
+   "store": "DreamGame",
+   "category": "Gaming",
+   "price": 5,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 74,
+   "url": "https://www.cheapshark.com/redirect?dealID=vQUVPactNYLE%2BvzNL00mbmbRVvGaOD%2BqHsseU6G2%2B34%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12207
+  },
+  {
+   "id": "cheapshark:oMyX4X9GHqRj1JT183zg9W%2Fnrnlr83u9qZ5CEw0ITJ8%3D",
+   "source": "cheapshark",
+   "title": "Wobbledogs",
+   "store": "AllYouPlay",
+   "category": "Gaming",
+   "price": 5,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 74,
+   "url": "https://www.cheapshark.com/redirect?dealID=oMyX4X9GHqRj1JT183zg9W%2Fnrnlr83u9qZ5CEw0ITJ8%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12207
+  },
+  {
+   "id": "cheapshark:RFhWSWYegKCuEpRLP4yBclManOC3h9eiCgUmOSm7Y9A%3D",
+   "source": "cheapshark",
+   "title": "Loddlenaut",
+   "store": "GamersGate",
+   "category": "Gaming",
+   "price": 5,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 74,
+   "url": "https://www.cheapshark.com/redirect?dealID=RFhWSWYegKCuEpRLP4yBclManOC3h9eiCgUmOSm7Y9A%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1644940/header.jpg?t=1785749996",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 3054
+  },
+  {
+   "id": "cheapshark:juDZHK4kOjFzA58nnipo5KwBBG5xu8o%2BSa9d11s1pNg%3D",
+   "source": "cheapshark",
+   "title": "Totally Accurate Battle Simulator",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 5.39,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 73,
+   "url": "https://www.cheapshark.com/redirect?dealID=juDZHK4kOjFzA58nnipo5KwBBG5xu8o%2BSa9d11s1pNg%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 85800
+  },
+  {
+   "id": "cheapshark:nmukpHdc3O5L0OaQCJjQZyAY56yPb1qgQz8VQErhzwg%3D",
+   "source": "cheapshark",
+   "title": "Totally Accurate Battle Simulator",
+   "store": "AllYouPlay",
+   "category": "Gaming",
+   "price": 5.37,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 73,
+   "url": "https://www.cheapshark.com/redirect?dealID=nmukpHdc3O5L0OaQCJjQZyAY56yPb1qgQz8VQErhzwg%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 85800
+  },
+  {
+   "id": "cheapshark:zvSPon9u2vkY7LXL8E17gYt2TAJU28hujujJysF%2Ftqw%3D",
+   "source": "cheapshark",
+   "title": "Loddlenaut",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 5.59,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 72,
+   "url": "https://www.cheapshark.com/redirect?dealID=zvSPon9u2vkY7LXL8E17gYt2TAJU28hujujJysF%2Ftqw%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1644940/header.jpg?t=1785749996",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 3054
   },
   {
    "id": "steam:1091500",
@@ -2807,7 +3843,921 @@
    "discount": 70,
    "url": "https://store.steampowered.com/app/1091500/",
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
-   "endsAt": "2027-01-04T18:00:00.000Z"
+   "endsAt": "2027-01-04T18:00:00.000Z",
+   "rating": null,
+   "reviews": 929648
+  },
+  {
+   "id": "cheapshark:h0wja8EYZOGLMu279I5U6c1BTEN2SWQcbrrngNF%2BABc%3D",
+   "source": "cheapshark",
+   "title": "Totally Accurate Battle Simulator",
+   "store": "Gamesplanet",
+   "category": "Gaming",
+   "price": 5.82,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 70,
+   "url": "https://www.cheapshark.com/redirect?dealID=h0wja8EYZOGLMu279I5U6c1BTEN2SWQcbrrngNF%2BABc%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 85800
+  },
+  {
+   "id": "cheapshark:LECv8shO%2BwmKG1JncbLzvoZNjYFqPayTs43X8YR6jA4%3D",
+   "source": "cheapshark",
+   "title": "Loddlenaut",
+   "store": "Gamesplanet",
+   "category": "Gaming",
+   "price": 5.88,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 70,
+   "url": "https://www.cheapshark.com/redirect?dealID=LECv8shO%2BwmKG1JncbLzvoZNjYFqPayTs43X8YR6jA4%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1644940/header.jpg?t=1785749996",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 3054
+  },
+  {
+   "id": "cheapshark:a%2FNIK7rGEabsywqqgG62EjUp%2BQGT2CA2dNG%2BRnRUkpg%3D",
+   "source": "cheapshark",
+   "title": "Loddlenaut",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 5.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 70,
+   "url": "https://www.cheapshark.com/redirect?dealID=a%2FNIK7rGEabsywqqgG62EjUp%2BQGT2CA2dNG%2BRnRUkpg%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1644940/header.jpg?t=1785749996",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 3054
+  },
+  {
+   "id": "cheapshark:4u%2Bo66Ljwy4OBTlav2tAKWp3AiI0QZLOOY4TDvCCaX0%3D",
+   "source": "cheapshark",
+   "title": "Trombone Champ",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 4.49,
+   "oldPrice": 14.99,
+   "currency": "USD",
+   "discount": 70,
+   "url": "https://www.cheapshark.com/redirect?dealID=4u%2Bo66Ljwy4OBTlav2tAKWp3AiI0QZLOOY4TDvCCaX0%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1059990/capsule_231x87.jpg?t=1789361594",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 7220
+  },
+  {
+   "id": "cheapshark:q7VXMg1kWeoEvjqImjZCpFcAbfrE4nVxSkaxCZOFyKI%3D",
+   "source": "cheapshark",
+   "title": "Neon White",
+   "store": "GameBillet",
+   "category": "Gaming",
+   "price": 7.74,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 69,
+   "url": "https://www.cheapshark.com/redirect?dealID=q7VXMg1kWeoEvjqImjZCpFcAbfrE4nVxSkaxCZOFyKI%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12863
+  },
+  {
+   "id": "cheapshark:AkuAsgHv5TK1EGERpa1Uiz0yx289lRM5MAdaAfocwtQ%3D",
+   "source": "cheapshark",
+   "title": "Loddlenaut",
+   "store": "DreamGame",
+   "category": "Gaming",
+   "price": 6,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 69,
+   "url": "https://www.cheapshark.com/redirect?dealID=AkuAsgHv5TK1EGERpa1Uiz0yx289lRM5MAdaAfocwtQ%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1644940/header.jpg?t=1785749996",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 3054
+  },
+  {
+   "id": "cheapshark:4CzAbgMo7xzgXHn2B5hRps8Pph3tnVclvRbXcNm9ir4%3D",
+   "source": "cheapshark",
+   "title": "Loddlenaut",
+   "store": "AllYouPlay",
+   "category": "Gaming",
+   "price": 6,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 69,
+   "url": "https://www.cheapshark.com/redirect?dealID=4CzAbgMo7xzgXHn2B5hRps8Pph3tnVclvRbXcNm9ir4%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1644940/header.jpg?t=1785749996",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 3054
+  },
+  {
+   "id": "cheapshark:36xEo0C%2Bqf2%2FWrRZ9zmcrgMxdimFWUdZwVWo5EOk6aw%3D",
+   "source": "cheapshark",
+   "title": "West of Loathing",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 3.4,
+   "oldPrice": 10.99,
+   "currency": "USD",
+   "discount": 69,
+   "url": "https://www.cheapshark.com/redirect?dealID=36xEo0C%2Bqf2%2FWrRZ9zmcrgMxdimFWUdZwVWo5EOk6aw%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/597220/capsule_231x87.jpg?t=1671704325",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 8735
+  },
+  {
+   "id": "cheapshark:wvWb9UuzzlKag6aKDvz2LliBhHeslveoOGYMB5F%2BubE%3D",
+   "source": "cheapshark",
+   "title": "Neon White",
+   "store": "IndieGala",
+   "category": "Gaming",
+   "price": 7.78,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 68,
+   "url": "https://www.cheapshark.com/redirect?dealID=wvWb9UuzzlKag6aKDvz2LliBhHeslveoOGYMB5F%2BubE%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12863
+  },
+  {
+   "id": "cheapshark:J7D78grby1794V2BvOXq3sIW7yJEttbnntiilxA0SRs%3D",
+   "source": "cheapshark",
+   "title": "Neon White",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 8.12,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 67,
+   "url": "https://www.cheapshark.com/redirect?dealID=J7D78grby1794V2BvOXq3sIW7yJEttbnntiilxA0SRs%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12863
+  },
+  {
+   "id": "cheapshark:AiM8UjpNmfMREsCUlJO%2B3WPQnIO5KB6ocAi3cRh8%2F0g%3D",
+   "source": "cheapshark",
+   "title": "Keep Talking and Nobody Explodes",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 4.94,
+   "oldPrice": 14.99,
+   "currency": "USD",
+   "discount": 67,
+   "url": "https://www.cheapshark.com/redirect?dealID=AiM8UjpNmfMREsCUlJO%2B3WPQnIO5KB6ocAi3cRh8%2F0g%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/341800/capsule_231x87.jpg?t=1797889593",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 8175
+  },
+  {
+   "id": "cheapshark:UH8tnDsqt0msa%2FrhouYTJ%2FeXBv%2BKkttYEyaLRv6G4pc%3D",
+   "source": "cheapshark",
+   "title": "Neon White",
+   "store": "Gamesplanet",
+   "category": "Gaming",
+   "price": 8.45,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 66,
+   "url": "https://www.cheapshark.com/redirect?dealID=UH8tnDsqt0msa%2FrhouYTJ%2FeXBv%2BKkttYEyaLRv6G4pc%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12863
+  },
+  {
+   "id": "cheapshark:pO%2FtuHV7LmgyBVlijdfKOZwFj%2BMZt6idI59SsEfVCPA%3D",
+   "source": "cheapshark",
+   "title": "Totally Accurate Battle Simulator",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 6.79,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 66,
+   "url": "https://www.cheapshark.com/redirect?dealID=pO%2FtuHV7LmgyBVlijdfKOZwFj%2BMZt6idI59SsEfVCPA%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 85800
+  },
+  {
+   "id": "cheapshark:zSMMIWvaNEH%2FXFrD9qeX9vCB697eyJn8%2FUr%2BMe5n1R8%3D",
+   "source": "cheapshark",
+   "title": "Totally Accurate Battle Simulator",
+   "store": "DreamGame",
+   "category": "Gaming",
+   "price": 6.8,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 65,
+   "url": "https://www.cheapshark.com/redirect?dealID=zSMMIWvaNEH%2FXFrD9qeX9vCB697eyJn8%2FUr%2BMe5n1R8%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 85800
+  },
+  {
+   "id": "cheapshark:3Q%2BBQWT09byGHG9jjAUoPdB2iUBGQITHEKcjG8lqnuU%3D",
+   "source": "cheapshark",
+   "title": "Neon White",
+   "store": "WinGameStore",
+   "category": "Gaming",
+   "price": 9.59,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 61,
+   "url": "https://www.cheapshark.com/redirect?dealID=3Q%2BBQWT09byGHG9jjAUoPdB2iUBGQITHEKcjG8lqnuU%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12863
+  },
+  {
+   "id": "cheapshark:BRo3nj6OKjQ8b7t1nXm42A2Uy%2B7fakFU7%2FP4Kx31tIo%3D",
+   "source": "cheapshark",
+   "title": "Neon White",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 60,
+   "url": "https://www.cheapshark.com/redirect?dealID=BRo3nj6OKjQ8b7t1nXm42A2Uy%2B7fakFU7%2FP4Kx31tIo%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12863
+  },
+  {
+   "id": "cheapshark:WaD36GG7wqR7LL2MeXoc%2FALtkIj9m7FiDn3CcHfVci4%3D",
+   "source": "cheapshark",
+   "title": "Neon White",
+   "store": "Epic Games Store",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 60,
+   "url": "https://www.cheapshark.com/redirect?dealID=WaD36GG7wqR7LL2MeXoc%2FALtkIj9m7FiDn3CcHfVci4%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12863
+  },
+  {
+   "id": "cheapshark:W6%2BKzySrcGU8cT580VqrqMOAV0dNusTrNnQE06%2FtxK8%3D",
+   "source": "cheapshark",
+   "title": "A Space for the Unbound",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 7.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 60,
+   "url": "https://www.cheapshark.com/redirect?dealID=W6%2BKzySrcGU8cT580VqrqMOAV0dNusTrNnQE06%2FtxK8%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1201270/capsule_231x87.jpg?t=1797560828",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 4537
+  },
+  {
+   "id": "cheapshark:bsPGk2J%2FIg6QFwEhyD%2BDsrXDw7aa%2B51Fen4kg2rfRTA%3D",
+   "source": "cheapshark",
+   "title": "The Case of the Golden Idol",
+   "store": "GameBillet",
+   "category": "Gaming",
+   "price": 7.15,
+   "oldPrice": 17.99,
+   "currency": "USD",
+   "discount": 60,
+   "url": "https://www.cheapshark.com/redirect?dealID=bsPGk2J%2FIg6QFwEhyD%2BDsrXDw7aa%2B51Fen4kg2rfRTA%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/71f6989b1a20b121d7ad64e1191fb65a9520c498/header.jpg?t=1796664144",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6682
+  },
+  {
+   "id": "cheapshark:0gEIo2T%2BwZwoeDeVyapDjDDTNinNB8G0Qx%2BZPcUGKTs%3D",
+   "source": "cheapshark",
+   "title": "The Case of the Golden Idol",
+   "store": "IndieGala",
+   "category": "Gaming",
+   "price": 7.19,
+   "oldPrice": 17.99,
+   "currency": "USD",
+   "discount": 60,
+   "url": "https://www.cheapshark.com/redirect?dealID=0gEIo2T%2BwZwoeDeVyapDjDDTNinNB8G0Qx%2BZPcUGKTs%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/71f6989b1a20b121d7ad64e1191fb65a9520c498/header.jpg?t=1796664144",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6682
+  },
+  {
+   "id": "cheapshark:mj07NUruL%2F1QevMO9OXAXlUlkSnnrFPFMu30O%2FHUKdI%3D",
+   "source": "cheapshark",
+   "title": "The Henry Stickmin Collection",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 5.99,
+   "oldPrice": 14.99,
+   "currency": "USD",
+   "discount": 60,
+   "url": "https://www.cheapshark.com/redirect?dealID=mj07NUruL%2F1QevMO9OXAXlUlkSnnrFPFMu30O%2FHUKdI%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1089980/capsule_231x87.jpg?t=1781289354",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 41492
+  },
+  {
+   "id": "cheapshark:xu52TZs1%2BFfaV0izYydPpFZqCeFKX5i7qgOCwUwjNB4%3D",
+   "source": "cheapshark",
+   "title": "West of Loathing",
+   "store": "GOG",
+   "category": "Gaming",
+   "price": 4.39,
+   "oldPrice": 10.99,
+   "currency": "USD",
+   "discount": 60,
+   "url": "https://www.cheapshark.com/redirect?dealID=xu52TZs1%2BFfaV0izYydPpFZqCeFKX5i7qgOCwUwjNB4%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/597220/capsule_231x87.jpg?t=1671704325",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 8735
+  },
+  {
+   "id": "cheapshark:tsRBT0bnQNf2zVIfwPow8VyWEziyobraurQhtnR5qcE%3D",
+   "source": "cheapshark",
+   "title": "OneShot",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 3.99,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 60,
+   "url": "https://www.cheapshark.com/redirect?dealID=tsRBT0bnQNf2zVIfwPow8VyWEziyobraurQhtnR5qcE%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/420530/capsule_231x87.jpg?t=1797837920",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 33539
+  },
+  {
+   "id": "cheapshark:3YHp7PjkPSYI5h2Ldx4C3%2FM7qmhZvfozhozDAEqOaYY%3D",
+   "source": "cheapshark",
+   "title": "A Building Full of Cats",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 1.19,
+   "oldPrice": 2.99,
+   "currency": "USD",
+   "discount": 60,
+   "url": "https://www.cheapshark.com/redirect?dealID=3YHp7PjkPSYI5h2Ldx4C3%2FM7qmhZvfozhozDAEqOaYY%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1969080/capsule_231x87.jpg?t=1786300731",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 2109
+  },
+  {
+   "id": "cheapshark:t7NDfcJa4ozO4mtP9gLwN9te0Hoo5Xebs2sbakd0CY0%3D",
+   "source": "cheapshark",
+   "title": "Crime Scene Cleaner",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 20.32,
+   "oldPrice": 49.98,
+   "currency": "USD",
+   "discount": 59,
+   "url": "https://www.cheapshark.com/redirect?dealID=t7NDfcJa4ozO4mtP9gLwN9te0Hoo5Xebs2sbakd0CY0%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1040200/a305a7831bee10a091625950d6cd3cdb97f72a22/header.jpg?t=1790922726",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 16134
+  },
+  {
+   "id": "cheapshark:9INL5wpSBqcUkZgtXwPlwIRSPUL9nyankmbiH7P%2Fhis%3D",
+   "source": "cheapshark",
+   "title": "Neon White",
+   "store": "GreenManGaming",
+   "category": "Gaming",
+   "price": 10,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 59,
+   "url": "https://www.cheapshark.com/redirect?dealID=9INL5wpSBqcUkZgtXwPlwIRSPUL9nyankmbiH7P%2Fhis%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12863
+  },
+  {
+   "id": "cheapshark:%2Bework5HMQ58NZgZFDq%2BOKbl3ZeVvAPUzSHXzpD%2F%2B9g%3D",
+   "source": "cheapshark",
+   "title": "Neon White",
+   "store": "GamersGate",
+   "category": "Gaming",
+   "price": 10,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 59,
+   "url": "https://www.cheapshark.com/redirect?dealID=%2Bework5HMQ58NZgZFDq%2BOKbl3ZeVvAPUzSHXzpD%2F%2B9g%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 12863
+  },
+  {
+   "id": "cheapshark:wVs3OqQgcDgXKTCFapngp%2FsvpX2SFIAvidpiwuE41uQ%3D",
+   "source": "cheapshark",
+   "title": "The Case of the Golden Idol",
+   "store": "GreenManGaming",
+   "category": "Gaming",
+   "price": 7.29,
+   "oldPrice": 17.99,
+   "currency": "USD",
+   "discount": 59,
+   "url": "https://www.cheapshark.com/redirect?dealID=wVs3OqQgcDgXKTCFapngp%2FsvpX2SFIAvidpiwuE41uQ%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/71f6989b1a20b121d7ad64e1191fb65a9520c498/header.jpg?t=1796664144",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6682
+  },
+  {
+   "id": "cheapshark:hf3MEwoFRemZ17nQFdqnMARvoJ4Pnw6Ib8FvPqdvxOM%3D",
+   "source": "cheapshark",
+   "title": "Sam and Max: Beyond Time and Space",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 8.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 55,
+   "url": "https://www.cheapshark.com/redirect?dealID=hf3MEwoFRemZ17nQFdqnMARvoJ4Pnw6Ib8FvPqdvxOM%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1747050/capsule_231x87.jpg?t=1748294807",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 512
+  },
+  {
+   "id": "cheapshark:CgVzZiPjuMWohLMahx2acRjnYWkfS9yOJPGmeA9o5Rs%3D",
+   "source": "cheapshark",
+   "title": "The Case of the Golden Idol",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 8.09,
+   "oldPrice": 17.99,
+   "currency": "USD",
+   "discount": 55,
+   "url": "https://www.cheapshark.com/redirect?dealID=CgVzZiPjuMWohLMahx2acRjnYWkfS9yOJPGmeA9o5Rs%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/71f6989b1a20b121d7ad64e1191fb65a9520c498/header.jpg?t=1796664144",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6682
+  },
+  {
+   "id": "cheapshark:zEtLFLULoGyMSgCc9Ysvp31Evm6v%2Fn%2FGPdI7YobK4fc%3D",
+   "source": "cheapshark",
+   "title": "The Case of the Golden Idol",
+   "store": "GOG",
+   "category": "Gaming",
+   "price": 8.09,
+   "oldPrice": 17.99,
+   "currency": "USD",
+   "discount": 55,
+   "url": "https://www.cheapshark.com/redirect?dealID=zEtLFLULoGyMSgCc9Ysvp31Evm6v%2Fn%2FGPdI7YobK4fc%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/71f6989b1a20b121d7ad64e1191fb65a9520c498/header.jpg?t=1796664144",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6682
+  },
+  {
+   "id": "cheapshark:naILG0makeoauOzTD6JtqZX2QxI73mlBHCj9N6QP0nc%3D",
+   "source": "cheapshark",
+   "title": "The Case of the Golden Idol",
+   "store": "Epic Games Store",
+   "category": "Gaming",
+   "price": 8.09,
+   "oldPrice": 17.99,
+   "currency": "USD",
+   "discount": 55,
+   "url": "https://www.cheapshark.com/redirect?dealID=naILG0makeoauOzTD6JtqZX2QxI73mlBHCj9N6QP0nc%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/71f6989b1a20b121d7ad64e1191fb65a9520c498/header.jpg?t=1796664144",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6682
+  },
+  {
+   "id": "cheapshark:yl5nrVHi%2F0aqLJYnCu0Ju2ASyy9J3oB4RJQXxnlCAxI%3D",
+   "source": "cheapshark",
+   "title": "As Long As Youre Here",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 4.49,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 55,
+   "url": "https://www.cheapshark.com/redirect?dealID=yl5nrVHi%2F0aqLJYnCu0Ju2ASyy9J3oB4RJQXxnlCAxI%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3309750/61afdb13c28f2042d9f94a9551fb6918ee8fe667/header.jpg?t=1796303546",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 537
+  },
+  {
+   "id": "cheapshark:4PTBwJj54GHtbfUEsTQJJN81kfKlHSqEEgUXoinoeis%3D",
+   "source": "cheapshark",
+   "title": "Shelldiver",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 2.24,
+   "oldPrice": 4.99,
+   "currency": "USD",
+   "discount": 55,
+   "url": "https://www.cheapshark.com/redirect?dealID=4PTBwJj54GHtbfUEsTQJJN81kfKlHSqEEgUXoinoeis%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3862670/e967f8f5201f55f7b098bf3b9a54c8c8f38012b3/header.jpg?t=1790864377",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 5160
+  },
+  {
+   "id": "cheapshark:6DO4PQx44MN%2FmSvmswWtLB3Ddhm3%2BVHdNRvaBaYa4xk%3D",
+   "source": "cheapshark",
+   "title": "Chants of Sennaar",
+   "store": "GameBillet",
+   "category": "Gaming",
+   "price": 9.48,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 52,
+   "url": "https://www.cheapshark.com/redirect?dealID=6DO4PQx44MN%2FmSvmswWtLB3Ddhm3%2BVHdNRvaBaYa4xk%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 13834
+  },
+  {
+   "id": "cheapshark:j7hLQHYvXJGn6JNNg6K%2FCDYFNzCT81WWI6NZrxgUKz8%3D",
+   "source": "cheapshark",
+   "title": "Chants of Sennaar",
+   "store": "GreenManGaming",
+   "category": "Gaming",
+   "price": 9.56,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 52,
+   "url": "https://www.cheapshark.com/redirect?dealID=j7hLQHYvXJGn6JNNg6K%2FCDYFNzCT81WWI6NZrxgUKz8%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 13834
+  },
+  {
+   "id": "cheapshark:CtcgkF7KTH%2FJXqn173AaFZWVlbE84X1fvf%2FTvZs5kMU%3D",
+   "source": "cheapshark",
+   "title": "Bomb Rush Cyberfunk",
+   "store": "GOG",
+   "category": "Gaming",
+   "price": 19.99,
+   "oldPrice": 39.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=CtcgkF7KTH%2FJXqn173AaFZWVlbE84X1fvf%2FTvZs5kMU%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1353230/capsule_231x87.jpg?t=1785851738",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 10488
+  },
+  {
+   "id": "cheapshark:KRmlp%2Bxs3us%2FWeh0qP4%2F1OK1ztyacYH7t1NOwh4VTbo%3D",
+   "source": "cheapshark",
+   "title": "Bomb Rush Cyberfunk",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 19.99,
+   "oldPrice": 39.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=KRmlp%2Bxs3us%2FWeh0qP4%2F1OK1ztyacYH7t1NOwh4VTbo%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1353230/capsule_231x87.jpg?t=1785851738",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 10488
+  },
+  {
+   "id": "cheapshark:xMBx2VnqOPc3VixbK8d%2BEYngRSgPOo8ngRAiCrqjwKo%3D",
+   "source": "cheapshark",
+   "title": "A Hat in Time",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 14.99,
+   "oldPrice": 29.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=xMBx2VnqOPc3VixbK8d%2BEYngRSgPOo8ngRAiCrqjwKo%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/253230/capsule_231x87.jpg?t=1790173529",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 29453
+  },
+  {
+   "id": "cheapshark:05mgyO%2FqwVMBYiHdSE%2BTWMBpQrFQ6yUEVmWOK63gqeA%3D",
+   "source": "cheapshark",
+   "title": "Epic Battle Fantasy 5",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 12.49,
+   "oldPrice": 24.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=05mgyO%2FqwVMBYiHdSE%2BTWMBpQrFQ6yUEVmWOK63gqeA%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/432350/capsule_231x87.jpg?t=1774378150",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 2878
+  },
+  {
+   "id": "cheapshark:bN4nanmJt7dc%2FJUR3OvOvPsv1wGw2Fb9ubnEx%2FZxb8s%3D",
+   "source": "cheapshark",
+   "title": "Pizza Tower",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=bN4nanmJt7dc%2FJUR3OvOvPsv1wGw2Fb9ubnEx%2FZxb8s%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2231450/capsule_231x87.jpg?t=1732516978",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 45903
+  },
+  {
+   "id": "cheapshark:WJEdSYYh74x%2BgnteFdWi1W4feCfyVMXLN1mXKUyz6p0%3D",
+   "source": "cheapshark",
+   "title": "Chants of Sennaar",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=WJEdSYYh74x%2BgnteFdWi1W4feCfyVMXLN1mXKUyz6p0%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 13834
+  },
+  {
+   "id": "cheapshark:rCpAxy2aUt72nx0FGl%2FBOC3fQGkruO8ad6FDf1fQ%2FUg%3D",
+   "source": "cheapshark",
+   "title": "Chants of Sennaar",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=rCpAxy2aUt72nx0FGl%2FBOC3fQGkruO8ad6FDf1fQ%2FUg%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 13834
+  },
+  {
+   "id": "cheapshark:ifJP6gLyKSaO%2F7dOcqxGYWoFH%2B4m5YcDRnXltbK5cDs%3D",
+   "source": "cheapshark",
+   "title": "Chants of Sennaar",
+   "store": "Epic Games Store",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=ifJP6gLyKSaO%2F7dOcqxGYWoFH%2B4m5YcDRnXltbK5cDs%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 13834
+  },
+  {
+   "id": "cheapshark:uMTU1EJti79B3J7t%2BTZVOXATGfzjNvgrUHIV1fhwvHc%3D",
+   "source": "cheapshark",
+   "title": "Chants of Sennaar",
+   "store": "GOG",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=uMTU1EJti79B3J7t%2BTZVOXATGfzjNvgrUHIV1fhwvHc%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 13834
+  },
+  {
+   "id": "cheapshark:ERnNFvfWOHivwzNI0givlot2GH%2Bv8fhpeMxy4A3N3Ys%3D",
+   "source": "cheapshark",
+   "title": "A Space for the Unbound",
+   "store": "GOG",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=ERnNFvfWOHivwzNI0givlot2GH%2Bv8fhpeMxy4A3N3Ys%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1201270/capsule_231x87.jpg?t=1797560828",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 4537
+  },
+  {
+   "id": "cheapshark:Yy2B4FBcp2U3X5FsW%2F46BaL7q%2FyMukDrkLNxLsGJitk%3D",
+   "source": "cheapshark",
+   "title": "A Space for the Unbound",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=Yy2B4FBcp2U3X5FsW%2F46BaL7q%2FyMukDrkLNxLsGJitk%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1201270/capsule_231x87.jpg?t=1797560828",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 4537
+  },
+  {
+   "id": "cheapshark:RwCQHydMe%2FMJuFkzS8q0nn9%2B2K4rDN3jIl11njATmdM%3D",
+   "source": "cheapshark",
+   "title": "Lil Gator Game",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 9.99,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=RwCQHydMe%2FMJuFkzS8q0nn9%2B2K4rDN3jIl11njATmdM%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1586800/36b3e069a7a154328ff852dc3fff76cdc4f9ed6c/header.jpg?t=1772459218",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 4072
+  },
+  {
+   "id": "cheapshark:C8aSazn%2FaidkSXgmhLlkkm1ImQIlg6y1LsjOrF%2FDjfI%3D",
+   "source": "cheapshark",
+   "title": "The Case of the Golden Idol",
+   "store": "WinGameStore",
+   "category": "Gaming",
+   "price": 8.99,
+   "oldPrice": 17.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=C8aSazn%2FaidkSXgmhLlkkm1ImQIlg6y1LsjOrF%2FDjfI%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/71f6989b1a20b121d7ad64e1191fb65a9520c498/header.jpg?t=1796664144",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6682
+  },
+  {
+   "id": "cheapshark:SxBW4i5fFaowX6Rvih%2Fqe9gt6NSe1R8p5OlbRwDoN7E%3D",
+   "source": "cheapshark",
+   "title": "The Case of the Golden Idol",
+   "store": "Fanatical",
+   "category": "Gaming",
+   "price": 8.99,
+   "oldPrice": 17.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=SxBW4i5fFaowX6Rvih%2Fqe9gt6NSe1R8p5OlbRwDoN7E%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/71f6989b1a20b121d7ad64e1191fb65a9520c498/header.jpg?t=1796664144",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6682
+  },
+  {
+   "id": "cheapshark:Zk966kwb7OQwtAAnowqNr3EX4p6wV4Zi7OA%2FQbpTTKg%3D",
+   "source": "cheapshark",
+   "title": "The Case of the Golden Idol",
+   "store": "GamersGate",
+   "category": "Gaming",
+   "price": 8.99,
+   "oldPrice": 17.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=Zk966kwb7OQwtAAnowqNr3EX4p6wV4Zi7OA%2FQbpTTKg%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677770/71f6989b1a20b121d7ad64e1191fb65a9520c498/header.jpg?t=1796664144",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6682
+  },
+  {
+   "id": "cheapshark:IqgNTZ0RAxjeZtfd%2FaiNeVUgHwla5j0FJBpc9K5qpdU%3D",
+   "source": "cheapshark",
+   "title": "Platypus Reclayed",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 7.49,
+   "oldPrice": 14.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=IqgNTZ0RAxjeZtfd%2FaiNeVUgHwla5j0FJBpc9K5qpdU%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2912430/dcb7e5a0a9221025db1a04929493f0986b3cf27e/header.jpg?t=1796989108",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 669
+  },
+  {
+   "id": "cheapshark:zshv3wzX5Vytla7VqlfpdQkHJo4ijwx5oacM1f5EbXM%3D",
+   "source": "cheapshark",
+   "title": "Picayune Dreams",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 2.49,
+   "oldPrice": 4.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=zshv3wzX5Vytla7VqlfpdQkHJo4ijwx5oacM1f5EbXM%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2088840/capsule_231x87.jpg?t=1796318059",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 3649
+  },
+  {
+   "id": "cheapshark:jGii3gQFu6sRGfWHb0ZkBq1lQXfuRcJ%2F8CNrpeM3Iyg%3D",
+   "source": "cheapshark",
+   "title": "A Castle Full of Cats",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 1.99,
+   "oldPrice": 3.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=jGii3gQFu6sRGfWHb0ZkBq1lQXfuRcJ%2F8CNrpeM3Iyg%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2070550/capsule_231x87.jpg?t=1764106481",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 2426
+  },
+  {
+   "id": "cheapshark:OubH0jt4E0rSlsxeAbOAm0WgLDRnbvlHYEgcy0kefoE%3D",
+   "source": "cheapshark",
+   "title": "Hylics",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 1.49,
+   "oldPrice": 2.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=OubH0jt4E0rSlsxeAbOAm0WgLDRnbvlHYEgcy0kefoE%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/397740/capsule_231x87.jpg?t=1796456440",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 6044
+  },
+  {
+   "id": "cheapshark:4JofEgTdvAVzWGrI6IyFMBDa1qzF56%2Fw0rPtOQuTKZ0%3D",
+   "source": "cheapshark",
+   "title": "A Building Full of Cats",
+   "store": "GOG",
+   "category": "Gaming",
+   "price": 0.99,
+   "oldPrice": 1.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=4JofEgTdvAVzWGrI6IyFMBDa1qzF56%2Fw0rPtOQuTKZ0%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1969080/capsule_231x87.jpg?t=1786300731",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 2109
+  },
+  {
+   "id": "cheapshark:VLdnKp9vbcz9x7kbZuxnIaTtxGe8O30uykfiJGdm5RY%3D",
+   "source": "cheapshark",
+   "title": "MAHOUTEQ!",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 0.99,
+   "oldPrice": 1.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=VLdnKp9vbcz9x7kbZuxnIaTtxGe8O30uykfiJGdm5RY%3D",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3793580/7ee9567e12bd796759da808b4b192602bf83acf3/header.jpg?t=1797517737",
+   "endsAt": null,
+   "rating": 99,
+   "reviews": 1550
   }
  ]
 }
