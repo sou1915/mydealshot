@@ -195,3 +195,10 @@ test('the rate line gives the day of the rate, not the day in the visitor time z
   const line = rateLine('es', TEXT.es, { pay: 'COP', own: 'COP', rates: { COP: 3427.1 }, date: '2026-12-24' }, 'es-ES');
   assert.match(line, /24 de diciembre/); assert.equal(rateLine('en', TEXT.en, { pay: 'USD', own: 'USD', rates: {} }, 'en-GB'), '');
 });
+test('shared links: every page has a picture and a title for the preview', () => {
+  const pages = renderPages({ generatedAt: new Date(now).toISOString(), deals: [deal({ title: 'A', price: 3 })] }, '<meta>', now);
+  const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  for (const [path, html] of [['home', home], ...pages].filter(([p]) => !/\.(xml|txt)$/.test(p))) {
+    assert.match(html, /og:image" content="https:\/\//, path); assert.match(html, /og:title" content="[^"]+"/, path); assert.match(html, /summary_large_image/, path);
+  }
+});

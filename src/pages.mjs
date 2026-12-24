@@ -72,7 +72,8 @@ function page(topic, lang, list, stamp, csp) {
   const month = new Date(stamp).toLocaleDateString(dateLocale(lang), { month: 'long', year: 'numeric', timeZone: zone });
   const name = topic ? topic.name[lang] : w.hub, heading = topic && !RULES[topic.key] ? `${name} ${w.deals}` : name;
   const text = facts(list, topic, lang, day), plain = text.join(' ').replace(/<\/?bdi>/g, '');
-  const image = list.find((d) => /steamstatic|gamerpower/.test(d.image ?? ''))?.image;
+  const game = topic && list.find((d) => /steamstatic|gamerpower/.test(d.image ?? ''))?.image;
+  const image = game ? game.replace('capsule_231x87', 'header') : `${SITE}/share.png`; // shown when the link is shared
   const updated = new Date(stamp).toLocaleString(dateLocale(lang), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: zone });
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
@@ -85,7 +86,8 @@ ${csp}
 ${list.length < MIN_GAMES ? '<meta name="robots" content="noindex,follow">\n' : ''}<link rel="canonical" href="${SITE}${pathOf(topic, lang)}">
 ${hreflang(topic)}
 <meta property="og:title" content="${esc(heading)}"><meta property="og:description" content="${plain}">
-<meta property="og:url" content="${SITE}${pathOf(topic, lang)}"><meta property="og:type" content="website">${image ? `<meta property="og:image" content="${esc(image.replace('capsule_231x87', 'header'))}">` : ''}
+<meta property="og:url" content="${SITE}${pathOf(topic, lang)}"><meta property="og:type" content="website"><meta property="og:site_name" content="MyDealShot">
+<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#d9102b">
 <script src="/first.js?v=__V__"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
