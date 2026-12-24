@@ -6,7 +6,7 @@ import * as cheapshark from '../src/sources/cheapshark.mjs';
 import * as steam from '../src/sources/steam.mjs';
 import * as epic from '../src/sources/epic.mjs';
 import * as gamerpower from '../src/sources/gamerpower.mjs';
-import * as ebay from '../src/sources/ebay.mjs';
+import { groupDeals } from '../public/group.js';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
 const deal = (o) => makeDeal({ source: 's', id: 1, title: 'A', store: 'X', category: 'Tech', price: 40, oldPrice: 100, url: 'https://x.test/a', ...o });
@@ -61,8 +61,9 @@ test('a source with entries but no deals is healthy, an empty one is not', async
   assert.equal((await collect(src([null]), {}, now)).sources[0].ok, true);
   assert.equal((await collect(src([]), {}, now)).sources[0].ok, false);
 });
-test('ebay needs an original price in the same currency', () => {
-  const i = (m) => ({ itemId: 'v1|1|0', title: 'T', price: { value: '20.00', currency: 'USD' }, itemWebUrl: 'https://www.ebay.com/itm/1', marketingPrice: m });
-  const out = ebay.parse({ itemSummaries: [i({ originalPrice: { value: '50.00', currency: 'USD' } }), i(undefined), i({ originalPrice: { value: '50.00', currency: 'EUR' } })] }, 'Tech');
-  assert.equal(out[0].discount, 60); assert.equal(out[1], null); assert.equal(out[2], null);
+test('one card per game, cheapest store first', () => {
+  const g = groupDeals([deal({ title: 'Game™: Deluxe', store: 'A', price: 9, reviews: 5 }), deal({ title: 'Game - Deluxe', store: 'B', price: 4, rating: 80, image: 'https://i.test/a.jpg' }), deal({ title: 'Game' })]);
+  assert.equal(g.length, 2);
+  assert.deepEqual(g[0].offers.map((o) => o.store), ['B', 'A']);
+  assert.equal(g[0].price, 4); assert.equal(g[0].reviews, 5); assert.equal(g[0].rating, 80); assert.equal(g[0].image, 'https://i.test/a.jpg');
 });

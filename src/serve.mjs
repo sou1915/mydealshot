@@ -1,12 +1,13 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const files = { '/': ['index.html', 'text/html; charset=utf-8'], '/data/deals.json': ['data/deals.json', 'application/json'] };
+import { extname } from 'node:path';
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const port = process.env.PORT ?? 3000;
 createServer(async (req, res) => {
-  const f = files[req.url.split('?')[0]];
+  const path = new URL(req.url, 'http://localhost').pathname.replace(/\/$/, '/index.html'); // URL() already resolves ".."
   try {
-    if (!f) throw 0;
-    const body = await readFile(new URL('../public/' + f[0], import.meta.url));
-    res.writeHead(200, { 'Content-Type': f[1] }).end(body);
+    if (!types[extname(path)] || path.includes('%')) throw 0;
+    const body = await readFile(new URL('../public' + path, import.meta.url));
+    res.writeHead(200, { 'Content-Type': types[extname(path)] }).end(body);
   } catch { res.writeHead(404).end('Not found'); }
-}).listen(port, () => console.log(`http://localhost:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));

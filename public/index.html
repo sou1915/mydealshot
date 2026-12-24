@@ -1,82 +1,57 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MyDealShot : deals à -50% et plus</title>
-<meta name="description" content="Les promotions de 50% et plus, mises à jour toutes les heures.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyDealShot, jeux PC à -50 % et plus</title>
+<meta name="description" content="Les jeux PC à moitié prix ou moins, avec le meilleur prix trouvé pour chaque jeu, et les jeux gratuits du moment.">
 <link rel="canonical" href="https://mydealshot.net/">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#121513);--card:light-dark(#fff,#1c211e);--ink:light-dark(#17201b,#eef2ef);--soft:light-dark(#5b665f,#9aa69f);--line:light-dark(#dde2de,#2d3530);--accent:light-dark(#0b6b43,#5fd39c);--on:light-dark(#fff,#0c1a13)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
-main,header{max-width:1200px;margin:auto;padding:16px}h1{margin:8px 0 4px;font-size:1.7rem}
-.tag{margin:0 0 4px;font-weight:600}
-#status{color:var(--soft);margin:0}
-.bar{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px;margin-top:16px}
-input,select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:var(--accent)}
-.pic{aspect-ratio:16/8;background:var(--line);width:100%;object-fit:contain;display:block}
-.body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}.meta{color:var(--soft);font-size:.85rem}
-.name{font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.price{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.price b{font-size:1.2rem}.price s{color:var(--soft)}
-.off{margin-left:auto;background:var(--accent);color:var(--on);font-weight:700;padding:2px 8px;border-radius:6px}
-#more{display:block;margin:20px auto;min-height:44px;padding:8px 24px;border:1px solid var(--accent);border-radius:8px;background:none;color:var(--accent);font:inherit;cursor:pointer}
-[hidden]{display:none!important}
-@media(max-width:700px){.bar{grid-template-columns:1fr 1fr}.bar input{grid-column:1/-1}#grid{grid-template-columns:1fr 1fr;gap:10px}.body{padding:10px}}
-</style>
+<meta property="og:title" content="MyDealShot"><meta property="og:description" content="Les jeux PC à moitié prix ou moins, et les jeux gratuits du moment.">
+<meta property="og:url" content="https://mydealshot.net/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#d9102b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<h1>MyDealShot</h1><p class="tag">Deals à -50% et plus</p><p id="status" role="status">Chargement…</p>
-<div class="bar">
-<input id="q" type="search" placeholder="Chercher un produit" aria-label="Chercher un produit">
-<select id="cat" aria-label="Catégorie"><option value="">Toutes catégories</option></select>
-<select id="store" aria-label="Magasin"><option value="">Tous les magasins</option></select>
-<select id="min" aria-label="Remise minimale"><option value="50">-50% et plus</option><option value="70">-70% et plus</option><option value="90">-90% et plus</option><option value="100">Gratuit</option></select>
-<select id="sort" aria-label="Trier"><option value="discount">Plus grosse remise</option><option value="price">Prix le plus bas</option><option value="ends">Finit bientôt</option></select>
-</div>
+<header class="band hero">
+  <nav aria-label="Principal">
+    <a class="logo" href="./"><img src="favicon.svg" alt="" width="32" height="32">MyDealShot</a>
+    <a href="#gratuits">Gratuits</a><a href="#promos">Promos</a>
+  </nav>
+  <div class="lead">
+    <div>
+      <h1 id="headline">Les jeux PC à moitié prix ou moins</h1>
+      <p>Pour chaque jeu, le meilleur prix trouvé.</p>
+      <p id="status" role="status">Chargement des promos…</p>
+    </div>
+    <div id="feature"></div>
+  </div>
 </header>
-<main><div id="grid"></div><button id="more" hidden>Voir plus</button></main>
-<script>
-const $ = (id) => document.getElementById(id), PAGE = 48;
-let data = { deals: [] }, shown = PAGE;
-const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
-const money = (n, c) => n === 0 ? 'Gratuit' : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: c }).format(n);
-function card(d) {
-  const a = el('a', 'card'); a.href = d.url; a.target = '_blank'; a.rel = 'noopener nofollow';
-  const pic = el(d.image ? 'img' : 'div', 'pic');
-  if (d.image) { pic.src = d.image; pic.alt = ''; pic.loading = 'lazy'; pic.onerror = () => pic.replaceWith(el('div', 'pic')); }
-  const body = el('div', 'body'), price = el('div', 'price');
-  price.append(el('b', '', money(d.price, d.currency)), el('s', '', money(d.oldPrice, d.currency)), el('span', 'off', `-${d.discount}%`));
-  body.append(el('div', 'meta', `${d.store} · ${d.category}`), el('div', 'name', d.title));
-  if (d.endsAt) body.append(el('div', 'meta', 'Jusqu’au ' + new Date(d.endsAt).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })));
-  body.append(price); a.append(pic, body); return a;
-}
-function render() {
-  const q = $('q').value.trim().toLowerCase(), min = +$('min').value, now = Date.now();
-  const sorts = { discount: (a, b) => b.discount - a.discount, price: (a, b) => a.price - b.price, ends: (a, b) => (Date.parse(a.endsAt) || Infinity) - (Date.parse(b.endsAt) || Infinity) || 0 };
-  const list = data.deals.filter((d) => d.discount >= min && (!q || d.title.toLowerCase().includes(q)) && (!$('cat').value || d.category === $('cat').value)
-    && (!$('store').value || d.store === $('store').value) && (!d.endsAt || Date.parse(d.endsAt) > now)).sort(sorts[$('sort').value]);
-  $('grid').replaceChildren(...list.slice(0, shown).map(card));
-  if (!list.length) $('grid').append(el('p', '', 'Aucun deal ne correspond à ces filtres.'));
-  $('more').hidden = list.length <= shown;
-  $('status').textContent = `${data.sample ? 'DONNÉES D’ESSAI · ' : ''}${list.length} deals · mis à jour le ${new Date(data.generatedAt).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })}`;
-}
-function options(id, key) {
-  const s = $(id), v = s.value; s.length = 1;
-  for (const x of [...new Set(data.deals.map((d) => d[key]))].sort()) s.add(new Option(x, x));
-  s.value = v; if (s.selectedIndex < 0) s.value = '';
-}
-async function load() {
-  try {
-    const r = await fetch('data/deals.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
-    data = await r.json(); options('cat', 'category'); options('store', 'store'); render();
-  } catch { if (!data.generatedAt) $('status').textContent = 'Impossible de charger les deals. Réessayez dans quelques minutes.'; }
-}
-for (const id of ['q', 'cat', 'store', 'min', 'sort']) $(id).addEventListener('input', () => { shown = PAGE; render(); });
-$('more').onclick = () => { shown += PAGE; render(); };
-load(); setInterval(load, 10 * 60 * 1000);
-</script>
+<main>
+  <section class="band free" id="gratuits" hidden>
+    <h2>Gratuits en ce moment</h2>
+    <div class="scroll" id="free" tabindex="0" role="group" aria-label="Jeux gratuits"></div>
+  </section>
+  <section class="band" id="promos">
+    <h2>Toutes les promos</h2>
+    <form id="filters" role="search">
+      <input id="q" type="search" placeholder="Chercher un jeu" aria-label="Chercher un jeu" autocomplete="off">
+      <select id="store" aria-label="Magasin"><option value="">Magasins</option></select>
+      <select id="sort" aria-label="Trier"><option value="known">Les plus connus</option><option value="discount">Plus grosse remise</option><option value="price">Prix le plus bas</option><option value="rating">Mieux notés</option></select>
+      <div class="scroll chips" id="chips"></div>
+    </form>
+    <p id="count" aria-live="polite"></p>
+    <div id="grid"></div>
+    <button id="more" type="button" hidden>Voir plus de promos</button>
+    <noscript>Activez JavaScript pour voir les promos.</noscript>
+  </section>
+</main>
+<footer class="band">
+  <a class="logo" href="./"><img src="favicon.svg" alt="" width="32" height="32">MyDealShot</a>
+  <p>Prix en dollars US, relevés automatiquement plusieurs fois par jour. Vérifiez le prix final chez le magasin avant d’acheter.</p>
+  <p>Données : <a href="https://www.cheapshark.com">CheapShark</a>, <a href="https://www.gamerpower.com">GamerPower</a>, <a href="https://store.steampowered.com">Steam</a> et <a href="https://store.epicgames.com">Epic Games</a>. MyDealShot n’est affilié à aucun de ces sites.</p>
+</footer>
+<script type="module" src="app.js"></script>
 </body>
 </html>

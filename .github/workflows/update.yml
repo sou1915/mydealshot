@@ -25,9 +25,6 @@ jobs:
         with: { node-version: 22 }
       - run: npm test
       - run: npm run update
-        env:
-          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
-          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
       - name: Save the new deals
         run: |
           git config user.name "github-actions[bot]"

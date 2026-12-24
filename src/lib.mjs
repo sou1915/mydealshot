@@ -1,13 +1,13 @@
 export const MIN_DISCOUNT = 50;
 const KEEP_STALE_MS = 24 * 3600 * 1000;
 
-export async function get(url, type = 'json', headers = {}) {
+export async function get(url) {
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'deals-site/1.0', ...headers },
+    headers: { 'User-Agent': 'deals-site/1.0' },
     signal: AbortSignal.timeout(20_000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).host}`);
-  return type === 'json' ? res.json() : res.text();
+  return res.json();
 }
 
 export const httpsUrl = (u) => {
@@ -15,7 +15,7 @@ export const httpsUrl = (u) => {
 };
 
 // The discount is always computed from the two prices, never taken from a title.
-export function makeDeal({ source, id, title, store, category, price, oldPrice, currency = 'USD', url, image, endsAt }) {
+export function makeDeal({ source, id, title, store, category, price, oldPrice, currency = 'USD', url, image, endsAt, rating, reviews }) {
   price = Number(price); oldPrice = Number(oldPrice);
   const link = httpsUrl(url);
   if (!title || !link || !Number.isFinite(price) || !Number.isFinite(oldPrice)) return null;
@@ -26,6 +26,7 @@ export function makeDeal({ source, id, title, store, category, price, oldPrice, 
     discount: Math.floor((1 - price / oldPrice) * 100 + 1e-9),
     url: link, image: httpsUrl(image),
     endsAt: end && !Number.isNaN(+end) ? end.toISOString() : null,
+    rating: Number(rating) || null, reviews: Number(reviews) || 0,
   };
 }
 
