@@ -10,6 +10,10 @@ import * as gamerpower from '../src/sources/gamerpower.mjs';
 import { groupDeals } from '../public/group.js';
 import { renderPages } from '../src/pages.mjs';
 import { TOPICS } from '../public/topics.js';
+import { addRegions } from '../src/regions.mjs';
+import { PRICE_REGIONS } from '../public/regions.js';
+import { COUNTRIES, countryOf, localize, regionOf } from '../public/local.js';
+import { formatMoney } from '../public/i18n.js';
 import { validAds, withAds } from '../public/ads.js';
 import { GENRES, addGenres, baseTitle, pick } from '../src/genres.mjs';
 import { NAMES, TEXT, detect } from '../public/i18n.js';
@@ -132,4 +136,32 @@ test('topic pages: escaped text, unique titles, thin pages kept out of search', 
   const titles = html.map((h) => h.match(/<title>(.*?)<\/title>/)[1]); assert.equal(new Set(titles).size, titles.length);
   assert.doesNotMatch(files.get('fr/jeux-rpg/index.html'), /noindex/); assert.match(files.get('fr/jeux-course/index.html'), /noindex/);
   const map = files.get('sitemap.xml'); assert.ok(map.includes('/fr/jeux-rpg/</loc>')); assert.ok(!map.includes('/fr/jeux-course/</loc>'));
+});
+test('countries: every time zone leads to one price region', () => {
+  assert.equal(new Set(COUNTRIES).size, COUNTRIES.length); assert.ok(COUNTRIES.length > 200);
+  assert.deepEqual(['Asia/Tokyo', 'Asia/Calcutta', 'Europe/Kiev', 'America/Buenos_Aires', 'Africa/Casablanca', 'America/New_York', 'Mars/Base'].map((z) => regionOf(countryOf(z))),
+    ['jpy', 'inr', 'uah', 'latam', 'mena', 'us', 'us']);
+});
+const steamDeal = (o) => ({ store: 'Steam', title: 'A', price: 6.24, oldPrice: 24.99, currency: 'USD', discount: 75, reviews: 9, appId: 1, ...o });
+test('regions: bundles are dropped, mismatched discounts ignored, a refused region keeps recent prices', async () => {
+  const answer = (o) => Object.fromEntries(Object.entries(o).map(([id, [c, final, initial]]) => [id, { success: true, data: { price_overview: { currency: c, final, initial } } }]));
+  const byCountry = { US: { 1: ['USD', 624, 2499], 2: ['USD', 500, 1000] }, MA: { 1: ['USD', 206, 829] }, FR: { 1: ['EUR', 1999, 2499] } };
+  const fetch = async (ids, c) => { if (c === 'JP') throw new Error('429'); return answer(byCountry[c] ?? {}); };
+  const deals = [steamDeal(), steamDeal({ title: 'Bundle', appId: 2, price: 9 }), steamDeal({ store: 'Fanatical' })];
+  const previous = { jpy: { at: now - 1000, c: 'JPY', p: { 1: [70000, 280000] } }, uah: { at: now - 25 * 3600e3, c: 'UAH', p: { 1: [100, 400] } } };
+  const r = await addRegions(deals, previous, { now, fetch });
+  assert.deepEqual(deals.map((d) => d.appId), [1, undefined, undefined]);
+  assert.deepEqual(r.regions.mena.p, { 1: [206, 829] }); assert.deepEqual(r.regions.eur.p, {});
+  assert.deepEqual(r.regions.jpy.p, { 1: [70000, 280000] }); assert.equal(r.regions.uah, undefined);
+  assert.ok(r.failed.includes('jpy')); assert.ok(!('us' in r.regions));
+});
+test('local prices: ranked in dollars, shown in the country currency', () => {
+  const other = steamDeal({ store: 'Fanatical', price: 5, appId: undefined }), deals = [steamDeal(), other];
+  assert.equal(groupDeals(localize(deals, null))[0].store, 'Fanatical');
+  const ma = groupDeals(localize(deals, { c: 'USD', p: { 1: [206, 829] } }));
+  assert.equal(ma.length, 1); assert.equal(ma[0].store, 'Steam'); assert.equal(ma[0].price, 2.06);
+  const jp = groupDeals(localize(deals, { c: 'JPY', p: { 1: [70000, 280000] } }));
+  assert.equal(jp.length, 1); assert.equal(jp[0].store, 'Fanatical'); assert.equal(jp[0].offers[1].price, 700);
+  assert.match(formatMoney('en', 700, 'JPY'), /^¥700$/); assert.match(formatMoney('en', 13.99, 'CAD'), /^CA\$13\.99$/); assert.match(formatMoney('en', 0.5, 'USD'), /^\$0\.50$/);
+  assert.equal(formatMoney('en', 5, 'USD', 0), '$5');
 });

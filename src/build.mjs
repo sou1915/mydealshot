@@ -22,5 +22,8 @@ for (const [path, body] of pages) {
   await writeFile(file, body.replaceAll('__V__', version));
 }
 console.log(`${pages.size - 2} topic pages`);
+const regions = await readFile(new URL('../data/steam-prices.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => ({}));
+await mkdir(new URL('data/steam/', to), { recursive: true });
+for (const [region, { c, p }] of Object.entries(regions)) await writeFile(new URL(`data/steam/${region}.json`, to), JSON.stringify({ c, p }));
 await writeFile(new URL('version.json', to), JSON.stringify({ version }));
 console.log(`dist/ version ${version}`);

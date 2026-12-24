@@ -1,6 +1,7 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { collect } from './lib.mjs';
 import { addGenres } from './genres.mjs';
+import { addRegions } from './regions.mjs';
 import * as cheapshark from './sources/cheapshark.mjs';
 import * as steam from './sources/steam.mjs';
 import * as epic from './sources/epic.mjs';
@@ -17,6 +18,13 @@ const cache = await readFile(genreFile, 'utf8').then(JSON.parse).catch(() => ({}
 const g = await addGenres(result.deals, cache);
 console.log(`genres known for ${g.known} of ${g.games} games (${g.asked} looked up)`);
 await writeFile(genreFile, JSON.stringify(Object.fromEntries(Object.entries(cache).sort(([a], [b]) => a < b ? -1 : 1)), null, 1));
+const regionFile = new URL('../data/steam-prices.json', import.meta.url);
+const known = await readFile(regionFile, 'utf8').then(JSON.parse).catch(() => ({}));
+try {
+  const r = await addRegions(result.deals, known);
+  console.log(`Steam prices of ${r.games} games in ${Object.keys(r.regions).length} regions${r.failed.length ? `, no answer for ${r.failed.join(' ')}` : ''}`);
+  await writeFile(regionFile, `{\n${Object.entries(r.regions).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
+} catch (e) { console.log(`Steam prices by region unavailable: ${e.message}`); } // the site then shows US prices
 const tmp = new URL(file.href + '.tmp');
 await writeFile(tmp, JSON.stringify(result, null, 1));
 await rename(tmp, file);

@@ -34,6 +34,6 @@ export async function addGenres(deals, cache, { now = Date.now(), limit = 60, fi
       try { cache[k] = { genres: await find(g.title, g.appId), at: now }; } catch { /* Steam did not answer: try again next time */ }
     }));
   }
-  for (const d of deals) { d.genres = cache[plain(d.title)]?.genres ?? []; delete d.appId; }
+  for (const d of deals) { d.genres = cache[plain(d.title)]?.genres ?? []; if (d.store !== 'Steam') delete d.appId; }
   return { asked: todo.length, known: [...games.keys()].filter((k) => cache[k]?.genres.length).length, games: games.size };
 }

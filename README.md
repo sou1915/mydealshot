@@ -21,6 +21,12 @@ Deux mécanismes se complètent :
 
 `data/genres.json` garde les genres trouvés sur Steam. Un jeu sans genre peut y être complété à la main (`"genres": ["action"]`).
 
+## Prix par pays
+
+`src/regions.mjs` demande à Steam, à chaque mise à jour, le prix de chaque jeu dans ses 41 zones de prix hors États-Unis (`data/steam-prices.json`).
+Le site montre celui du pays du visiteur, trouvé par le fuseau horaire ou choisi dans le menu. Rien n'est envoyé.
+Les pays et leurs zones sont dans `public/regions.js`. Les autres magasins ne publient ici que leur prix américain, signalé sur la carte.
+
 ## Pages pour Google
 
 `src/pages.mjs` génère à chaque mise à jour une page HTML par sujet et par langue (`/fr/jeux-gratuits/`, `/en/rpg-games/`...),

@@ -1,9 +1,10 @@
 import { groupDeals } from './group.js?v=__V__';
 import { TOPICS, pathOf } from './topics.js?v=__V__';
 import { validAds, withAds } from './ads.js?v=__V__';
+import { COUNTRIES, countryName, countryOf, localPrices, localize, regionOf } from './local.js?v=__V__';
 import { NAMES, TEXT, detect, dateLocale, formatMoney, formatPercent } from './i18n.js?v=__V__';
 const $ = (id) => document.getElementById(id), PAGE = 36, HOUR = 36e5, root = document.documentElement;
-let ads = [], games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, failed = false;
+let ads = [], deals = [], games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, failed = false;
 
 // Private browsing can refuse storage; the choice then lasts for this visit only.
 const saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -11,6 +12,9 @@ const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const asked = new URLSearchParams(location.search).get('lang'); // set by the links on the topic pages
 let lang = [asked, saved('lang')].find((l) => Object.hasOwn(NAMES, l ?? '')) ?? detect(zone, navigator.languages), t = TEXT[lang];
+
+let country = COUNTRIES.includes(saved('country')) ? saved('country') : countryOf(zone);
+const abroad = () => regionOf(country) !== 'us';
 
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null)); return e; };
 const ltr = (e) => { e.dir = 'ltr'; return e; }; // prices and percentages keep their order inside Arabic text
@@ -40,9 +44,10 @@ const price = (d) => el('span', 'price', ltr(el('b', '', money(d.price, d.curren
 const rating = (d) => d.rating && d.reviews >= 50 ? t.positive(d.rating) : null;
 
 function card(d) {
-  const main = link('', d, picture(d.image), el('h3', '', d.title), el('span', 'row', price(d), el('span', 'at', d.store)), rating(d) && el('span', 'note', rating(d)), ends(d));
+  const main = link('', d, picture(d.image), el('h3', '', d.title), el('span', 'row', price(d), el('span', 'at', d.store)), rating(d) && el('span', 'note', rating(d)), ends(d), abroad() && !d.local ? el('span', 'note', t.usPrice) : null);
   const c = el('article', 'card', ltr(el('span', 'tag', percent(d.discount))), main);
-  if (d.offers.length > 1) c.append(el('details', '', el('summary', '', t.compare(d.offers.length)), ...d.offers.map((o) => link('', o, el('span', '', o.store), ltr(el('b', '', money(o.price, o.currency)))))));
+  if (d.offers.length > 1) c.append(el('details', '', el('summary', '', t.compare(d.offers.length)), ...d.offers.map((o) => link('', o, el('span', '', o.store), ltr(el('b', '', money(o.price, o.currency))))),
+    abroad() && d.offers.some((o) => o.local) ? el('span', 'note', t.usOthers) : null));
   return c;
 }
 function adCard(a) {
@@ -57,12 +62,13 @@ const CHIPS = {
   all: [() => t.all, () => true],
   p75: [() => t.atLeast(isolate(percent(75))), (d) => d.discount >= 75],
   p90: [() => t.atLeast(isolate(percent(90))), (d) => d.discount >= 90],
-  u5: [() => t.under(isolate(money(5, 'USD', 0))), (d) => d.price < 5],
+  u5: [() => t.under(isolate(money(5, 'USD', 0))), (d) => worth(d) < 5],
   good: [() => t.good, (d) => d.rating >= 85 && d.reviews >= 50],
   soon: [() => t.soon, (d) => d.endsAt && Date.parse(d.endsAt) - Date.now() < 72 * HOUR],
 };
+const worth = (d) => d.worth ?? d.price; // a price in US dollars, to compare and filter
 const known = (a, b) => b.reviews - a.reviews || b.discount - a.discount;
-const SORTS = { known, discount: (a, b) => b.discount - a.discount || known(a, b), price: (a, b) => a.price - b.price || known(a, b), rating: (a, b) => (b.reviews >= 50 ? b.rating : 0) - (a.reviews >= 50 ? a.rating : 0) || known(a, b) };
+const SORTS = { known, discount: (a, b) => b.discount - a.discount || known(a, b), price: (a, b) => worth(a) - worth(b) || known(a, b), rating: (a, b) => (b.reviews >= 50 ? b.rating : 0) - (a.reviews >= 50 ? a.rating : 0) || known(a, b) };
 
 const live = () => games.filter((d) => !d.endsAt || Date.parse(d.endsAt) > Date.now());
 
@@ -93,16 +99,22 @@ function renderGrid() {
     $('grid').append(el('div', 'empty', el('p', '', t.empty), reset));
   }
 }
+// Runs when the deals or the country change; an answer for a country no longer selected is dropped.
+async function showPrices() {
+  const asked = country, prices = await localPrices(asked);
+  if (asked !== country) return;
+  games = groupDeals(localize(deals, prices)); renderTop(); renderGrid();
+}
 async function load() {
   try {
     const r = await fetch('data/deals.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
     const data = await r.json(), next = new Date(data.generatedAt);
     if (stamp && +next === +stamp) return;
-    stamp = next; failed = false; games = groupDeals(data.deals);
+    stamp = next; failed = false; deals = data.deals;
     const s = $('store'), was = s.value; s.length = 1;
     for (const name of [...new Set(data.deals.filter((d) => d.price > 0).map((d) => d.store))].sort()) s.add(new Option(name, name));
     s.value = was; if (s.selectedIndex < 0) s.value = '';
-    renderTop(); renderGrid();
+    await showPrices();
   } catch { if (!stamp) { failed = true; $('status').textContent = t.failed; } }
 }
 function setLang(next) {
@@ -112,6 +124,8 @@ function setLang(next) {
   $('q').placeholder = t.search;
   $('topics').replaceChildren(...TOPICS.map((x) => { const a = el('a', '', x.name[lang]); a.href = pathOf(x, lang); return a; }));
   for (const [id, key] of [['q', 'search'], ['store', 'store'], ['sort', 'sort'], ['lang', 'language']]) $(id).setAttribute('aria-label', t[key]);
+  $('country').replaceChildren(...COUNTRIES.map((c) => [countryName(lang, c), c]).sort((a, b) => a[0].localeCompare(b[0], lang)).map(([name, c]) => new Option(name, c)));
+  $('country').value = country;
   $('lang').value = lang; $('langcode').textContent = lang === 'ar' ? 'ع' : lang.toUpperCase();
   $('chips').replaceChildren(...Object.entries(CHIPS).map(([k, [label]]) => {
     const b = el('button', '', label()); b.type = 'button'; b.dataset.k = k;
@@ -135,6 +149,7 @@ $('theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; s
 system.addEventListener('change', showTheme);
 for (const [code, name] of Object.entries(NAMES)) $('lang').add(new Option(name, code));
 $('lang').addEventListener('change', () => { save('lang', $('lang').value); setLang($('lang').value); });
+$('country').addEventListener('change', () => { country = $('country').value; save('country', country); if (stamp) showPrices(); });
 for (const id of ['q', 'store', 'sort']) $(id).addEventListener('input', () => { shown = PAGE; renderGrid(); });
 $('filters').addEventListener('submit', (e) => e.preventDefault());
 $('more').onclick = () => { shown += PAGE; renderGrid(); };
