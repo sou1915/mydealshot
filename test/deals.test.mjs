@@ -16,6 +16,7 @@ import { COUNTRIES, countryOf, localize, placeOf, regionOf } from '../public/loc
 import { fileInTar, updateRates } from '../src/rates.mjs';
 import { CURRENCIES } from '../public/regions.js';
 import { formatMoney } from '../public/i18n.js';
+import { rateLine } from '../public/card.js';
 import { validAds, withAds } from '../public/ads.js';
 import { GENRES, addGenres, baseTitle, pick } from '../src/genres.mjs';
 import { NAMES, TEXT, detect } from '../public/i18n.js';
@@ -84,7 +85,10 @@ test('language follows the region, then the device', () => {
   assert.equal(detect('Africa/Casablanca', ['en-US', 'fr-FR']), 'fr');
   assert.equal(detect('Europe/Paris', ['en-GB']), 'fr');
   assert.equal(detect('America/Argentina/Cordoba', []), 'es');
-  assert.equal(detect('Europe/Berlin', ['de-DE', 'en']), 'en');
+  assert.equal(detect('Europe/Berlin', ['en-US']), 'de');
+  assert.equal(detect('Europe/Zurich', ['fr-CH']), 'fr'); assert.equal(detect('Europe/Istanbul', ['tr-TR']), 'tr'); assert.equal(detect('Asia/Jakarta', []), 'id');
+  assert.deepEqual(['America/Manaus', 'Europe/Lisbon', 'America/New_York'].map((z) => detect(z, ['pt-BR'])), ['pt', 'pt', 'pt']);
+  assert.equal(detect('Europe/Warsaw', ['pl', 'constructor']), 'en');
   assert.equal(detect('Asia/Tokyo', ['ja']), 'en');
 });
 test('every language has every text', () => {
@@ -132,7 +136,7 @@ test('topic pages: escaped text, unique titles, thin pages kept out of search', 
   const g = (i, o) => ({ ...deal({ id: i, title: `Game ${i}`, price: 3, reviews: 900, rating: 90 + i }), genres: ['rpg'], ...o });
   const deals = [g(1, { title: '<img src=x onerror=alert(1)> "A" & B' }), g(2), g(3), g(4), g(5, { genres: ['racing'], price: 30, title: 'Fast' })];
   const files = renderPages({ generatedAt: new Date(now).toISOString(), deals }, '<meta>', now);
-  assert.equal(files.size, (TOPICS.length + 1) * 4 + 2);
+  assert.equal(files.size, (TOPICS.length + 1) * Object.keys(NAMES).length + 2);
   const html = [...files].filter(([p]) => p.endsWith('.html')).map(([, h]) => h);
   assert.ok(html.every((h) => !h.includes('<img src=x') && !/undefined|NaN|\[object/.test(h)));
   const titles = html.map((h) => h.match(/<title>(.*?)<\/title>/)[1]); assert.equal(new Set(titles).size, titles.length);
@@ -178,4 +182,16 @@ test('exchange rates: once a day, wild moves left out, last good rates kept for 
   assert.equal((await updateRates(first, { now: at + 6 * 864e5, ...down })).usd.MAD, 10.3061); assert.equal((await updateRates(first, { now: at + 8 * 864e5, ...down })).usd, undefined);
   const tar = Buffer.alloc(2048); tar.write('a.txt', 0); tar.write('00000000003', 124); tar.write('abc', 512); tar.write('b.txt', 1024); tar.write('00000000002', 1148); tar.write('hi', 1536);
   assert.equal(fileInTar(tar, 'b.txt'), 'hi'); assert.throws(() => fileInTar(tar, 'c.txt'));
+});
+test('languages: every text exists in each one, topic addresses are unique', () => {
+  const shape = (o) => Object.entries(o).map(([k, v]) => `${k}:${typeof v === 'object' ? shape(v) : typeof v}`).sort().join();
+  for (const l of Object.keys(NAMES)) {
+    assert.equal(shape(TEXT[l]), shape(TEXT.fr), l);
+    const slugs = TOPICS.map((x) => x.slug[l]); assert.equal(new Set(slugs).size, TOPICS.length, l);
+    assert.ok(slugs.every((s) => /^[a-z0-9-]+$/.test(s)), l); assert.ok(TOPICS.every((x) => x.name[l]), l);
+  }
+});
+test('the rate line gives the day of the rate, not the day in the visitor time zone', () => {
+  const line = rateLine('es', TEXT.es, { pay: 'COP', own: 'COP', rates: { COP: 3427.1 }, date: '2026-12-24' }, 'es-ES');
+  assert.match(line, /24 de diciembre/); assert.equal(rateLine('en', TEXT.en, { pay: 'USD', own: 'USD', rates: {} }, 'en-GB'), '');
 });

@@ -71,7 +71,7 @@ function renderTop() {
   const all = live(), paid = all.filter((d) => d.price > 0), free = all.filter((d) => d.price === 0);
   $('headline').textContent = t.headline(paid.length);
   $('status').textContent = t.updated(day(stamp, true));
-  $('rate').textContent = rateLine(lang, t, place, day);
+  $('rate').textContent = rateLine(lang, t, place, dateLocale(lang, zone));
   const top = paid.filter((d) => (d.rating ?? 75) >= 75 && d.discount >= 60).sort(known)[0] ?? [...paid].sort(known)[0];
   $('feature').replaceChildren(...(top ? [link('big', top, ltr(el('span', 'burst', percent(top.discount))), picture(top.image, true), el('span', 'info', el('h2', '', top.title, el('small', '', `${t.at} ${isolate(top.store)}`)), price(top)))] : []));
   $('gratuits').hidden = !free.length;

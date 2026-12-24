@@ -21,6 +21,12 @@ Deux mécanismes se complètent :
 
 `data/genres.json` garde les genres trouvés sur Steam. Un jeu sans genre peut y être complété à la main (`"genres": ["action"]`).
 
+## Langues
+
+Français, arabe, anglais, espagnol, portugais, allemand, turc et indonésien. La langue suit le pays du visiteur, puis son choix dans le menu.
+Pour en ajouter une : `NAMES`, `COUNTRY_LANGS` et `TEXT` dans `public/i18n.js`, les adresses dans `public/topics.js`, les phrases dans `WORDS` (`src/pages.mjs`).
+Un test signale tout texte oublié.
+
 ## Prix par pays
 
 `src/regions.mjs` demande à Steam, à chaque mise à jour, le prix de chaque jeu dans ses 41 zones de prix hors États-Unis (`data/steam-prices.json`).

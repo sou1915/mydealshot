@@ -22,7 +22,7 @@ let country; try { country = localStorage.country; } catch { /* private browsing
 if (!COUNTRIES.includes(country)) country = countryOf(Intl.DateTimeFormat().resolvedOptions().timeZone);
 const place = await loadPlace(country);
 if (place.region !== 'us' || place.own !== 'USD') {
-  const rate = rateLine(lang, t, place, (d) => new Date(d).toLocaleDateString(dateLocale(lang), { day: 'numeric', month: 'long', timeZone: 'UTC' }));
+  const rate = rateLine(lang, t, place, dateLocale(lang));
   $('where').textContent = [t.where(countryName(lang, country)), rate].filter(Boolean).join(' '); $('where').hidden = false;
   for (const card of document.querySelectorAll('.card')) {
     const list = JSON.parse(card.dataset.offers).map(([store, price, oldPrice, discount, url, appId]) => ({ store, price, oldPrice, discount, url, appId, currency: 'USD' }));

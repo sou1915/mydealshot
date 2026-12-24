@@ -1,22 +1,20 @@
-export const NAMES = { fr: 'Français', ar: 'العربية', en: 'English', es: 'Español' };
+import { countryOf } from './local.js?v=__V__';
+export const NAMES = { fr: 'Français', ar: 'العربية', en: 'English', es: 'Español', pt: 'Português', de: 'Deutsch', tr: 'Türkçe', id: 'Bahasa Indonesia' };
 
-// Languages of each region, main one first. The time zone gives the region without sending anything about the visitor.
-const REGIONS = [
-  [['ar', 'fr'], 'Africa/Casablanca Africa/El_Aaiun Africa/Algiers Africa/Tunis Africa/Nouakchott Africa/Djibouti Asia/Beirut'],
-  [['ar'], 'Africa/Tripoli Africa/Cairo Africa/Khartoum Asia/Riyadh Asia/Dubai Asia/Qatar Asia/Kuwait Asia/Bahrain Asia/Muscat Asia/Aden Asia/Baghdad Asia/Amman Asia/Damascus Asia/Gaza Asia/Hebron'],
-  [['fr'], 'Europe/Paris Europe/Brussels Europe/Luxembourg Europe/Monaco Africa/Abidjan Africa/Dakar Africa/Bamako Africa/Ouagadougou Africa/Lome Africa/Porto-Novo Africa/Niamey Africa/Douala Africa/Libreville Africa/Brazzaville Africa/Kinshasa Africa/Bangui Africa/Ndjamena Africa/Conakry Indian/Antananarivo Indian/Reunion Indian/Mayotte America/Guadeloupe America/Martinique America/Cayenne America/Port-au-Prince Pacific/Noumea Pacific/Tahiti'],
-  [['es'], 'Europe/Madrid Atlantic/Canary Africa/Ceuta America/Mexico_City America/Monterrey America/Tijuana America/Cancun America/Merida America/Chihuahua America/Hermosillo America/Bogota America/Lima America/Santiago America/Caracas America/Buenos_Aires America/Guayaquil America/La_Paz America/Asuncion America/Montevideo America/Panama America/Costa_Rica America/Guatemala America/El_Salvador America/Tegucigalpa America/Managua America/Santo_Domingo America/Havana'],
-];
-// Among the region's languages, take the one the visitor's device prefers, else the region's main one.
+// Languages of each country, main one first. The time zone gives the country without sending anything about the visitor.
+const COUNTRY_LANGS = {
+  'ar fr': 'MA DZ TN MR DJ LB', ar: 'LY EG SD SA AE QA KW BH OM YE IQ JO SY PS', fr: 'FR BE LU MC CI SN ML BF TG BJ NE CM GA CG CD CF TD GN MG RE YT GP MQ GF HT NC PF',
+  es: 'ES MX CO PE CL VE AR EC BO PY UY PA CR GT SV HN NI DO CU GQ', pt: 'BR PT AO MZ CV GW ST', 'de fr': 'CH', de: 'DE AT LI', tr: 'TR', id: 'ID',
+};
+// Among the country's languages, take the one the visitor's device prefers, else the country's main one.
 export function detect(timeZone = '', preferred = []) {
-  const wanted = preferred.map((l) => l.slice(0, 2).toLowerCase()).filter((l) => NAMES[l]);
-  const region = timeZone.startsWith('America/Argentina/') ? ['es'] : REGIONS.find(([, zones]) => zones.split(' ').includes(timeZone))?.[0];
-  if (region) return wanted.find((l) => region.includes(l)) ?? region[0];
-  return wanted[0] ?? 'en';
+  const wanted = preferred.map((l) => l.slice(0, 2).toLowerCase()).filter((l) => Object.hasOwn(NAMES, l));
+  const country = countryOf(timeZone), langs = Object.keys(COUNTRY_LANGS).find((k) => COUNTRY_LANGS[k].split(' ').includes(country))?.split(' ');
+  return langs ? wanted.find((l) => langs.includes(l)) ?? langs[0] : wanted[0] ?? 'en';
 }
-export const dateLocale = (lang, timeZone = '') => ({ fr: 'fr-FR', en: 'en-GB', es: 'es-ES',
+export const dateLocale = (lang, timeZone = '') => ({ fr: 'fr-FR', en: 'en-GB', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', tr: 'tr-TR', id: 'id-ID',
   ar: /Casablanca|El_Aaiun/.test(timeZone) ? 'ar-MA-u-nu-latn' : 'ar-EG-u-nu-latn' })[lang]; // Morocco has its own month names
-const moneyLocale = (lang) => ({ fr: 'fr-FR', es: 'es-ES' })[lang] ?? 'en-US';
+const moneyLocale = (lang) => ({ fr: 'fr-FR', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', tr: 'tr-TR', id: 'id-ID' })[lang] ?? 'en-US';
 export const formatMoney = (lang, n, currency, digits = 2) => n === 0 ? TEXT[lang].free
   : new Intl.NumberFormat(moneyLocale(lang), { style: 'currency', currency, // "$" alone always means US dollars
     currencyDisplay: /USD|EUR|GBP/.test(currency) ? 'narrowSymbol' : 'symbol', minimumFractionDigits: currency !== 'USD' && Number.isInteger(n) ? 0 : digits, maximumFractionDigits: 2 }).format(n);
@@ -101,5 +99,81 @@ export const TEXT = {
     positive: (n) => `${n} % de reseñas positivas en Steam`, until: (d) => `Hasta el ${d}`, hours: (h) => h < 1 ? 'Termina en menos de una hora' : `Termina en ${h} h`,
     note: 'Los precios de Steam son los de tu país; para las demás tiendas, el precio de EE. UU. convertido al cambio del día. Se recogen automáticamente varias veces al día. Comprueba el precio final en la tienda antes de comprar.',
     sources: 'Datos:', independent: 'MyDealShot no está afiliado a ninguno de estos sitios.',
+  },
+  pt: {
+    steamFor: 'Preços da Steam para', usPrice: (m) => m ? `Preço nos EUA: ${m}` : 'Preço nos EUA', usOthers: 'Outras lojas: preços nos EUA', where: (c) => `Preços da Steam para: ${c}. Outras lojas: preços nos EUA.`, usOnly: 'Preços nos EUA, em dólares.',
+    usConverted: '≈ : preço dos EUA convertido, sem impostos. A loja pode mostrar outro preço no seu país.', rate: (eq, d) => `${eq} na cotação de ${d}`,
+    ad: 'Publicidade', genre: 'Gênero', allGenres: 'Todos os gêneros', genres: { action: 'Ação', adventure: 'Aventura', rpg: 'RPG', strategy: 'Estratégia', simulation: 'Simulação', sports: 'Esportes', racing: 'Corrida', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
+    title: 'MyDealShot, jogos de PC com 50% de desconto ou mais', description: 'Jogos de PC pela metade do preço ou menos, com o melhor preço encontrado para cada um, e os jogos grátis do momento.',
+    language: 'Idioma', dark: 'Ativar o modo escuro', light: 'Ativar o modo claro',
+    navFree: 'Grátis', navDeals: 'Promoções', games: (n) => `${n} ${n === 1 ? 'jogo' : 'jogos'}`,
+    headline: (n) => n ? `${n} ${n === 1 ? 'jogo' : 'jogos'} de PC pela metade do preço ou menos` : 'Jogos de PC pela metade do preço ou menos',
+    tagline: 'O melhor preço encontrado para cada jogo.', loading: 'Carregando promoções…', updated: (d) => `Atualizado em ${d}`,
+    failed: 'Não foi possível carregar as promoções. Recarregue a página em alguns minutos.',
+    freeTitle: 'Grátis agora', dealsTitle: 'Todas as promoções', search: 'Buscar um jogo', store: 'Lojas', sort: 'Ordenar',
+    known: 'Mais conhecidos', discount: 'Maior desconto', price: 'Menor preço', rating: 'Mais bem avaliados',
+    all: 'Todos', atLeast: (p) => `${p} ou mais`, under: (m) => `Menos de ${m}`, good: 'Muito bem avaliados', soon: 'Acabam em breve',
+    more: 'Ver mais promoções', empty: 'Nenhum jogo corresponde a estes filtros.', reset: 'Limpar filtros',
+    compare: (n) => `Comparar ${n} lojas`, at: 'Loja:', instead: ', em vez de', free: 'Grátis',
+    positive: (n) => `${n}% de análises positivas na Steam`, until: (d) => `Até ${d}`, hours: (h) => h < 1 ? 'Acaba em menos de uma hora' : `Acaba em ${h} h`,
+    note: 'Os preços da Steam são os do seu país; para as outras lojas, o preço dos EUA convertido na cotação do dia. Coletados automaticamente várias vezes ao dia. Confira o preço final na loja antes de comprar.',
+    sources: 'Dados:', independent: 'O MyDealShot não é afiliado a nenhum destes sites.',
+  },
+  de: {
+    steamFor: 'Steam-Preise für', usPrice: (m) => m ? `US-Preis: ${m}` : 'US-Preis', usOthers: 'Andere Shops: US-Preise', where: (c) => `Steam-Preise für: ${c}. Andere Shops: US-Preise.`, usOnly: 'US-Preise in Dollar.',
+    usConverted: '≈ : umgerechneter US-Preis ohne Steuern. In deinem Land kann der Shop einen anderen Preis zeigen.', rate: (eq, d) => `${eq} zum Kurs vom ${d}`,
+    ad: 'Anzeige', genre: 'Genre', allGenres: 'Alle Genres', genres: { action: 'Action', adventure: 'Abenteuer', rpg: 'Rollenspiel', strategy: 'Strategie', simulation: 'Simulation', sports: 'Sport', racing: 'Rennspiel', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
+    title: 'MyDealShot, PC-Spiele ab 50 % Rabatt', description: 'PC-Spiele zum halben Preis oder weniger, mit dem besten gefundenen Preis für jedes Spiel, dazu die gerade kostenlosen Spiele.',
+    language: 'Sprache', dark: 'Dunkles Design einschalten', light: 'Helles Design einschalten',
+    navFree: 'Kostenlos', navDeals: 'Angebote', games: (n) => `${n} ${n === 1 ? 'Spiel' : 'Spiele'}`,
+    headline: (n) => n ? `${n} ${n === 1 ? 'PC-Spiel' : 'PC-Spiele'} zum halben Preis oder weniger` : 'PC-Spiele zum halben Preis oder weniger',
+    tagline: 'Für jedes Spiel der beste gefundene Preis.', loading: 'Angebote werden geladen…', updated: (d) => `Aktualisiert am ${d}`,
+    failed: 'Die Angebote konnten nicht geladen werden. Lade die Seite in ein paar Minuten neu.',
+    freeTitle: 'Jetzt kostenlos', dealsTitle: 'Alle Angebote', search: 'Spiel suchen', store: 'Shops', sort: 'Sortieren',
+    known: 'Bekannteste', discount: 'Höchster Rabatt', price: 'Niedrigster Preis', rating: 'Am besten bewertet',
+    all: 'Alle', atLeast: (p) => `${p} oder mehr`, under: (m) => `Unter ${m}`, good: 'Sehr gut bewertet', soon: 'Endet bald',
+    more: 'Mehr Angebote anzeigen', empty: 'Kein Spiel passt zu diesen Filtern.', reset: 'Filter löschen',
+    compare: (n) => `${n} Shops vergleichen`, at: 'Bei', instead: ', statt', free: 'Kostenlos',
+    positive: (n) => `${n} % positive Rezensionen auf Steam`, until: (d) => `Bis ${d}`, hours: (h) => h < 1 ? 'Endet in weniger als einer Stunde' : `Endet in ${h} Std.`,
+    note: 'Steam-Preise gelten für dein Land; bei anderen Shops ist es der US-Preis, umgerechnet zum Tageskurs. Mehrmals täglich automatisch erfasst. Prüfe vor dem Kauf den Endpreis im Shop.',
+    sources: 'Daten:', independent: 'MyDealShot ist mit keiner dieser Seiten verbunden.',
+  },
+  tr: {
+    steamFor: 'Steam fiyatları:', usPrice: (m) => m ? `ABD fiyatı: ${m}` : 'ABD fiyatı', usOthers: 'Diğer mağazalar: ABD fiyatları', where: (c) => `Steam fiyatları: ${c}. Diğer mağazalar: ABD fiyatları.`, usOnly: 'ABD fiyatları, dolar olarak.',
+    usConverted: '≈ : çevrilmiş ABD fiyatı, vergi hariç. Mağaza, ülkende farklı bir fiyat gösterebilir.', rate: (eq, d) => `${eq} (${d} kuru)`,
+    ad: 'Reklam', genre: 'Tür', allGenres: 'Tüm türler', genres: { action: 'Aksiyon', adventure: 'Macera', rpg: 'RPG', strategy: 'Strateji', simulation: 'Simülasyon', sports: 'Spor', racing: 'Yarış', casual: 'Basit eğlence', indie: 'Bağımsız', mmo: 'MMO' },
+    title: 'MyDealShot, %50 ve üzeri indirimli PC oyunları', description: 'Yarı fiyatına veya daha ucuza PC oyunları, her oyun için bulunan en iyi fiyat ve şu an ücretsiz olan oyunlar.',
+    language: 'Dil', dark: 'Koyu moda geç', light: 'Açık moda geç',
+    navFree: 'Ücretsiz', navDeals: 'İndirimler', games: (n) => `${n} oyun`,
+    headline: (n) => n ? `Yarı fiyatına veya daha ucuza ${n} PC oyunu` : 'Yarı fiyatına veya daha ucuza PC oyunları',
+    tagline: 'Her oyun için bulunan en iyi fiyat.', loading: 'İndirimler yükleniyor…', updated: (d) => `Son güncelleme: ${d}`,
+    failed: 'İndirimler yüklenemedi. Birkaç dakika sonra sayfayı yenile.',
+    freeTitle: 'Şu an ücretsiz', dealsTitle: 'Tüm indirimler', search: 'Oyun ara', store: 'Mağazalar', sort: 'Sırala',
+    known: 'En bilinenler', discount: 'En yüksek indirim', price: 'En düşük fiyat', rating: 'En beğenilenler',
+    all: 'Tümü', atLeast: (p) => `${p} ve üzeri`, under: (m) => `${m} altı`, good: 'Çok beğenilenler', soon: 'Yakında bitiyor',
+    more: 'Daha fazla indirim göster', empty: 'Bu filtrelere uyan oyun yok.', reset: 'Filtreleri temizle',
+    compare: (n) => `${n} mağazayı karşılaştır`, at: 'Mağaza:', instead: ', normal fiyatı', free: 'Ücretsiz',
+    positive: (n) => `Steam’de %${n} olumlu inceleme`, until: (d) => `Son gün: ${d}`, hours: (h) => h < 1 ? 'Bir saatten az kaldı' : `${h} saat kaldı`,
+    note: 'Steam fiyatları ülkene göredir; diğer mağazalarda ABD fiyatı günün kuruyla çevrilir. Fiyatlar günde birkaç kez otomatik olarak toplanır. Satın almadan önce mağazadaki son fiyatı kontrol et.',
+    sources: 'Veriler:', independent: 'MyDealShot’ın bu sitelerin hiçbiriyle bağlantısı yoktur.',
+  },
+  id: {
+    steamFor: 'Harga Steam untuk', usPrice: (m) => m ? `Harga di AS: ${m}` : 'Harga di AS', usOthers: 'Toko lain: harga di AS', where: (c) => `Harga Steam untuk ${c}. Toko lain: harga di AS.`, usOnly: 'Harga di AS, dalam dolar.',
+    usConverted: '≈ : harga di AS yang dikonversi, belum termasuk pajak. Toko bisa menampilkan harga lain di negaramu.', rate: (eq, d) => `${eq} dengan kurs ${d}`,
+    ad: 'Iklan', genre: 'Genre', allGenres: 'Semua genre', genres: { action: 'Aksi', adventure: 'Petualangan', rpg: 'RPG', strategy: 'Strategi', simulation: 'Simulasi', sports: 'Olahraga', racing: 'Balapan', casual: 'Kasual', indie: 'Indie', mmo: 'MMO' },
+    title: 'MyDealShot, game PC diskon 50% atau lebih', description: 'Game PC setengah harga atau lebih murah, dengan harga terbaik yang ditemukan untuk tiap game, plus game yang sedang gratis.',
+    language: 'Bahasa', dark: 'Aktifkan mode gelap', light: 'Aktifkan mode terang',
+    navFree: 'Gratis', navDeals: 'Diskon', games: (n) => `${n} game`,
+    headline: (n) => n ? `${n} game PC setengah harga atau lebih murah` : 'Game PC setengah harga atau lebih murah',
+    tagline: 'Harga terbaik yang ditemukan untuk tiap game.', loading: 'Memuat diskon…', updated: (d) => `Diperbarui ${d}`,
+    failed: 'Diskon tidak dapat dimuat. Muat ulang halaman ini beberapa menit lagi.',
+    freeTitle: 'Sedang gratis', dealsTitle: 'Semua diskon', search: 'Cari game', store: 'Toko', sort: 'Urutkan',
+    known: 'Paling terkenal', discount: 'Diskon terbesar', price: 'Harga terendah', rating: 'Penilaian terbaik',
+    all: 'Semua', atLeast: (p) => `${p} atau lebih`, under: (m) => `Di bawah ${m}`, good: 'Penilaian sangat baik', soon: 'Segera berakhir',
+    more: 'Lihat diskon lainnya', empty: 'Tidak ada game yang cocok dengan filter ini.', reset: 'Hapus filter',
+    compare: (n) => `Bandingkan ${n} toko`, at: 'Di', instead: ', harga normal', free: 'Gratis',
+    positive: (n) => `${n}% ulasan positif di Steam`, until: (d) => `Sampai ${d}`, hours: (h) => h < 1 ? 'Berakhir kurang dari satu jam lagi' : `Berakhir dalam ${h} jam`,
+    note: 'Harga Steam sesuai negaramu; untuk toko lain, harga di AS dikonversi dengan kurs hari ini. Dikumpulkan otomatis beberapa kali sehari. Periksa harga akhir di toko sebelum membeli.',
+    sources: 'Data:', independent: 'MyDealShot tidak berafiliasi dengan situs-situs ini.',
   },
 };

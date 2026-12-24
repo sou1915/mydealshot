@@ -10,7 +10,8 @@ export const money = (lang, n, d) => d.approx && n ? `≈ ${formatMoney(lang, ro
 // Where the store does not charge in the country's own currency, the converted amount follows.
 export function priceTag(lang, d, { own, rates }) {
   const extra = d.price > 0 && own !== d.currency && rates[own] ? ltr(el('small', '', `≈ ${formatMoney(lang, round(worth(d) * rates[own]), own)}`)) : null;
-  return el('span', 'price', ltr(el('b', '', money(lang, d.price, d))), ltr(el('s', '', formatMoney(lang, d.approx ? round(d.oldPrice) : d.oldPrice, d.currency))), extra);
+  const now = money(lang, d.price, d);
+  return el('span', now.length > 10 ? 'price long' : 'price', ltr(el('b', '', now)), ltr(el('s', '', formatMoney(lang, d.approx ? round(d.oldPrice) : d.oldPrice, d.currency))), extra);
 }
 export const usNote = (lang, t, d) => !d.abroad || !d.price ? null : el('span', 'note', d.approx ? t.usPrice(`\u2066${formatMoney(lang, d.worth, 'USD')}\u2069`) : t.usPrice());
 export function compare(lang, t, d) {
@@ -19,7 +20,7 @@ export function compare(lang, t, d) {
   return el('details', '', el('summary', '', t.compare(d.offers.length)), ...[...d.offers].sort((a, b) => worth(a) - worth(b)).map((o) => link('', o, el('span', '', o.store), ltr(el('b', '', money(lang, o.price, o))))), note && el('span', 'note', note));
 }
 // "1 $ = 10.3 MAD, rate of 24 December": the currency shown next to dollars, or the one US prices were converted to.
-export function rateLine(lang, t, { pay, own, rates, date }, day) {
+export function rateLine(lang, t, { pay, own, rates, date }, locale) {
   const to = own !== 'USD' && rates[own] ? own : pay;
-  return to === 'USD' || !rates[to] ? '' : t.rate(`\u2066${formatMoney(lang, 1, 'USD', 0)} = ${formatRate(lang, rates[to], to)}\u2069`, day(date));
+  return to === 'USD' || !rates[to] ? '' : t.rate(`\u2066${formatMoney(lang, 1, 'USD', 0)} = ${formatRate(lang, rates[to], to)}\u2069`, new Date(date).toLocaleDateString(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' })); // the rate's own day, wherever the visitor is
 }
