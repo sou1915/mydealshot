@@ -1,6 +1,7 @@
 // Fixtures are hand-written, not captured from the live services.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { makeDeal, selectDeals, collect } from '../src/lib.mjs';
 import * as cheapshark from '../src/sources/cheapshark.mjs';
 import * as steam from '../src/sources/steam.mjs';
@@ -102,4 +103,9 @@ test('genres are cached and shared by every store', async () => {
   const first = deals(); await addGenres(first, cache, { now, find });
   assert.deepEqual(first.map((d) => d.genres), [['rpg'], ['rpg']]);
   await addGenres(deals(), cache, { now, find }); assert.equal(calls, 1);
+});
+test('the page works under its content security policy', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /Content-Security-Policy" content="default-src 'none'; script-src 'self';/);
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son[a-z]+=/i); // inline code would be blocked
 });
