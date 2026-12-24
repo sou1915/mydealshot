@@ -73,7 +73,7 @@ function page(topic, lang, list, stamp, csp) {
   const name = topic ? topic.name[lang] : w.hub, heading = topic && !RULES[topic.key] ? `${name} ${w.deals}` : name;
   const text = facts(list, topic, lang, day), plain = text.join(' ').replace(/<\/?bdi>/g, '');
   const game = topic && list.find((d) => /steamstatic|gamerpower/.test(d.image ?? ''))?.image;
-  const image = game ? game.replace('capsule_231x87', 'header') : `${SITE}/preview.png`; // shown when the link is shared
+  const image = game ? game.replace('capsule_231x87', 'header') : `${SITE}/preview-2.png`; // shown when the link is shared
   const updated = new Date(stamp).toLocaleString(dateLocale(lang), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: zone });
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
