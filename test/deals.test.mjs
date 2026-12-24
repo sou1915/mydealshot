@@ -12,7 +12,9 @@ import { renderPages } from '../src/pages.mjs';
 import { TOPICS } from '../public/topics.js';
 import { addRegions } from '../src/regions.mjs';
 import { PRICE_REGIONS } from '../public/regions.js';
-import { COUNTRIES, countryOf, localize, regionOf } from '../public/local.js';
+import { COUNTRIES, countryOf, localize, placeOf, regionOf } from '../public/local.js';
+import { fileInTar, updateRates } from '../src/rates.mjs';
+import { CURRENCIES } from '../public/regions.js';
 import { formatMoney } from '../public/i18n.js';
 import { validAds, withAds } from '../public/ads.js';
 import { GENRES, addGenres, baseTitle, pick } from '../src/genres.mjs';
@@ -155,13 +157,25 @@ test('regions: bundles are dropped, mismatched discounts ignored, a refused regi
   assert.deepEqual(r.regions.jpy.p, { 1: [70000, 280000] }); assert.equal(r.regions.uah, undefined);
   assert.ok(r.failed.includes('jpy')); assert.ok(!('us' in r.regions));
 });
-test('local prices: ranked in dollars, shown in the country currency', () => {
-  const other = steamDeal({ store: 'Fanatical', price: 5, appId: undefined }), deals = [steamDeal(), other];
-  assert.equal(groupDeals(localize(deals, null))[0].store, 'Fanatical');
-  const ma = groupDeals(localize(deals, { c: 'USD', p: { 1: [206, 829] } }));
-  assert.equal(ma.length, 1); assert.equal(ma[0].store, 'Steam'); assert.equal(ma[0].price, 2.06);
-  const jp = groupDeals(localize(deals, { c: 'JPY', p: { 1: [70000, 280000] } }));
-  assert.equal(jp.length, 1); assert.equal(jp[0].store, 'Fanatical'); assert.equal(jp[0].offers[1].price, 700);
-  assert.match(formatMoney('en', 700, 'JPY'), /^¥700$/); assert.match(formatMoney('en', 13.99, 'CAD'), /^CA\$13\.99$/); assert.match(formatMoney('en', 0.5, 'USD'), /^\$0\.50$/);
-  assert.equal(formatMoney('en', 5, 'USD', 0), '$5');
+test('local prices: confirmed Steam price, other stores converted at the day rate', () => {
+  const at = (country, p, rates = { MAD: 10, EUR: 0.9, JPY: 160 }) => ({ ...placeOf(country), rates, steam: p && { c: placeOf(country).pay, p: { 1: p } } });
+  const other = (price) => steamDeal({ store: 'Fanatical', price, appId: undefined }), best = (country, p, price, rates) => groupDeals(localize([steamDeal(), other(price)], at(country, p, rates)));
+  assert.equal(best('US', null, 5)[0].store, 'Fanatical');
+  const ma = best('MA', [206, 829], 5); assert.equal(ma.length, 1); assert.deepEqual([ma[0].store, ma[0].price, ma[0].currency], ['Steam', 2.06, 'USD']);
+  assert.equal(ma[0].offers[1].price, 5); assert.ok(ma[0].offers[1].abroad && !ma[0].offers[1].approx);
+  const near = best('FR', [612, 2450], 6); assert.deepEqual([near.length, near[0].store, near[0].price], [1, 'Steam', 6.12]); // 5.40 before tax is no proof of a better price
+  const far = best('FR', [612, 2450], 3)[0]; assert.deepEqual([far.store, far.currency, far.approx], ['Fanatical', 'EUR', true]); assert.ok(Math.abs(far.price - 2.7) < 1e-9);
+  const none = best('FR', [612, 2450], 5, {})[0]; assert.deepEqual([none.store, none.price, none.currency], ['Fanatical', 5, 'USD']); // no rate: back to dollars
+  assert.match(formatMoney('en', 700, 'JPY'), /^¥700$/); assert.match(formatMoney('en', 13.99, 'CAD'), /^CA\$13\.99$/); assert.equal(formatMoney('en', 5, 'USD', 0), '$5');
+});
+test('exchange rates: once a day, wild moves left out, last good rates kept for a week', async () => {
+  const usd = Object.fromEntries(Object.keys(CURRENCIES).map((c) => [c.toLowerCase(), c === 'USD' ? 1 : 2])), latest = async () => ({ version: 'b', dist: {} });
+  const load = async () => ({ date: '2026-12-24', usd: { ...usd, mad: 10.3061234, eur: 'x' } }), at = Date.parse('2026-12-24T12:00Z');
+  const first = await updateRates({}, { now: at, latest, load }); assert.equal(first.usd.MAD, 10.3061); assert.ok(!('EUR' in first.usd)); assert.equal(first.date, '2026-12-24');
+  assert.equal(await updateRates(first, { now: at, latest, load: () => assert.fail('downloaded twice') }), first);
+  assert.ok(!('MAD' in (await updateRates({ version: 'a', usd: { MAD: 1 } }, { now: at, latest, load })).usd));
+  const down = { latest: async () => { throw new Error('down'); } };
+  assert.equal((await updateRates(first, { now: at + 6 * 864e5, ...down })).usd.MAD, 10.3061); assert.equal((await updateRates(first, { now: at + 8 * 864e5, ...down })).usd, undefined);
+  const tar = Buffer.alloc(2048); tar.write('a.txt', 0); tar.write('00000000003', 124); tar.write('abc', 512); tar.write('b.txt', 1024); tar.write('00000000002', 1148); tar.write('hi', 1536);
+  assert.equal(fileInTar(tar, 'b.txt'), 'hi'); assert.throws(() => fileInTar(tar, 'c.txt'));
 });

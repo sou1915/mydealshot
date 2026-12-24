@@ -29,9 +29,9 @@ function card(d, lang, day) {
   const t = TEXT[lang], link = `href="${esc(d.url)}" target="_blank" rel="noopener nofollow"`;
   const big = d.image?.replace('capsule_231x87', 'header');
   const img = d.image ? `<img src="${esc(big)}"${big !== d.image ? ` data-alt="${esc(d.image)}"` : ''} alt="" loading="lazy" decoding="async"${/steamstatic|gamerpower|fanatical|epicgames/.test(d.image) ? ' class="wide"' : ''}>` : '';
-  const rest = d.offers.length > 1 ? `<details><summary>${esc(t.compare(d.offers.length))}</summary>${d.offers.map((o) => `<a${o.appId ? ' class="own"' : ''} href="${esc(o.url)}" target="_blank" rel="noopener nofollow"><span>${esc(o.store)}</span><b dir="ltr">${esc(formatMoney(lang, o.price, o.currency))}</b></a>`).join('')}</details>` : '';
-  const own = d.offers.find((o) => o.appId); // Steam's own offer: page.js puts the visitor's local price on it
-  return `<article class="card" data-worth="${d.price}"${own ? ` data-app="${own.appId}" data-us="${own.price}"` : ''}><span class="tag" dir="ltr">${formatPercent(lang, d.discount)}</span><a ${link}><span class="pic">${img}</span><h3>${esc(d.title)}</h3>`
+  const rest = d.offers.length > 1 ? `<details><summary>${esc(t.compare(d.offers.length))}</summary>${d.offers.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener nofollow"><span>${esc(o.store)}</span><b dir="ltr">${esc(formatMoney(lang, o.price, o.currency))}</b></a>`).join('')}</details>` : '';
+  const offers = d.offers.map((o) => [o.store, o.price, o.oldPrice, o.discount, o.url, o.appId]); // page.js prices them for the visitor's country
+  return `<article class="card" data-offers="${esc(JSON.stringify(offers))}"><span class="tag" dir="ltr">${formatPercent(lang, d.discount)}</span><a ${link}><span class="pic">${img}</span><h3>${esc(d.title)}</h3>`
     + `<span class="row"><span class="price"><b dir="ltr">${esc(formatMoney(lang, d.price, d.currency))}</b><s dir="ltr">${esc(formatMoney(lang, d.oldPrice, d.currency))}</s></span><span class="at">${esc(d.store)}</span></span>`
     + (d.rating && d.reviews >= 50 ? `<span class="note">${esc(t.positive(d.rating))}</span>` : '') + (d.endsAt ? `<span class="note">${esc(t.until(day(d.endsAt)))}</span>` : '') + `</a>${rest}</article>`;
 }

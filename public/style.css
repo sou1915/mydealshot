@@ -44,6 +44,7 @@ h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1;font-weight:900;font-stret
 .gift .pic{aspect-ratio:460/215}.gift div{padding:10px 6px 6px;display:grid;gap:2px}.gift strong{line-height:1.25}.gift span{font-size:.9rem;color:#6d5054}
 
 .country{display:flex;align-items:center;gap:8px 12px;margin-bottom:14px;font-weight:650}.country span{flex:none}.country select{flex:1;min-width:0;max-width:320px;font-weight:650}
+#rate{margin:-4px 0 16px;color:var(--soft)}#rate:empty{display:none}.price{flex-wrap:wrap;gap:2px 8px}.price small{flex-basis:100%;font-size:.95rem;font-weight:500}details .note{display:block}
 #filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:14px}
 input,select{width:100%;min-height:48px;padding:8px 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit}
 .chips{grid-column:1/-1;gap:8px;padding:2px 2px 8px}

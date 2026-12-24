@@ -2,6 +2,7 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { collect } from './lib.mjs';
 import { addGenres } from './genres.mjs';
 import { addRegions } from './regions.mjs';
+import { updateRates } from './rates.mjs';
 import * as cheapshark from './sources/cheapshark.mjs';
 import * as steam from './sources/steam.mjs';
 import * as epic from './sources/epic.mjs';
@@ -25,6 +26,10 @@ try {
   console.log(`Steam prices of ${r.games} games in ${Object.keys(r.regions).length} regions${r.failed.length ? `, no answer for ${r.failed.join(' ')}` : ''}`);
   await writeFile(regionFile, `{\n${Object.entries(r.regions).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
 } catch (e) { console.log(`Steam prices by region unavailable: ${e.message}`); } // the site then shows US prices
+const rateFile = new URL('../data/rates.json', import.meta.url);
+const { error, ...rates } = await updateRates(await readFile(rateFile, 'utf8').then(JSON.parse).catch(() => ({})));
+console.log(rates.date ? `exchange rates of ${rates.date}, ${Object.keys(rates.usd).length} currencies` : 'no exchange rates', error ?? '');
+await writeFile(rateFile, JSON.stringify(rates, null, 1));
 const tmp = new URL(file.href + '.tmp');
 await writeFile(tmp, JSON.stringify(result, null, 1));
 await rename(tmp, file);

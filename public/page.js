@@ -1,6 +1,7 @@
 // Small behaviours of the topic pages: local Steam prices, theme button, language menu, picture fallback.
-import { COUNTRIES, countryName, countryOf, localPrices } from './local.js?v=__V__';
-import { TEXT, formatMoney, formatPercent } from './i18n.js?v=__V__';
+import { COUNTRIES, countryName, countryOf, loadPlace, localize, rank } from './local.js?v=__V__';
+import { TEXT, dateLocale, formatPercent } from './i18n.js?v=__V__';
+import { compare, priceTag, rateLine, usNote } from './card.js?v=__V__';
 const $ = (id) => document.getElementById(id), root = document.documentElement, { darkLabel, lightLabel } = document.body.dataset;
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private browsing: lasts for this page only */ } };
 const system = matchMedia('(prefers-color-scheme: dark)');
@@ -19,19 +20,17 @@ show(); root.classList.remove('wait');
 const lang = root.lang, t = TEXT[lang];
 let country; try { country = localStorage.country; } catch { /* private browsing */ }
 if (!COUNTRIES.includes(country)) country = countryOf(Intl.DateTimeFormat().resolvedOptions().timeZone);
-const prices = await localPrices(country);
-if (prices) {
-  $('where').textContent = t.where(countryName(lang, country)); $('where').hidden = false;
+const place = await loadPlace(country);
+if (place.region !== 'us' || place.own !== 'USD') {
+  const rate = rateLine(lang, t, place, (d) => new Date(d).toLocaleDateString(dateLocale(lang), { day: 'numeric', month: 'long', timeZone: 'UTC' }));
+  $('where').textContent = [t.where(countryName(lang, country)), rate].filter(Boolean).join(' '); $('where').hidden = false;
   for (const card of document.querySelectorAll('.card')) {
-    const lead = card.querySelector('a'), own = card.querySelector('.own'), at = card.querySelector('.at'), p = prices.p[card.dataset.app];
-    if (!lead.querySelector('s') || card.querySelector('.price b').textContent === t.free) continue;
-    const local = p && formatMoney(lang, p[0] / 100, prices.c);
-    if (own && p) { own.querySelector('b').textContent = local; card.querySelector('summary').after(own); }
-    // Steam leads the card if it already did, or if its local dollar price beats the others.
-    if (p && (at.textContent === 'Steam' || (prices.c === 'USD' && p[0] / 100 < Number(card.dataset.worth)))) {
-      if (own) lead.href = own.href;
-      at.textContent = 'Steam'; card.querySelector('.price b').textContent = local; card.querySelector('.price s').textContent = formatMoney(lang, p[1] / 100, prices.c);
-      card.querySelector('.tag').textContent = formatPercent(lang, Math.floor((1 - p[0] / p[1]) * 100 + 1e-9));
-    } else { const note = document.createElement('span'); note.className = 'note'; note.textContent = t.usPrice; lead.append(note); }
+    const list = JSON.parse(card.dataset.offers).map(([store, price, oldPrice, discount, url, appId]) => ({ store, price, oldPrice, discount, url, appId, currency: 'USD' }));
+    const offers = localize(list, place).sort((a, b) => rank(a) - rank(b)), d = { ...offers[0], offers }, lead = card.querySelector('a');
+    lead.href = d.url; card.querySelector('.at').textContent = d.store; card.querySelector('.tag').textContent = formatPercent(lang, d.discount);
+    card.querySelector('.price').replaceWith(priceTag(lang, d, place));
+    const note = usNote(lang, t, d), others = compare(lang, t, d);
+    if (note) lead.append(note);
+    if (others) card.querySelector('details').replaceWith(others);
   }
 }

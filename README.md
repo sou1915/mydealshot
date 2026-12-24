@@ -25,7 +25,11 @@ Deux mécanismes se complètent :
 
 `src/regions.mjs` demande à Steam, à chaque mise à jour, le prix de chaque jeu dans ses 41 zones de prix hors États-Unis (`data/steam-prices.json`).
 Le site montre celui du pays du visiteur, trouvé par le fuseau horaire ou choisi dans le menu. Rien n'est envoyé.
-Les pays et leurs zones sont dans `public/regions.js`. Les autres magasins ne publient ici que leur prix américain, signalé sur la carte.
+Les pays et leurs zones sont dans `public/regions.js`. CheapShark ne donne que le prix américain des autres magasins : le site le convertit au taux du jour et l'indique par « ≈ ».
+
+`src/rates.mjs` récupère une fois par jour la valeur du dollar dans toutes les monnaies (`data/rates.json`, source libre
+[exchange-api](https://github.com/fawazahmed0/exchange-api)). Sans taux de moins de 7 jours, le site revient au prix en dollars.
+Le prix américain est hors taxes : un prix converti ne passe devant un prix Steam confirmé que s'il est nettement plus bas (`TAX` dans `public/local.js`).
 
 ## Pages pour Google
 
