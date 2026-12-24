@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-24T21:20:40.466Z",
+ "generatedAt": "2026-12-24T22:06:23.566Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-24T21:20:40.466Z"
+   "updatedAt": "2026-12-24T22:06:23.566Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-24T21:20:40.466Z"
+   "updatedAt": "2026-12-24T22:06:23.566Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-24T21:20:40.466Z"
+   "updatedAt": "2026-12-24T22:06:23.566Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-24T21:20:40.466Z"
+   "updatedAt": "2026-12-24T22:06:23.566Z"
   }
  ],
  "deals": [
@@ -4332,7 +4332,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898264,
+   "reviews": 898283,
    "appId": 1174180,
    "genres": [
     "action",
@@ -4761,7 +4761,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 929683,
+   "reviews": 929697,
    "appId": 1091500,
    "genres": [
     "rpg"
@@ -5516,27 +5516,6 @@
    "genres": [
     "adventure",
     "indie"
-   ]
-  },
-  {
-   "id": "steam:3768760",
-   "source": "steam",
-   "title": "007 First Light",
-   "store": "Steam",
-   "category": "Gaming",
-   "price": 34.99,
-   "oldPrice": 69.99,
-   "currency": "USD",
-   "discount": 50,
-   "url": "https://store.steampowered.com/app/3768760/",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
-   "endsAt": "2027-01-04T18:00:00.000Z",
-   "rating": null,
-   "reviews": 43389,
-   "appId": 3768760,
-   "genres": [
-    "action",
-    "adventure"
    ]
   },
   {
