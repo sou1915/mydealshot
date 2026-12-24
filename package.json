@@ -1,0 +1,11 @@
+{
+  "name": "mydealshot",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "update": "node src/update.mjs",
+    "test": "node --test",
+    "start": "node src/serve.mjs"
+  }
+}
