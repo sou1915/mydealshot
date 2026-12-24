@@ -21,6 +21,15 @@ Deux mécanismes se complètent :
 
 `data/genres.json` garde les genres trouvés sur Steam. Un jeu sans genre peut y être complété à la main (`"genres": ["action"]`).
 
+## Publicités
+
+Trois emplacements carrés au maximum, dans `public/ads.json`. Une liste vide `[]` n'affiche rien.
+Image carrée (600 x 600), en `https` ou déposée dans `public/ads/` :
+
+```json
+[{ "image": "ads/exemple.webp", "url": "https://exemple.com", "text": "Description de la pub" }]
+```
+
 ## Ajouter un magasin
 
 Vérifier d'abord que son API, son flux ou son `robots.txt` autorise la collecte automatique. Ajouter un magasin : créer `src/sources/<nom>.mjs` avec `name` et `fetch()`, puis l'ajouter dans `src/update.mjs`.

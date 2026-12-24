@@ -1,7 +1,8 @@
 import { groupDeals } from './group.js?v=__V__';
+import { validAds, withAds } from './ads.js?v=__V__';
 import { NAMES, TEXT, detect, dateLocale, moneyLocale } from './i18n.js?v=__V__';
 const $ = (id) => document.getElementById(id), PAGE = 36, HOUR = 36e5, root = document.documentElement;
-let games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, failed = false;
+let ads = [], games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, failed = false;
 
 // Private browsing can refuse storage; the choice then lasts for this visit only.
 const saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -42,6 +43,12 @@ function card(d) {
   if (d.offers.length > 1) c.append(el('details', '', el('summary', '', t.compare(d.offers.length)), ...d.offers.map((o) => link('', o, el('span', '', o.store), ltr(el('b', '', money(o.price, o.currency)))))));
   return c;
 }
+function adCard(a) {
+  const img = new Image(); img.src = a.image; img.alt = a.text; img.loading = 'lazy'; img.width = img.height = 600;
+  const link = el('a', '', img); link.href = a.url; link.target = '_blank'; link.rel = 'sponsored noopener';
+  const c = el('aside', 'card ad', link, el('span', 'note', t.ad)); c.setAttribute('aria-label', t.ad);
+  img.onerror = () => c.remove(); return c;
+}
 function gift(d) { return link('gift', d, picture(d.image), el('div', '', el('strong', '', d.title), el('span', '', `${isolate(d.store)}${t.instead} ${isolate(money(d.oldPrice, d.currency))}`), ends(d))); }
 
 const CHIPS = {
@@ -74,7 +81,7 @@ function renderGrid() {
     const g = b.dataset.g, n = g ? found.filter((d) => d.genres.includes(g)).length : found.length;
     b.lastChild.textContent = n; b.hidden = Boolean(g) && !n && g !== genre; b.setAttribute('aria-pressed', g === genre);
   }
-  $('grid').replaceChildren(...list.slice(0, shown).map(card));
+  $('grid').replaceChildren(...withAds(list.slice(0, shown).map(card), q ? [] : ads.map(adCard))); // no ads while searching
   $('count').textContent = t.games(list.length);
   $('more').hidden = list.length <= shown;
   for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.k === chip);
@@ -137,4 +144,8 @@ async function checkVersion() {
     sessionStorage.version = version; location.reload();
   } catch { /* offline, or storage refused: keep the page as it is */ }
 }
-load(); checkVersion(); setInterval(load, 10 * 60 * 1000);
+async function loadAds() {
+  try { ads = validAds(await (await fetch('ads.json', { cache: 'no-cache' })).json()); } catch { ads = []; }
+  if (ads.length && stamp) renderGrid();
+}
+load(); loadAds(); checkVersion(); setInterval(load, 10 * 60 * 1000);

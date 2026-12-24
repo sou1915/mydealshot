@@ -8,6 +8,7 @@ import * as steam from '../src/sources/steam.mjs';
 import * as epic from '../src/sources/epic.mjs';
 import * as gamerpower from '../src/sources/gamerpower.mjs';
 import { groupDeals } from '../public/group.js';
+import { validAds, withAds } from '../public/ads.js';
 import { GENRES, addGenres, baseTitle, pick } from '../src/genres.mjs';
 import { NAMES, TEXT, detect } from '../public/i18n.js';
 
@@ -108,4 +109,14 @@ test('the page works under its content security policy', () => {
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.match(html, /Content-Security-Policy" content="default-src 'none'; script-src 'self';/);
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son[a-z]+=/i); // inline code would be blocked
+});
+test('ads: three at most, safe links only, never at the end of a short list', () => {
+  const ad = (o) => ({ image: 'ads/a.webp', url: 'https://x.test', text: 'A', ...o });
+  assert.equal(validAds([ad(), ad(), ad(), ad()]).length, 3);
+  assert.equal(validAds([ad({ url: 'javascript:alert(1)' }), ad({ image: '../secret' }), ad({ text: '' }), null]).length, 0);
+  assert.equal(validAds('nope').length, 0);
+  const cards = (n) => Array.from({ length: n }, (_, i) => i), ads = ['a', 'b', 'c'];
+  assert.deepEqual(withAds(cards(6), ads), cards(6));
+  assert.deepEqual(withAds(cards(7), ads), [0, 1, 2, 3, 4, 5, 'a', 6]);
+  assert.equal(withAds(cards(72), ads).filter((x) => typeof x === 'string').length, 3);
 });

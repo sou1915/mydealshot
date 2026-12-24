@@ -22,7 +22,7 @@ const arGames = (n) => n === 1 ? 'لعبة واحدة' : n === 2 ? 'لعبتان
 
 export const TEXT = {
   fr: {
-    genre: 'Genre', allGenres: 'Tous les genres', genres: { action: 'Action', adventure: 'Aventure', rpg: 'RPG', strategy: 'Stratégie', simulation: 'Simulation', sports: 'Sport', racing: 'Course', casual: 'Décontracté', indie: 'Indépendant', mmo: 'MMO' },
+    ad: 'Publicité', genre: 'Genre', allGenres: 'Tous les genres', genres: { action: 'Action', adventure: 'Aventure', rpg: 'RPG', strategy: 'Stratégie', simulation: 'Simulation', sports: 'Sport', racing: 'Course', casual: 'Décontracté', indie: 'Indépendant', mmo: 'MMO' },
     title: 'MyDealShot, jeux PC à -50 % et plus', description: 'Les jeux PC à moitié prix ou moins, avec le meilleur prix trouvé pour chaque jeu, et les jeux gratuits du moment.',
     language: 'Langue', dark: 'Passer en mode sombre', light: 'Passer en mode clair',
     navFree: 'Gratuits', navDeals: 'Promos', games: (n) => `${n} ${n > 1 ? 'jeux' : 'jeu'}`,
@@ -39,7 +39,7 @@ export const TEXT = {
     sources: 'Données :', independent: 'MyDealShot n’est affilié à aucun de ces sites.',
   },
   ar: {
-    genre: 'النوع', allGenres: 'كل الأنواع', genres: { action: 'أكشن', adventure: 'مغامرات', rpg: 'تقمص أدوار', strategy: 'استراتيجية', simulation: 'محاكاة', sports: 'رياضة', racing: 'سباقات', casual: 'خفيفة', indie: 'مستقلة', mmo: 'جماعية ضخمة' },
+    ad: 'إعلان', genre: 'النوع', allGenres: 'كل الأنواع', genres: { action: 'أكشن', adventure: 'مغامرات', rpg: 'تقمص أدوار', strategy: 'استراتيجية', simulation: 'محاكاة', sports: 'رياضة', racing: 'سباقات', casual: 'خفيفة', indie: 'مستقلة', mmo: 'جماعية ضخمة' },
     title: 'MyDealShot، ألعاب PC بخصم 50% أو أكثر', description: 'ألعاب PC بنصف السعر أو أقل، مع أفضل سعر وجدناه لكل لعبة، والألعاب المجانية حاليًا.',
     language: 'اللغة', dark: 'تفعيل الوضع الداكن', light: 'تفعيل الوضع الفاتح',
     navFree: 'مجانية', navDeals: 'العروض', games: (n) => n ? arGames(n) : 'لا توجد ألعاب',
@@ -56,7 +56,7 @@ export const TEXT = {
     sources: 'مصادر البيانات:', independent: 'موقع MyDealShot غير تابع لأي من هذه المواقع.',
   },
   en: {
-    genre: 'Genre', allGenres: 'All genres', genres: { action: 'Action', adventure: 'Adventure', rpg: 'RPG', strategy: 'Strategy', simulation: 'Simulation', sports: 'Sports', racing: 'Racing', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
+    ad: 'Ad', genre: 'Genre', allGenres: 'All genres', genres: { action: 'Action', adventure: 'Adventure', rpg: 'RPG', strategy: 'Strategy', simulation: 'Simulation', sports: 'Sports', racing: 'Racing', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
     title: 'MyDealShot, PC games at 50% off or more', description: 'PC games at half price or less, with the best price found for each one, plus the games that are free right now.',
     language: 'Language', dark: 'Switch to dark mode', light: 'Switch to light mode',
     navFree: 'Free', navDeals: 'Deals', games: (n) => `${n} ${n === 1 ? 'game' : 'games'}`,
@@ -73,7 +73,7 @@ export const TEXT = {
     sources: 'Data:', independent: 'MyDealShot is not affiliated with any of these sites.',
   },
   es: {
-    genre: 'Género', allGenres: 'Todos los géneros', genres: { action: 'Acción', adventure: 'Aventura', rpg: 'Rol', strategy: 'Estrategia', simulation: 'Simulación', sports: 'Deportes', racing: 'Carreras', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
+    ad: 'Publicidad', genre: 'Género', allGenres: 'Todos los géneros', genres: { action: 'Acción', adventure: 'Aventura', rpg: 'Rol', strategy: 'Estrategia', simulation: 'Simulación', sports: 'Deportes', racing: 'Carreras', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
     title: 'MyDealShot, juegos de PC al -50 % o más', description: 'Juegos de PC a mitad de precio o menos, con el mejor precio encontrado para cada uno, y los juegos gratis del momento.',
     language: 'Idioma', dark: 'Activar el modo oscuro', light: 'Activar el modo claro',
     navFree: 'Gratis', navDeals: 'Ofertas', games: (n) => `${n} ${n === 1 ? 'juego' : 'juegos'}`,
