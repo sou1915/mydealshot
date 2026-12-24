@@ -1,0 +1,879 @@
+{
+ "a building full of cats": {
+  "genres": [
+   "casual"
+  ],
+  "at": 1798139498289
+ },
+ "a castle full of cats": {
+  "genres": [
+   "adventure",
+   "casual"
+  ],
+  "at": 1798139503877
+ },
+ "a hat in time": {
+  "genres": [
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "a space for the unbound": {
+  "genres": [
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "aces and adventures": {
+  "genres": [
+   "adventure",
+   "rpg",
+   "strategy"
+  ],
+  "at": 1798139491692
+ },
+ "as long as youre here": {
+  "genres": [
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "assassins creed valhalla complete edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "assassins creed valhalla deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "assassins creed valhalla ragnark edition": {
+  "genres": [],
+  "at": 1798139522116
+ },
+ "assassins creed valhalla ragnarok edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "back 4 blood deluxe": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "back 4 blood deluxe edition": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "back 4 blood ultimate": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "back 4 blood ultimate edition": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "battlefield 2042 elite edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "casual"
+  ],
+  "at": 1798139491692
+ },
+ "before your eyes": {
+  "genres": [
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139491692
+ },
+ "bomb rush cyberfunk": {
+  "genres": [
+   "action",
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "borderlands 3 super deluxe edition": {
+  "genres": [
+   "action",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "borderlands 3 super deluxe edition epic": {
+  "genres": [
+   "action",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "borderlands 3 ultimate edition": {
+  "genres": [
+   "action",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "captain tsubasa rise of new champions ultimate edition": {
+  "genres": [
+   "action",
+   "casual",
+   "rpg",
+   "sports"
+  ],
+  "at": 1798139498289
+ },
+ "chants of sennaar": {
+  "genres": [
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "code vein deluxe edition": {
+  "genres": [
+   "action",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "crime scene cleaner": {
+  "genres": [
+   "action",
+   "simulation"
+  ],
+  "at": 1798139498289
+ },
+ "custom mech wars ultimate edition": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139498289
+ },
+ "cyberpunk 2077": {
+  "genres": [
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "darksiders blades and whip franchise pack": {
+  "genres": [],
+  "at": 1798139522116
+ },
+ "darksiders iii blades and whip franchise pack": {
+  "genres": [],
+  "at": 1798139522116
+ },
+ "destiny 2 the final shape": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139491692
+ },
+ "deus ex human revolution directors cut": {
+  "genres": [
+   "action",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "disco elysium the final cut": {
+  "genres": [
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "divinity original sin enhanced edition": {
+  "genres": [
+   "adventure",
+   "indie",
+   "rpg",
+   "strategy"
+  ],
+  "at": 1798139491692
+ },
+ "dragon ball fighter z fighterz edition": {
+  "genres": [],
+  "at": 1798139522116
+ },
+ "dying light 2 stay human digital extras edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139522116
+ },
+ "ea sports pga tour": {
+  "genres": [
+   "rpg",
+   "sports"
+  ],
+  "at": 1798139491692
+ },
+ "ea sports pga tour deluxe edition": {
+  "genres": [
+   "rpg",
+   "sports"
+  ],
+  "at": 1798139491692
+ },
+ "eiyuden chronicle hundred heroes digital deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "indie",
+   "rpg",
+   "strategy"
+  ],
+  "at": 1798139498289
+ },
+ "epic battle fantasy 5": {
+  "genres": [
+   "adventure",
+   "rpg",
+   "strategy"
+  ],
+  "at": 1798139498289
+ },
+ "f i s h": {
+  "genres": [
+   "indie"
+  ],
+  "at": 1798139491692
+ },
+ "fairy fencer f refrain chord deluxe edition": {
+  "genres": [
+   "rpg",
+   "strategy"
+  ],
+  "at": 1798139491692
+ },
+ "finding paradise": {
+  "genres": [
+   "adventure",
+   "indie",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "gotham knights deluxe": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "gotham knights deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "graven": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "hades": {
+  "genres": [
+   "action",
+   "indie",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "half life alyx": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139498289
+ },
+ "hogwarts legacy deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "hogwarts legacy digital deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "hylics": {
+  "genres": [
+   "indie",
+   "rpg"
+  ],
+  "at": 1798139503877
+ },
+ "il 2 sturmovik tank crew clash at prokhorovka": {
+  "genres": [],
+  "at": 1798139522116
+ },
+ "immortals of aveum deluxe edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139491692
+ },
+ "keep talking and nobody explodes": {
+  "genres": [
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "lego star wars the skywalker saga galactic edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139522116
+ },
+ "like a dragon infinite wealth deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "like a dragon infinite wealth ultimate edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "like a dragon pirate yakuza in hawaii digital deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "lil gator game": {
+  "genres": [
+   "action",
+   "adventure",
+   "casual",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "loddlenaut": {
+  "genres": [
+   "adventure",
+   "casual",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "mahouteq": {
+  "genres": [
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139503877
+ },
+ "marvels midnight suns digital edition": {
+  "genres": [
+   "rpg",
+   "strategy"
+  ],
+  "at": 1798139491692
+ },
+ "marvels midnight suns legendary edition": {
+  "genres": [
+   "rpg",
+   "strategy"
+  ],
+  "at": 1798139491692
+ },
+ "middle earth the shadow bundle": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139522116
+ },
+ "minishoot adventures": {
+  "genres": [
+   "action",
+   "adventure",
+   "casual",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "moonleap": {
+  "genres": [
+   "action",
+   "adventure",
+   "casual",
+   "indie",
+   "strategy"
+  ],
+  "at": 1798139498289
+ },
+ "need for speed heat deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "racing",
+   "sports"
+  ],
+  "at": 1798139491692
+ },
+ "neon white": {
+  "genres": [
+   "action",
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "ni no kuni ii revenant kingdom the princes edition": {
+  "genres": [
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "omega labyrinth life deluxe edition": {
+  "genres": [
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "one finger death punch": {
+  "genres": [
+   "action",
+   "casual",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "one piece burning blood gold edition": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "one piece odyssey deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "casual",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "one piece pirate warriors 4 ultimate edition": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139498289
+ },
+ "one piece world seeker deluxe edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139491692
+ },
+ "one punch man a hero nobody knows deluxe edition": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "oneshot": {
+  "genres": [
+   "adventure",
+   "casual",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "park beyond complete edition": {
+  "genres": [
+   "casual",
+   "simulation",
+   "strategy"
+  ],
+  "at": 1798139498289
+ },
+ "picayune dreams": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139503877
+ },
+ "pizza tower": {
+  "genres": [
+   "action",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "platypus reclayed": {
+  "genres": [
+   "action",
+   "indie"
+  ],
+  "at": 1798139503877
+ },
+ "portal": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139498289
+ },
+ "portal 2": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139498289
+ },
+ "red dead redemption 2": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139498289
+ },
+ "remnant ii ultimate edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "rims racing ultimate edition": {
+  "genres": [
+   "racing"
+  ],
+  "at": 1798139491692
+ },
+ "rims ultimate edition": {
+  "genres": [],
+  "at": 1798139522116
+ },
+ "sam and max beyond time and space": {
+  "genres": [
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "scarlet nexus deluxe": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "scarlet nexus deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "scarlet nexus ultimate edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139491692
+ },
+ "shadow tactics blades of the shogun": {
+  "genres": [
+   "indie",
+   "strategy"
+  ],
+  "at": 1798139491692
+ },
+ "shelldiver": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139498289
+ },
+ "slime rancher": {
+  "genres": [
+   "action",
+   "adventure",
+   "indie",
+   "simulation"
+  ],
+  "at": 1798139491692
+ },
+ "sniper elite 4 deluxe edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139491692
+ },
+ "soul hackers 2 digital premium edition": {
+  "genres": [
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "soulcalibur vi deluxe edition": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "star wars outlaws deluxe edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139498289
+ },
+ "star wars outlaws gold edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139498289
+ },
+ "strange brigade deluxe edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139491692
+ },
+ "suicide squad kill the justice league": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "suicide squad kill the justice league deluxe edition": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "suicide squad kill the justice league digital deluxe edition": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798139491692
+ },
+ "sword art online alicization lycoris deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "sword art online last recollection deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "tekken 7 definitive edition": {
+  "genres": [
+   "action",
+   "sports"
+  ],
+  "at": 1798139491692
+ },
+ "tekken 7 originals edition": {
+  "genres": [
+   "action",
+   "sports"
+  ],
+  "at": 1798139491692
+ },
+ "tennis world tour legends edition": {
+  "genres": [
+   "sports"
+  ],
+  "at": 1798139491692
+ },
+ "test drive unlimited solar crown gold edition": {
+  "genres": [
+   "mmo",
+   "racing",
+   "simulation"
+  ],
+  "at": 1798139498289
+ },
+ "the book of unwritten tales collection": {
+  "genres": [],
+  "at": 1798139522116
+ },
+ "the case of the golden idol": {
+  "genres": [
+   "adventure",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "the henry stickmin collection": {
+  "genres": [
+   "adventure",
+   "casual",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "the incredible adventures of van helsing anthology": {
+  "genres": [],
+  "at": 1798139522116
+ },
+ "the quarry deluxe edition": {
+  "genres": [
+   "adventure"
+  ],
+  "at": 1798139491692
+ },
+ "the room 4 old sins": {
+  "genres": [
+   "adventure"
+  ],
+  "at": 1798139498289
+ },
+ "toem": {
+  "genres": [],
+  "at": 1798139522116
+ },
+ "toem a photo adventure": {
+  "genres": [
+   "adventure",
+   "casual",
+   "indie"
+  ],
+  "at": 1798139491692
+ },
+ "tom clancys ghost recon breakpoint gold edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798139498289
+ },
+ "totally accurate battle simulator": {
+  "genres": [
+   "indie",
+   "simulation",
+   "strategy"
+  ],
+  "at": 1798139498289
+ },
+ "touhou spell carnival deluxe edition": {
+  "genres": [
+   "action",
+   "rpg",
+   "strategy"
+  ],
+  "at": 1798139491692
+ },
+ "trombone champ": {
+  "genres": [
+   "casual",
+   "indie"
+  ],
+  "at": 1798139498289
+ },
+ "warhammer age of sigmar realms of ruin deluxe edition": {
+  "genres": [
+   "action",
+   "strategy"
+  ],
+  "at": 1798139491692
+ },
+ "warhammer age of sigmar realms of ruin ultimate edition": {
+  "genres": [
+   "action",
+   "strategy"
+  ],
+  "at": 1798139491692
+ },
+ "west of loathing": {
+  "genres": [
+   "adventure",
+   "indie",
+   "rpg"
+  ],
+  "at": 1798139498289
+ },
+ "wobbledogs": {
+  "genres": [
+   "casual",
+   "indie",
+   "simulation"
+  ],
+  "at": 1798139498289
+ },
+ "x4 community of planets collectors edition": {
+  "genres": [
+   "action",
+   "simulation"
+  ],
+  "at": 1798139498289
+ },
+ "x4 community of planets edition": {
+  "genres": [],
+  "at": 1798139522116
+ }
+}

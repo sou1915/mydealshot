@@ -6,7 +6,7 @@ export function parse(deals, stores) {
   const names = new Map(stores.map((s) => [s.storeID, s.storeName]));
   return deals.map((d) => makeDeal({
     source: name, id: d.dealID, title: d.title, store: names.get(d.storeID) ?? 'PC store', category: 'Gaming',
-    price: d.salePrice, oldPrice: d.normalPrice, image: d.thumb, rating: d.steamRatingPercent, reviews: d.steamRatingCount,
+    price: d.salePrice, oldPrice: d.normalPrice, image: d.thumb, rating: d.steamRatingPercent, reviews: d.steamRatingCount, appId: d.steamAppID,
     url: `https://www.cheapshark.com/redirect?dealID=${d.dealID}`, // dealID comes already URL-encoded
   }));
 }

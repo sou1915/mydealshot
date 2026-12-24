@@ -15,7 +15,7 @@ export const httpsUrl = (u) => {
 };
 
 // The discount is always computed from the two prices, never taken from a title.
-export function makeDeal({ source, id, title, store, category, price, oldPrice, currency = 'USD', url, image, endsAt, rating, reviews }) {
+export function makeDeal({ source, id, title, store, category, price, oldPrice, currency = 'USD', url, image, endsAt, rating, reviews, appId }) {
   price = Number(price); oldPrice = Number(oldPrice);
   const link = httpsUrl(url);
   if (!title || !link || !Number.isFinite(price) || !Number.isFinite(oldPrice)) return null;
@@ -26,7 +26,7 @@ export function makeDeal({ source, id, title, store, category, price, oldPrice, 
     discount: Math.floor((1 - price / oldPrice) * 100 + 1e-9),
     url: link, image: httpsUrl(image),
     endsAt: end && !Number.isNaN(+end) ? end.toISOString() : null,
-    rating: Number(rating) || null, reviews: Number(reviews) || 0,
+    rating: Number(rating) || null, reviews: Number(reviews) || 0, appId: Number(appId) || undefined,
   };
 }
 

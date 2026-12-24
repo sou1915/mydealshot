@@ -17,6 +17,10 @@ Deux mécanismes se complètent :
 - le job `next` : après chaque mise à jour, il attend le délai de l'environnement `hourly`, puis lance la suivante.
   Régler ce délai dans Settings > Environments > hourly > Wait timer : **45** minutes. Une exécution plus récente annule l'attente en cours.
 
+## Genres
+
+`data/genres.json` garde les genres trouvés sur Steam. Un jeu sans genre peut y être complété à la main (`"genres": ["action"]`).
+
 ## Ajouter un magasin
 
 Vérifier d'abord que son API, son flux ou son `robots.txt` autorise la collecte automatique. Ajouter un magasin : créer `src/sources/<nom>.mjs` avec `name` et `fetch()`, puis l'ajouter dans `src/update.mjs`.

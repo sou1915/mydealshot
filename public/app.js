@@ -1,7 +1,7 @@
 import { groupDeals } from './group.js?v=__V__';
 import { NAMES, TEXT, detect, dateLocale, moneyLocale } from './i18n.js?v=__V__';
 const $ = (id) => document.getElementById(id), PAGE = 36, HOUR = 36e5, root = document.documentElement;
-let games = [], shown = PAGE, chip = 'all', stamp = null, failed = false;
+let games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, failed = false;
 
 // Private browsing can refuse storage; the choice then lasts for this visit only.
 const saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -68,14 +68,19 @@ function renderTop() {
 }
 function renderGrid() {
   const q = $('q').value.trim().toLowerCase(), store = $('store').value;
-  const list = live().filter((d) => (q ? d.title.toLowerCase().includes(q) : d.price > 0) && CHIPS[chip][1](d) && (!store || d.offers.some((o) => o.store === store))).sort(SORTS[$('sort').value]);
+  const found = live().filter((d) => (q ? d.title.toLowerCase().includes(q) : d.price > 0) && CHIPS[chip][1](d) && (!store || d.offers.some((o) => o.store === store)));
+  const list = found.filter((d) => !genre || d.genres.includes(genre)).sort(SORTS[$('sort').value]);
+  for (const b of $('genres').children) { // counts follow the other filters; an empty genre is hidden unless selected
+    const g = b.dataset.g, n = g ? found.filter((d) => d.genres.includes(g)).length : found.length;
+    b.lastChild.textContent = n; b.hidden = Boolean(g) && !n && g !== genre; b.setAttribute('aria-pressed', g === genre);
+  }
   $('grid').replaceChildren(...list.slice(0, shown).map(card));
   $('count').textContent = t.games(list.length);
   $('more').hidden = list.length <= shown;
   for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.k === chip);
   if (!list.length) {
     const reset = el('button', 'reset', t.reset); reset.type = 'button';
-    reset.onclick = () => { $('q').value = $('store').value = ''; chip = 'all'; renderGrid(); };
+    reset.onclick = () => { $('q').value = $('store').value = ''; chip = 'all'; genre = ''; renderGrid(); };
     $('grid').append(el('div', 'empty', el('p', '', t.empty), reset));
   }
 }
@@ -101,6 +106,11 @@ function setLang(next) {
   $('chips').replaceChildren(...Object.entries(CHIPS).map(([k, [label]]) => {
     const b = el('button', '', label()); b.type = 'button'; b.dataset.k = k;
     b.onclick = () => { chip = k; shown = PAGE; renderGrid(); }; return b;
+  }));
+  $('genres').setAttribute('aria-label', t.genre);
+  $('genres').replaceChildren(...['', ...Object.keys(t.genres)].map((g) => {
+    const b = el('button', '', g ? t.genres[g] : t.allGenres, el('span', '', '')); b.type = 'button'; b.dataset.g = g;
+    b.onclick = () => { genre = genre === g ? '' : g; shown = PAGE; renderGrid(); }; return b;
   }));
   showTheme();
   if (stamp) { renderTop(); renderGrid(); } else { $('headline').textContent = t.headline(0); $('status').textContent = failed ? t.failed : t.loading; }

@@ -10,6 +10,7 @@ export function groupDeals(deals) {
     const offers = [...list].sort((a, b) => a.price - b.price);
     const images = list.map((d) => d.image).filter(Boolean).sort((a, b) => rank(a) - rank(b));
     return { ...offers[0], offers, image: images[0] ?? null,
-      rating: Math.max(0, ...list.map((d) => d.rating ?? 0)) || null, reviews: Math.max(0, ...list.map((d) => d.reviews ?? 0)) };
+      rating: Math.max(0, ...list.map((d) => d.rating ?? 0)) || null, reviews: Math.max(0, ...list.map((d) => d.reviews ?? 0)),
+      genres: [...new Set(list.flatMap((d) => d.genres ?? []))] };
   });
 }

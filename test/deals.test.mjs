@@ -7,6 +7,7 @@ import * as steam from '../src/sources/steam.mjs';
 import * as epic from '../src/sources/epic.mjs';
 import * as gamerpower from '../src/sources/gamerpower.mjs';
 import { groupDeals } from '../public/group.js';
+import { GENRES, addGenres, baseTitle, pick } from '../src/genres.mjs';
 import { NAMES, TEXT, detect } from '../public/i18n.js';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
@@ -79,4 +80,26 @@ test('language follows the region, then the device', () => {
 test('every language has every text', () => {
   const shape = (o) => Object.entries(o).map(([k, v]) => `${k}:${typeof v}`).sort();
   for (const code of Object.keys(NAMES)) assert.deepEqual(shape(TEXT[code]), shape(TEXT.fr), code);
+  for (const code of Object.keys(NAMES)) assert.deepEqual(Object.keys(TEXT[code].genres).sort(), Object.values(GENRES).sort(), code);
+});
+test('edition names are removed before looking a game up', () => {
+  assert.equal(baseTitle('Hogwarts Legacy: Digital Deluxe Edition'), 'Hogwarts Legacy');
+  assert.equal(baseTitle('Marvels Midnight Suns Legendary Edition'), 'Marvels Midnight Suns');
+  assert.equal(baseTitle("Ni no Kuni II: Revenant Kingdom - The Prince's Edition"), 'Ni no Kuni II: Revenant Kingdom');
+  assert.equal(baseTitle('Portal 2'), 'Portal 2');
+});
+test('a search result must really be the same game', () => {
+  const app = (id, name) => ({ type: 'app', id, name });
+  assert.equal(pick('Portal', [app(620, 'Portal 2'), app(400, 'Portal')]), 400);
+  assert.equal(pick('Back 4 Blood Ultimate', [app(1, 'Back 4 Blood')]), 1);
+  assert.equal(pick('Dying Light', [app(2, 'Dying Embers')]), null);
+  assert.equal(pick('Need for Speed Heat Deluxe Edition', [app(3, 'Need for Speed™ Heat')]), 3);
+  assert.equal(pick('Assassins Creed Valhalla Complete Edition', [app(4, 'Assassin\'s Creed® Valhalla')]), 4);
+});
+test('genres are cached and shared by every store', async () => {
+  const cache = {}; let calls = 0; const find = async (title, id) => { calls++; return id === 7 ? ['rpg'] : []; };
+  const deals = () => [deal({ store: 'A' }), deal({ store: 'B', appId: 7 })];
+  const first = deals(); await addGenres(first, cache, { now, find });
+  assert.deepEqual(first.map((d) => d.genres), [['rpg'], ['rpg']]);
+  await addGenres(deals(), cache, { now, find }); assert.equal(calls, 1);
 });
