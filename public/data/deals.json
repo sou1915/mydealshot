@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-24T20:04:54.090Z",
+ "generatedAt": "2026-12-24T20:09:15.297Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-24T20:04:54.090Z"
+   "updatedAt": "2026-12-24T20:09:15.297Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-24T20:04:54.090Z"
+   "updatedAt": "2026-12-24T20:09:15.297Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-24T20:04:54.090Z"
+   "updatedAt": "2026-12-24T20:09:15.297Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-24T20:04:54.090Z"
+   "updatedAt": "2026-12-24T20:09:15.297Z"
   }
  ],
  "deals": [
@@ -4324,7 +4324,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898227,
+   "reviews": 898244,
    "genres": [
     "action",
     "adventure"
@@ -4746,7 +4746,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 929648,
+   "reviews": 929666,
    "genres": [
     "rpg"
    ]
@@ -5811,6 +5811,26 @@
    "reviews": 669,
    "genres": [
     "action",
+    "indie"
+   ]
+  },
+  {
+   "id": "cheapshark:yo%2FprIbLVgIL%2FDDpx%2FI6QNTcu7QM858EpBvHvJsheKI%3D",
+   "source": "cheapshark",
+   "title": "Mad Father",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 4.99,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=yo%2FprIbLVgIL%2FDDpx%2FI6QNTcu7QM858EpBvHvJsheKI%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/483980/capsule_231x87.jpg?t=1779842400",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 2627,
+   "genres": [
+    "adventure",
     "indie"
    ]
   },
