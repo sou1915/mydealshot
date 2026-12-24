@@ -43,6 +43,8 @@ Le prix américain est hors taxes : un prix converti ne passe devant un prix Ste
 ainsi que `sitemap.xml` et `robots.txt`. Les sujets et leurs adresses sont dans `public/topics.js` : ne pas changer une adresse déjà publiée.
 Une page de moins de 4 jeux reste en ligne, mais sort du plan du site et demande à Google de ne pas l'indexer.
 
+`public/google03cc51a739028369.html` prouve à Google Search Console que le site est à nous : ne pas le supprimer.
+
 ## Publicités
 
 Trois emplacements carrés au maximum, dans `public/ads.json`. Une liste vide `[]` n'affiche rien.
