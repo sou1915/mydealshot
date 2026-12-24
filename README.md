@@ -7,7 +7,7 @@ Collecte les promotions de 50% et plus, et les affiche sur un site statique mis 
 - `npm test` : lance les tests
 
 Mise en ligne : pousser sur GitHub, puis Settings > Pages > Source : **GitHub Actions**.
-Le workflow `.github/workflows/update.yml` tourne chaque heure (GitHub peut le retarder de quelques minutes).
+Le workflow `.github/workflows/update.yml` tourne deux fois par heure, car GitHub retarde ou saute parfois une exécution.
 
 ## Produits hors gaming (eBay)
 

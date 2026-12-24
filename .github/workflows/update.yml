@@ -1,7 +1,8 @@
 name: Update deals
 on:
   schedule:
-    - cron: '17 * * * *'
+    # Twice an hour: GitHub sometimes delays or skips a scheduled run, and the site must refresh at least hourly.
+    - cron: '7,37 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
