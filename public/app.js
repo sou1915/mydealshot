@@ -1,10 +1,20 @@
 import { groupDeals } from './group.js';
-const $ = (id) => document.getElementById(id), PAGE = 36, HOUR = 36e5;
-let games = [], shown = PAGE, chip = 'all', stamp = null;
+import { NAMES, TEXT, detect, dateLocale, moneyLocale } from './i18n.js';
+const $ = (id) => document.getElementById(id), PAGE = 36, HOUR = 36e5, root = document.documentElement;
+let games = [], shown = PAGE, chip = 'all', stamp = null, failed = false;
+
+// Private browsing can refuse storage; the choice then lasts for this visit only.
+const saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+let lang = NAMES[saved('lang')] ? saved('lang') : detect(zone, navigator.languages), t = TEXT[lang];
 
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null)); return e; };
-const money = (n, currency) => n === 0 ? 'Gratuit' : new Intl.NumberFormat('fr-FR', { style: 'currency', currency, currencyDisplay: 'narrowSymbol' }).format(n);
-const pct = (d) => `-${d.discount} %`;
+const ltr = (e) => { e.dir = 'ltr'; return e; }; // prices and percentages keep their order inside Arabic text
+const money = (n, currency, digits = 2) => n === 0 ? t.free : new Intl.NumberFormat(moneyLocale(lang), { style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: digits }).format(n);
+const percent = (n) => new Intl.NumberFormat(moneyLocale(lang), { style: 'percent' }).format(-n / 100);
+const isolate = (s) => `\u2066${s}\u2069`;
+const day = (d, time) => new Date(d).toLocaleString(dateLocale(lang, zone), { day: 'numeric', month: 'long', ...(time && { hour: '2-digit', minute: '2-digit' }) });
 const link = (cls, d, ...kids) => { const a = el('a', cls, ...kids); a.href = d.url; a.target = '_blank'; a.rel = 'noopener nofollow'; return a; };
 
 function picture(url, eager) {
@@ -20,33 +30,39 @@ function picture(url, eager) {
 function ends(d) {
   if (!d.endsAt) return null;
   const h = (Date.parse(d.endsAt) - Date.now()) / HOUR;
-  if (h < 48) return el('span', 'soon', h < 1 ? 'Finit dans moins d’une heure' : `Finit dans ${Math.floor(h)} h`);
-  return el('span', 'note', 'Jusqu’au ' + new Date(d.endsAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }));
+  if (h < 48) return el('span', 'soon', t.hours(Math.floor(h)));
+  return el('span', 'note', t.until(day(d.endsAt)));
 }
-const price = (d) => el('span', 'price', el('b', '', money(d.price, d.currency)), el('s', '', money(d.oldPrice, d.currency)));
-const rating = (d) => d.rating && d.reviews >= 50 ? `${d.rating} % d’avis positifs sur Steam` : null;
+const price = (d) => el('span', 'price', ltr(el('b', '', money(d.price, d.currency))), ltr(el('s', '', money(d.oldPrice, d.currency))));
+const rating = (d) => d.rating && d.reviews >= 50 ? t.positive(d.rating) : null;
 
 function card(d) {
   const main = link('', d, picture(d.image), el('h3', '', d.title), el('span', 'row', price(d), el('span', 'at', d.store)), rating(d) && el('span', 'note', rating(d)), ends(d));
-  const c = el('article', 'card', el('span', 'tag', pct(d)), main);
-  if (d.offers.length > 1) c.append(el('details', '', el('summary', '', `Comparer ${d.offers.length} magasins`), ...d.offers.map((o) => link('', o, el('span', '', o.store), el('b', '', money(o.price, o.currency))))));
+  const c = el('article', 'card', ltr(el('span', 'tag', percent(d.discount))), main);
+  if (d.offers.length > 1) c.append(el('details', '', el('summary', '', t.compare(d.offers.length)), ...d.offers.map((o) => link('', o, el('span', '', o.store), ltr(el('b', '', money(o.price, o.currency)))))));
   return c;
 }
-function gift(d) { return link('gift', d, picture(d.image), el('div', '', el('strong', '', d.title), el('span', '', `${d.store}, au lieu de ${money(d.oldPrice, d.currency)}`), ends(d))); }
+function gift(d) { return link('gift', d, picture(d.image), el('div', '', el('strong', '', d.title), el('span', '', `${isolate(d.store)}${t.instead} ${isolate(money(d.oldPrice, d.currency))}`), ends(d))); }
 
-const CHIPS = { all: ['Toutes', () => true], p75: ['-75 % et plus', (d) => d.discount >= 75], p90: ['-90 % et plus', (d) => d.discount >= 90], u5: ['Moins de 5 $', (d) => d.price < 5], good: ['Très bien notés', (d) => d.rating >= 85 && d.reviews >= 50], soon: ['Finit bientôt', (d) => d.endsAt && Date.parse(d.endsAt) - Date.now() < 72 * HOUR] };
+const CHIPS = {
+  all: [() => t.all, () => true],
+  p75: [() => t.atLeast(isolate(percent(75))), (d) => d.discount >= 75],
+  p90: [() => t.atLeast(isolate(percent(90))), (d) => d.discount >= 90],
+  u5: [() => t.under(isolate(money(5, 'USD', 0))), (d) => d.price < 5],
+  good: [() => t.good, (d) => d.rating >= 85 && d.reviews >= 50],
+  soon: [() => t.soon, (d) => d.endsAt && Date.parse(d.endsAt) - Date.now() < 72 * HOUR],
+};
 const known = (a, b) => b.reviews - a.reviews || b.discount - a.discount;
 const SORTS = { known, discount: (a, b) => b.discount - a.discount || known(a, b), price: (a, b) => a.price - b.price || known(a, b), rating: (a, b) => (b.reviews >= 50 ? b.rating : 0) - (a.reviews >= 50 ? a.rating : 0) || known(a, b) };
 
 const live = () => games.filter((d) => !d.endsAt || Date.parse(d.endsAt) > Date.now());
-const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
 function renderTop() {
   const all = live(), paid = all.filter((d) => d.price > 0), free = all.filter((d) => d.price === 0);
-  $('headline').textContent = paid.length ? `${plural(paid.length, 'jeu').replace('jeus', 'jeux')} PC à moitié prix ou moins` : 'Les jeux PC à moitié prix ou moins';
-  $('status').textContent = 'Mis à jour le ' + stamp.toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  $('headline').textContent = t.headline(paid.length);
+  $('status').textContent = t.updated(day(stamp, true));
   const top = paid.filter((d) => (d.rating ?? 75) >= 75 && d.discount >= 60).sort(known)[0] ?? [...paid].sort(known)[0];
-  $('feature').replaceChildren(...(top ? [link('big', top, el('span', 'burst', pct(top)), picture(top.image, true), el('span', 'info', el('h2', '', top.title, el('small', '', `Chez ${top.store}`)), price(top)))] : []));
+  $('feature').replaceChildren(...(top ? [link('big', top, ltr(el('span', 'burst', percent(top.discount))), picture(top.image, true), el('span', 'info', el('h2', '', top.title, el('small', '', `${t.at} ${isolate(top.store)}`)), price(top)))] : []));
   $('gratuits').hidden = !free.length;
   $('free').replaceChildren(...free.sort((a, b) => (Date.parse(a.endsAt) || Infinity) - (Date.parse(b.endsAt) || Infinity) || b.oldPrice - a.oldPrice).map(gift));
 }
@@ -54,13 +70,13 @@ function renderGrid() {
   const q = $('q').value.trim().toLowerCase(), store = $('store').value;
   const list = live().filter((d) => (q ? d.title.toLowerCase().includes(q) : d.price > 0) && CHIPS[chip][1](d) && (!store || d.offers.some((o) => o.store === store))).sort(SORTS[$('sort').value]);
   $('grid').replaceChildren(...list.slice(0, shown).map(card));
-  $('count').textContent = plural(list.length, 'jeu').replace('jeus', 'jeux');
+  $('count').textContent = t.games(list.length);
   $('more').hidden = list.length <= shown;
   for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.k === chip);
   if (!list.length) {
-    const reset = el('button', 'reset', 'Effacer les filtres'); reset.type = 'button';
+    const reset = el('button', 'reset', t.reset); reset.type = 'button';
     reset.onclick = () => { $('q').value = $('store').value = ''; chip = 'all'; renderGrid(); };
-    $('grid').append(el('div', 'empty', el('p', '', 'Aucun jeu ne correspond à ces filtres.'), reset));
+    $('grid').append(el('div', 'empty', el('p', '', t.empty), reset));
   }
 }
 async function load() {
@@ -68,15 +84,39 @@ async function load() {
     const r = await fetch('data/deals.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
     const data = await r.json(), next = new Date(data.generatedAt);
     if (stamp && +next === +stamp) return;
-    stamp = next; games = groupDeals(data.deals);
+    stamp = next; failed = false; games = groupDeals(data.deals);
     const s = $('store'), was = s.value; s.length = 1;
     for (const name of [...new Set(data.deals.filter((d) => d.price > 0).map((d) => d.store))].sort()) s.add(new Option(name, name));
     s.value = was; if (s.selectedIndex < 0) s.value = '';
     renderTop(); renderGrid();
-  } catch { if (!stamp) $('status').textContent = 'Impossible de charger les promos. Rechargez la page dans quelques minutes.'; }
+  } catch { if (!stamp) { failed = true; $('status').textContent = t.failed; } }
 }
-for (const [k, [label]] of Object.entries(CHIPS)) { const b = el('button', '', label); b.type = 'button'; b.dataset.k = k; b.onclick = () => { chip = k; shown = PAGE; renderGrid(); }; $('chips').append(b); }
+function setLang(next) {
+  lang = next; t = TEXT[lang]; root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.title; document.querySelector('meta[name=description]').content = t.description;
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
+  $('q').placeholder = t.search;
+  for (const [id, key] of [['q', 'search'], ['store', 'store'], ['sort', 'sort'], ['lang', 'language']]) $(id).setAttribute('aria-label', t[key]);
+  $('lang').value = lang; $('langcode').textContent = lang === 'ar' ? 'ع' : lang.toUpperCase();
+  $('chips').replaceChildren(...Object.entries(CHIPS).map(([k, [label]]) => {
+    const b = el('button', '', label()); b.type = 'button'; b.dataset.k = k;
+    b.onclick = () => { chip = k; shown = PAGE; renderGrid(); }; return b;
+  }));
+  showTheme();
+  if (stamp) { renderTop(); renderGrid(); } else { $('headline').textContent = t.headline(0); $('status').textContent = failed ? t.failed : t.loading; }
+}
+const system = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+function showTheme() {
+  root.toggleAttribute('data-dark', isDark()); $('theme').setAttribute('aria-label', isDark() ? t.light : t.dark); $('theme').title = isDark() ? t.light : t.dark;
+  document.querySelector('meta[name=theme-color]').content = isDark() ? '#b80d24' : '#d9102b';
+}
+$('theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; save('theme', root.dataset.theme); showTheme(); };
+system.addEventListener('change', showTheme);
+for (const [code, name] of Object.entries(NAMES)) $('lang').add(new Option(name, code));
+$('lang').addEventListener('change', () => { save('lang', $('lang').value); setLang($('lang').value); });
 for (const id of ['q', 'store', 'sort']) $(id).addEventListener('input', () => { shown = PAGE; renderGrid(); });
 $('filters').addEventListener('submit', (e) => e.preventDefault());
 $('more').onclick = () => { shown += PAGE; renderGrid(); };
+setLang(lang); root.classList.remove('wait');
 load(); setInterval(load, 10 * 60 * 1000);

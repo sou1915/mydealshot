@@ -7,6 +7,7 @@ import * as steam from '../src/sources/steam.mjs';
 import * as epic from '../src/sources/epic.mjs';
 import * as gamerpower from '../src/sources/gamerpower.mjs';
 import { groupDeals } from '../public/group.js';
+import { NAMES, TEXT, detect } from '../public/i18n.js';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
 const deal = (o) => makeDeal({ source: 's', id: 1, title: 'A', store: 'X', category: 'Tech', price: 40, oldPrice: 100, url: 'https://x.test/a', ...o });
@@ -66,4 +67,16 @@ test('one card per game, cheapest store first', () => {
   assert.equal(g.length, 2);
   assert.deepEqual(g[0].offers.map((o) => o.store), ['B', 'A']);
   assert.equal(g[0].price, 4); assert.equal(g[0].reviews, 5); assert.equal(g[0].rating, 80); assert.equal(g[0].image, 'https://i.test/a.jpg');
+});
+test('language follows the region, then the device', () => {
+  assert.equal(detect('Africa/Casablanca', ['en-US']), 'ar');
+  assert.equal(detect('Africa/Casablanca', ['en-US', 'fr-FR']), 'fr');
+  assert.equal(detect('Europe/Paris', ['en-GB']), 'fr');
+  assert.equal(detect('America/Argentina/Cordoba', []), 'es');
+  assert.equal(detect('Europe/Berlin', ['de-DE', 'en']), 'en');
+  assert.equal(detect('Asia/Tokyo', ['ja']), 'en');
+});
+test('every language has every text', () => {
+  const shape = (o) => Object.entries(o).map(([k, v]) => `${k}:${typeof v}`).sort();
+  for (const code of Object.keys(NAMES)) assert.deepEqual(shape(TEXT[code]), shape(TEXT.fr), code);
 });
