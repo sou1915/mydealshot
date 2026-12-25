@@ -1,6 +1,6 @@
 // Counts visits with GoatCounter: no cookies, no profile, nothing about the visitor kept in the browser.
 // It is loaded on its own, so an ad blocker that refuses it breaks nothing else.
-export const CODE = ''; // GoatCounter account name; empty = nothing is counted or sent
+export const CODE = 'mydealshot'; // GoatCounter account name; empty = nothing is counted or sent
 const SOURCE = /^(ref|src|source|campaign|utm_\w+)$/; // set in links we share, such as ?ref=discord
 
 const parse = (u) => { try { return new URL(u); } catch { return null; } };
