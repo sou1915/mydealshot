@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-24T23:57:39.206Z",
+ "generatedAt": "2026-12-25T00:43:17.790Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-24T23:57:39.206Z"
+   "updatedAt": "2026-12-25T00:43:17.790Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-24T23:57:39.206Z"
+   "updatedAt": "2026-12-25T00:43:17.790Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-24T23:57:39.206Z"
+   "updatedAt": "2026-12-25T00:43:17.790Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-24T23:57:39.206Z"
+   "updatedAt": "2026-12-25T00:43:17.790Z"
   }
  ],
  "deals": [
@@ -712,25 +712,6 @@
    ]
   },
   {
-   "id": "cheapshark:2BbgxlaahYJ1j4WADvqNSikr42H%2FB8h8bo%2BNJ5In4Ic%3D",
-   "source": "cheapshark",
-   "title": "Suicide Squad: Kill the Justice League",
-   "store": "AllYouPlay",
-   "category": "Gaming",
-   "price": 3.5,
-   "oldPrice": 69.99,
-   "currency": "USD",
-   "discount": 94,
-   "url": "https://www.cheapshark.com/redirect?dealID=2BbgxlaahYJ1j4WADvqNSikr42H%2FB8h8bo%2BNJ5In4Ic%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-   "endsAt": null,
-   "rating": 62,
-   "reviews": 7872,
-   "genres": [
-    "action"
-   ]
-  },
-  {
    "id": "cheapshark:n6QCiG9FKdQSNO3qxF9g2yOdez8wpOkbnc%2FhrgVXTDw%3D",
    "source": "cheapshark",
    "title": "Shadow Tactics: Blades of the Shogun",
@@ -762,26 +743,6 @@
    "discount": 92,
    "url": "https://www.cheapshark.com/redirect?dealID=IlslsB6jzX5j8mU8JSHse3u1e2o7lT378z2aA9nryMg%3D",
    "image": "https://sttc.gamersgate.com/images/product/one-piece-world-seeker-deluxe-edition/cover-180-75a5b1.jpg",
-   "endsAt": null,
-   "rating": null,
-   "reviews": 0,
-   "genres": [
-    "action",
-    "adventure"
-   ]
-  },
-  {
-   "id": "cheapshark:XNLfSibt9B6d1uyUvuG17gpPsAuk0RUubajBDVGdXvY%3D",
-   "source": "cheapshark",
-   "title": "Sniper Elite 4 Deluxe Edition",
-   "store": "GreenManGaming",
-   "category": "Gaming",
-   "price": 6.57,
-   "oldPrice": 89.99,
-   "currency": "USD",
-   "discount": 92,
-   "url": "https://www.cheapshark.com/redirect?dealID=XNLfSibt9B6d1uyUvuG17gpPsAuk0RUubajBDVGdXvY%3D",
-   "image": "https://sttc.gamersgate.com/images/product/sniper-elite-4-deluxe-edition/cover-180-1ebfb1.jpg",
    "endsAt": null,
    "rating": null,
    "reviews": 0,
@@ -2380,6 +2341,26 @@
    "genres": []
   },
   {
+   "id": "cheapshark:Kp3%2BW%2B6AtA%2FpJ5TzS9HpxUmOT0xZIWoiB%2BEgs%2F9JzpU%3D",
+   "source": "cheapshark",
+   "title": "Sniper Elite 4 Deluxe Edition",
+   "store": "GamersGate",
+   "category": "Gaming",
+   "price": 9,
+   "oldPrice": 89.99,
+   "currency": "USD",
+   "discount": 89,
+   "url": "https://www.cheapshark.com/redirect?dealID=Kp3%2BW%2B6AtA%2FpJ5TzS9HpxUmOT0xZIWoiB%2BEgs%2F9JzpU%3D",
+   "image": "https://sttc.gamersgate.com/images/product/sniper-elite-4-deluxe-edition/cover-180-1ebfb1.jpg",
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0,
+   "genres": [
+    "action",
+    "adventure"
+   ]
+  },
+  {
    "id": "cheapshark:DsVZksUaY6cejk55RLjG0ewbZKRdc1yZb2dvIpgMRkE%3D",
    "source": "cheapshark",
    "title": "Back 4 Blood: Deluxe Edition",
@@ -2396,6 +2377,26 @@
    "reviews": 0,
    "genres": [
     "action"
+   ]
+  },
+  {
+   "id": "cheapshark:ut1jqPlDrAYP%2BfA%2BWwDTf7DX%2B69aQWre5UlfuOLtLwE%3D",
+   "source": "cheapshark",
+   "title": "Strange Brigade - Deluxe Edition",
+   "store": "GamersGate",
+   "category": "Gaming",
+   "price": 8,
+   "oldPrice": 79.99,
+   "currency": "USD",
+   "discount": 89,
+   "url": "https://www.cheapshark.com/redirect?dealID=ut1jqPlDrAYP%2BfA%2BWwDTf7DX%2B69aQWre5UlfuOLtLwE%3D",
+   "image": "https://sttc.gamersgate.com/images/product/strange-brigade-deluxe-edition/cover-180-0ff6d5.jpg",
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0,
+   "genres": [
+    "action",
+    "adventure"
    ]
   },
   {
@@ -4176,6 +4177,26 @@
    ]
   },
   {
+   "id": "cheapshark:w35dgl%2BBz0m2NOI%2BXaeWV8GxjEzB4vpE%2Bu6zrO6H5Mg%3D",
+   "source": "cheapshark",
+   "title": "Sniper Elite 5 Deluxe Edition",
+   "store": "GamersGate",
+   "category": "Gaming",
+   "price": 16,
+   "oldPrice": 79.99,
+   "currency": "USD",
+   "discount": 79,
+   "url": "https://www.cheapshark.com/redirect?dealID=w35dgl%2BBz0m2NOI%2BXaeWV8GxjEzB4vpE%2Bu6zrO6H5Mg%3D",
+   "image": "https://sttc.gamersgate.com/images/product/sniper-elite-5-deluxe-edition/cover-180-dd9288.jpg",
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0,
+   "genres": [
+    "action",
+    "adventure"
+   ]
+  },
+  {
    "id": "cheapshark:DbCLoFftyFNLwCYV2Kf2svpu3YBQf%2FgZ3HZrg9SAh%2Bw%3D",
    "source": "cheapshark",
    "title": "IL-2 Sturmovik: Tank Crew - Clash at Prokhorovka",
@@ -4191,29 +4212,6 @@
    "rating": null,
    "reviews": 0,
    "genres": []
-  },
-  {
-   "id": "cheapshark:kXiQ%2BndEXwllXt%2BofckXr6A9fme6hcPZsOOmlf%2FVhC0%3D",
-   "source": "cheapshark",
-   "title": "Eiyuden Chronicle: Hundred Heroes - Digital Deluxe Edition",
-   "store": "WinGameStore",
-   "category": "Gaming",
-   "price": 16.79,
-   "oldPrice": 79.99,
-   "currency": "USD",
-   "discount": 79,
-   "url": "https://www.cheapshark.com/redirect?dealID=kXiQ%2BndEXwllXt%2BofckXr6A9fme6hcPZsOOmlf%2FVhC0%3D",
-   "image": "https://sttc.gamersgate.com/images/product/eiyuden-chronicle-hundred-heroes-digital-deluxe-edition/cover-180-66b3d8.jpg",
-   "endsAt": null,
-   "rating": null,
-   "reviews": 0,
-   "genres": [
-    "action",
-    "adventure",
-    "indie",
-    "rpg",
-    "strategy"
-   ]
   },
   {
    "id": "cheapshark:%2Bp8CLSqdCauFTfZfJRZtRQouYWb1F9Cdchv%2BfPJ1FUc%3D",
@@ -4332,7 +4330,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898307,
+   "reviews": 898329,
    "appId": 1174180,
    "genres": [
     "action",
@@ -4761,7 +4759,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 929718,
+   "reviews": 929749,
    "appId": 1091500,
    "genres": [
     "rpg"
