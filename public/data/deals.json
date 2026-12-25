@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T15:01:32.885Z",
+ "generatedAt": "2026-12-25T15:47:41.891Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T15:01:32.885Z"
+   "updatedAt": "2026-12-25T15:47:41.891Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T15:01:32.885Z"
+   "updatedAt": "2026-12-25T15:47:41.891Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T15:01:32.885Z"
+   "updatedAt": "2026-12-25T15:47:41.891Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T15:01:32.885Z"
+   "updatedAt": "2026-12-25T15:47:41.891Z"
   }
  ],
  "deals": [
@@ -177,6 +177,23 @@
    "genres": []
   },
   {
+   "id": "gamerpower:3096",
+   "source": "gamerpower",
+   "title": "Madness Inside",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 6.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/madness-inside-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/67c76007697b3.jpg",
+   "endsAt": "2026-12-31T23:59:59.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
    "id": "gamerpower:3887",
    "source": "gamerpower",
    "title": "Courier of the Dead",
@@ -240,6 +257,23 @@
    "url": "https://www.gamerpower.com/open/dire-echo-itchio-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6a27eafa35794.jpg",
    "endsAt": "2026-12-31T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3914",
+   "source": "gamerpower",
+   "title": "Labyrinthine Dreams",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 5,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/labyrinthine-dreams-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6b2e85f969f1b.jpg",
+   "endsAt": "2027-01-05T23:59:00.000Z",
    "rating": null,
    "reviews": 0,
    "genres": []
@@ -398,6 +432,40 @@
    "genres": []
   },
   {
+   "id": "gamerpower:3913",
+   "source": "gamerpower",
+   "title": "Hotdog Killer",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 3.5,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/hotdog-killer-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6b2e83d619786.jpg",
+   "endsAt": "2027-01-01T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3911",
+   "source": "gamerpower",
+   "title": "Easy as Pi",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 3.14,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/easy-as-pi-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6b2e80da49f74.jpg",
+   "endsAt": "2027-01-05T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
    "id": "gamerpower:3771",
    "source": "gamerpower",
    "title": "Liminal Space Holiday",
@@ -478,6 +546,23 @@
    "url": "https://www.gamerpower.com/open/dual-chroma-academy-carols-itch-io-giveaway",
    "image": "https://www.gamerpower.com/offers/1/63c6f67bb9c8b.jpg",
    "endsAt": null,
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3912",
+   "source": "gamerpower",
+   "title": "What Happened to Squad 7",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 1.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/what-happened-to-squad-7-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6b2e829d24553.jpg",
+   "endsAt": "2027-01-05T23:59:00.000Z",
    "rating": null,
    "reviews": 0,
    "genres": []
@@ -4513,7 +4598,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898540,
+   "reviews": 898606,
    "appId": 1174180,
    "genres": [
     "action",
@@ -4942,7 +5027,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 929914,
+   "reviews": 929961,
    "appId": 1091500,
    "genres": [
     "rpg"
