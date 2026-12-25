@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T11:45:02.592Z",
+ "generatedAt": "2026-12-25T12:30:49.130Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T11:45:02.592Z"
+   "updatedAt": "2026-12-25T12:30:49.130Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T11:45:02.592Z"
+   "updatedAt": "2026-12-25T12:30:49.130Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T11:45:02.592Z"
+   "updatedAt": "2026-12-25T12:30:49.130Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T11:45:02.592Z"
+   "updatedAt": "2026-12-25T12:30:49.130Z"
   }
  ],
  "deals": [
@@ -806,27 +806,6 @@
    "rating": 79,
    "reviews": 13118,
    "genres": []
-  },
-  {
-   "id": "cheapshark:yXWoPbOU0lIAUrHfByAcNgDjUGy3oCM%2FKu0M%2BtHgbTM%3D",
-   "source": "cheapshark",
-   "title": "Aces and Adventures",
-   "store": "GameBillet",
-   "category": "Gaming",
-   "price": 1.42,
-   "oldPrice": 19.99,
-   "currency": "USD",
-   "discount": 92,
-   "url": "https://www.cheapshark.com/redirect?dealID=yXWoPbOU0lIAUrHfByAcNgDjUGy3oCM%2FKu0M%2BtHgbTM%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1815570/capsule_231x87.jpg?t=1731955791",
-   "endsAt": null,
-   "rating": 88,
-   "reviews": 640,
-   "genres": [
-    "adventure",
-    "rpg",
-    "strategy"
-   ]
   },
   {
    "id": "cheapshark:Oj%2BUjaX6K4rH86mMlObqfYe8QX9a59H%2BdFrhGvKycZg%3D",
@@ -2639,6 +2618,27 @@
    ]
   },
   {
+   "id": "cheapshark:yXWoPbOU0lIAUrHfByAcNgDjUGy3oCM%2FKu0M%2BtHgbTM%3D",
+   "source": "cheapshark",
+   "title": "Aces and Adventures",
+   "store": "GameBillet",
+   "category": "Gaming",
+   "price": 2,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 89,
+   "url": "https://www.cheapshark.com/redirect?dealID=yXWoPbOU0lIAUrHfByAcNgDjUGy3oCM%2FKu0M%2BtHgbTM%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1815570/capsule_231x87.jpg?t=1731955791",
+   "endsAt": null,
+   "rating": 88,
+   "reviews": 640,
+   "genres": [
+    "adventure",
+    "rpg",
+    "strategy"
+   ]
+  },
+  {
    "id": "cheapshark:x%2Bfc8AdmOXtbsxkaAsieMIj5Rhk66JOosqjYwchGXcA%3D",
    "source": "cheapshark",
    "title": "TOEM: A Photo Adventure",
@@ -3332,26 +3332,6 @@
    "genres": [
     "adventure",
     "rpg"
-   ]
-  },
-  {
-   "id": "cheapshark:pAfqTQTgW4JQm9pqTpHAKz1rBq2EEX15RRdPEOdaDt0%3D",
-   "source": "cheapshark",
-   "title": "The Holy Gosh Darn",
-   "store": "GameBillet",
-   "category": "Gaming",
-   "price": 2.88,
-   "oldPrice": 19.99,
-   "currency": "USD",
-   "discount": 85,
-   "url": "https://www.cheapshark.com/redirect?dealID=pAfqTQTgW4JQm9pqTpHAKz1rBq2EEX15RRdPEOdaDt0%3D",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466230/header.jpg?t=1747993448",
-   "endsAt": null,
-   "rating": 95,
-   "reviews": 289,
-   "genres": [
-    "adventure",
-    "indie"
    ]
   },
   {
@@ -4196,6 +4176,23 @@
    ]
   },
   {
+   "id": "cheapshark:DbCLoFftyFNLwCYV2Kf2svpu3YBQf%2FgZ3HZrg9SAh%2Bw%3D",
+   "source": "cheapshark",
+   "title": "IL-2 Sturmovik: Tank Crew - Clash at Prokhorovka",
+   "store": "Gamesplanet",
+   "category": "Gaming",
+   "price": 16.46,
+   "oldPrice": 79.99,
+   "currency": "USD",
+   "discount": 79,
+   "url": "https://www.cheapshark.com/redirect?dealID=DbCLoFftyFNLwCYV2Kf2svpu3YBQf%2FgZ3HZrg9SAh%2Bw%3D",
+   "image": "https://sttc.gamersgate.com/images/product/il-2-sturmovik-tank-crew-clash-at-prokhorovka/cover-180-4ada10.jpg",
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
    "id": "cheapshark:%2Bp8CLSqdCauFTfZfJRZtRQouYWb1F9Cdchv%2BfPJ1FUc%3D",
    "source": "cheapshark",
    "title": "Before Your Eyes",
@@ -4312,7 +4309,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898502,
+   "reviews": 898511,
    "appId": 1174180,
    "genres": [
     "action",
@@ -4741,7 +4738,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 929878,
+   "reviews": 929894,
    "appId": 1091500,
    "genres": [
     "rpg"
@@ -5187,29 +5184,6 @@
     "adventure",
     "casual",
     "indie"
-   ]
-  },
-  {
-   "id": "steam:266410",
-   "source": "steam",
-   "title": "iRacing",
-   "store": "Steam",
-   "category": "Gaming",
-   "price": 4.63,
-   "oldPrice": 11.59,
-   "currency": "USD",
-   "discount": 60,
-   "url": "https://store.steampowered.com/app/266410/",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/266410/header.jpg?t=1797007029",
-   "endsAt": "2027-01-04T18:00:00.000Z",
-   "rating": null,
-   "reviews": 6395,
-   "appId": 266410,
-   "genres": [
-    "mmo",
-    "racing",
-    "simulation",
-    "sports"
    ]
   },
   {
