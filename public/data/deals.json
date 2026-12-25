@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T19:50:56.459Z",
+ "generatedAt": "2026-12-25T20:36:50.920Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T19:50:56.459Z"
+   "updatedAt": "2026-12-25T20:36:50.920Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T19:50:56.459Z"
+   "updatedAt": "2026-12-25T20:36:50.920Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T19:50:56.459Z"
+   "updatedAt": "2026-12-25T20:36:50.920Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T19:50:56.459Z"
+   "updatedAt": "2026-12-25T20:36:50.920Z"
   }
  ],
  "deals": [
@@ -1704,10 +1704,10 @@
    "currency": "USD",
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572270/header.jpg?t=1678492398",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1572270/capsule_231x87.jpg?t=1678492398",
    "endsAt": null,
-   "rating": 95,
-   "reviews": 985,
+   "rating": 92,
+   "reviews": 190,
    "genres": [
     "indie"
    ]
@@ -4601,7 +4601,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898717,
+   "reviews": 898739,
    "appId": 1174180,
    "genres": [
     "action",
@@ -5030,7 +5030,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 930045,
+   "reviews": 930068,
    "appId": 1091500,
    "genres": [
     "rpg"
