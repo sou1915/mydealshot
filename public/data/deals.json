@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T02:15:17.778Z",
+ "generatedAt": "2026-12-25T03:01:04.451Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T02:15:17.778Z"
+   "updatedAt": "2026-12-25T03:01:04.451Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T02:15:17.778Z"
+   "updatedAt": "2026-12-25T03:01:04.451Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T02:15:17.778Z"
+   "updatedAt": "2026-12-25T03:01:04.451Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T02:15:17.778Z"
+   "updatedAt": "2026-12-25T03:01:04.451Z"
   }
  ],
  "deals": [
@@ -1277,7 +1277,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
    "endsAt": null,
    "rating": 90,
-   "reviews": 38791,
+   "reviews": 38793,
    "genres": [
     "action",
     "adventure"
@@ -1316,7 +1316,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564",
    "endsAt": null,
    "rating": 90,
-   "reviews": 154385,
+   "reviews": 154391,
    "genres": [
     "action",
     "adventure",
@@ -1381,27 +1381,6 @@
    ]
   },
   {
-   "id": "cheapshark:vJga85oVNhBmjluMqJ9XlAENgw5EdAQbsTU63q9%2FDxw%3D",
-   "source": "cheapshark",
-   "title": "TOEM: A Photo Adventure",
-   "store": "Fanatical",
-   "category": "Gaming",
-   "price": 1.79,
-   "oldPrice": 19.99,
-   "currency": "USD",
-   "discount": 91,
-   "url": "https://www.cheapshark.com/redirect?dealID=vJga85oVNhBmjluMqJ9XlAENgw5EdAQbsTU63q9%2FDxw%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
-   "endsAt": null,
-   "rating": 99,
-   "reviews": 3585,
-   "genres": [
-    "adventure",
-    "casual",
-    "indie"
-   ]
-  },
-  {
    "id": "cheapshark:OPiYG5%2FTfQR80338Hbdl3jBSUNlWb0ENPfv4c6kmBtM%3D",
    "source": "cheapshark",
    "title": "TOEM: A Photo Adventure",
@@ -1433,10 +1412,10 @@
    "currency": "USD",
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1572270/capsule_231x87.jpg?t=1678492398",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572270/header.jpg?t=1678492398",
    "endsAt": null,
-   "rating": 92,
-   "reviews": 190,
+   "rating": 95,
+   "reviews": 981,
    "genres": [
     "indie"
    ]
@@ -1867,7 +1846,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
    "endsAt": null,
    "rating": 79,
-   "reviews": 169574,
+   "reviews": 169636,
    "genres": [
     "action",
     "adventure",
@@ -4168,7 +4147,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/337340/9ccd2472b64493cce208bb178d8c0705e849465a/header.jpg?t=1780927618",
    "endsAt": null,
    "rating": 98,
-   "reviews": 5105,
+   "reviews": 5108,
    "appId": 337340,
    "genres": [
     "adventure",
@@ -4330,7 +4309,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898354,
+   "reviews": 898367,
    "appId": 1174180,
    "genres": [
     "action",
@@ -4524,7 +4503,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2166050/capsule_231x87.jpg?t=1715915858",
    "endsAt": null,
    "rating": 99,
-   "reviews": 1418,
+   "reviews": 1419,
    "appId": 2166050,
    "genres": [
     "action",
@@ -4759,7 +4738,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 929763,
+   "reviews": 929776,
    "appId": 1091500,
    "genres": [
     "rpg"
@@ -5264,7 +5243,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1969080/capsule_231x87.jpg?t=1786300731",
    "endsAt": null,
    "rating": 99,
-   "reviews": 2109,
+   "reviews": 2111,
    "appId": 1969080,
    "genres": [
     "casual"
@@ -5366,7 +5345,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1747050/capsule_231x87.jpg?t=1748294807",
    "endsAt": null,
    "rating": 99,
-   "reviews": 512,
+   "reviews": 513,
    "appId": 1747050,
    "genres": [
     "adventure",
@@ -5850,6 +5829,27 @@
    ]
   },
   {
+   "id": "cheapshark:yo%2FprIbLVgIL%2FDDpx%2FI6QNTcu7QM858EpBvHvJsheKI%3D",
+   "source": "cheapshark",
+   "title": "Mad Father",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 4.99,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 50,
+   "url": "https://www.cheapshark.com/redirect?dealID=yo%2FprIbLVgIL%2FDDpx%2FI6QNTcu7QM858EpBvHvJsheKI%3D",
+   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/483980/capsule_231x87.jpg?t=1779842400",
+   "endsAt": null,
+   "rating": 98,
+   "reviews": 2628,
+   "appId": 483980,
+   "genres": [
+    "adventure",
+    "indie"
+   ]
+  },
+  {
    "id": "cheapshark:zshv3wzX5Vytla7VqlfpdQkHJo4ijwx5oacM1f5EbXM%3D",
    "source": "cheapshark",
    "title": "Picayune Dreams",
@@ -5925,7 +5925,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1969080/capsule_231x87.jpg?t=1786300731",
    "endsAt": null,
    "rating": 99,
-   "reviews": 2109,
+   "reviews": 2111,
    "genres": [
     "casual"
    ]
