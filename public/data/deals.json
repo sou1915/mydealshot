@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T14:15:42.114Z",
+ "generatedAt": "2026-12-25T15:01:32.885Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T14:15:42.114Z"
+   "updatedAt": "2026-12-25T15:01:32.885Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T14:15:42.114Z"
+   "updatedAt": "2026-12-25T15:01:32.885Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T14:15:42.114Z"
+   "updatedAt": "2026-12-25T15:01:32.885Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T14:15:42.114Z"
+   "updatedAt": "2026-12-25T15:01:32.885Z"
   }
  ],
  "deals": [
@@ -109,6 +109,23 @@
    "genres": []
   },
   {
+   "id": "gamerpower:3910",
+   "source": "gamerpower",
+   "title": "Memoria",
+   "store": "GOG",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 19.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/memoria-gog-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6b2e7f484d570.jpg",
+   "endsAt": "2026-12-28T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
    "id": "gamerpower:3909",
    "source": "gamerpower",
    "title": "Calico (Mobile)",
@@ -189,6 +206,57 @@
    "url": "https://www.gamerpower.com/open/rulebound-itch-io-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b0a0de4276dc.jpg",
    "endsAt": "2026-12-31T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3432",
+   "source": "gamerpower",
+   "title": "Saga of the Moon Priestess",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 5.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/saga-of-the-moon-priestess-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/694d5a27e244c.jpg",
+   "endsAt": "2026-12-25T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3676",
+   "source": "gamerpower",
+   "title": "Dire Echo",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 5.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/dire-echo-itchio-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6a27eafa35794.jpg",
+   "endsAt": "2026-12-31T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:1669",
+   "source": "gamerpower",
+   "title": "Assassin at Crimson Keep",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 4.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/assassin-at-crimson-keep",
+   "image": "https://www.gamerpower.com/offers/1/62e41a3c35b09.jpg",
+   "endsAt": "2027-01-05T23:59:59.000Z",
    "rating": null,
    "reviews": 0,
    "genres": []
@@ -296,6 +364,91 @@
    "genres": []
   },
   {
+   "id": "gamerpower:3697",
+   "source": "gamerpower",
+   "title": "NIGHTBELL",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 3.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/nightbell-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6a456f543d3c9.jpg",
+   "endsAt": "2026-12-31T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3765",
+   "source": "gamerpower",
+   "title": "Poubelle City",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 3.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/poubelle-city-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6a9990ba771d1.jpg",
+   "endsAt": "2026-12-25T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3771",
+   "source": "gamerpower",
+   "title": "Liminal Space Holiday",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 3,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/liminal-space-holiday-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6aa2ad0a69420.jpg",
+   "endsAt": "2027-01-01T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3595",
+   "source": "gamerpower",
+   "title": "The Lost Painter",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 2.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/the-lost-painter-itchio-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/69e7686e9561b.jpg",
+   "endsAt": "2027-01-01T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3386",
+   "source": "gamerpower",
+   "title": "Maze Burrow",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 2.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/maze-burrow-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/69299d3b3bc10.jpg",
+   "endsAt": "2027-01-05T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
    "id": "gamerpower:1482",
    "source": "gamerpower",
    "title": "Will Glow the Wisp",
@@ -325,6 +478,40 @@
    "url": "https://www.gamerpower.com/open/dual-chroma-academy-carols-itch-io-giveaway",
    "image": "https://www.gamerpower.com/offers/1/63c6f67bb9c8b.jpg",
    "endsAt": null,
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3628",
+   "source": "gamerpower",
+   "title": "Liminal Lane",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 1.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/liminal-lane-itch-io-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/69fe517a04b6a.jpg",
+   "endsAt": "2027-01-01T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3553",
+   "source": "gamerpower",
+   "title": "Sleep Demon",
+   "store": "itch.io",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 1.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/sleep-demon-itchio-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/69ca788f5d0d4.jpg",
+   "endsAt": "2027-01-01T23:59:00.000Z",
    "rating": null,
    "reviews": 0,
    "genres": []
