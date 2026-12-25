@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T22:08:09.954Z",
+ "generatedAt": "2026-12-25T22:53:49.833Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T22:08:09.954Z"
+   "updatedAt": "2026-12-25T22:53:49.833Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T22:08:09.954Z"
+   "updatedAt": "2026-12-25T22:53:49.833Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T22:08:09.954Z"
+   "updatedAt": "2026-12-25T22:53:49.833Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T22:08:09.954Z"
+   "updatedAt": "2026-12-25T22:53:49.833Z"
   }
  ],
  "deals": [
@@ -138,6 +138,23 @@
    "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6b2d4400c38b7.jpg",
    "endsAt": "2026-12-31T23:59:00.000Z",
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:3915",
+   "source": "gamerpower",
+   "title": "The Seven Enchantments",
+   "store": "Epic Games Store",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 9.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1/6b2ee6f83ade8.jpg",
+   "endsAt": "2026-12-29T23:59:00.000Z",
    "rating": null,
    "reviews": 0,
    "genres": []
@@ -1024,26 +1041,6 @@
    ]
   },
   {
-   "id": "cheapshark:XNLfSibt9B6d1uyUvuG17gpPsAuk0RUubajBDVGdXvY%3D",
-   "source": "cheapshark",
-   "title": "Sniper Elite 4 Deluxe Edition",
-   "store": "GreenManGaming",
-   "category": "Gaming",
-   "price": 6.57,
-   "oldPrice": 89.99,
-   "currency": "USD",
-   "discount": 92,
-   "url": "https://www.cheapshark.com/redirect?dealID=XNLfSibt9B6d1uyUvuG17gpPsAuk0RUubajBDVGdXvY%3D",
-   "image": "https://sttc.gamersgate.com/images/product/sniper-elite-4-deluxe-edition/cover-180-1ebfb1.jpg",
-   "endsAt": null,
-   "rating": null,
-   "reviews": 0,
-   "genres": [
-    "action",
-    "adventure"
-   ]
-  },
-  {
    "id": "cheapshark:Bq2LLzlAGJK5DYlt2NV7xu14hAR%2Fbw%2FkIiACu1nXROE%3D",
    "source": "cheapshark",
    "title": "One Punch Man: A Hero Nobody Knows Deluxe Edition",
@@ -1096,7 +1093,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
    "endsAt": null,
    "rating": 79,
-   "reviews": 13118,
+   "reviews": 13119,
    "genres": []
   },
   {
@@ -1451,7 +1448,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
    "endsAt": null,
    "rating": 79,
-   "reviews": 13118,
+   "reviews": 13119,
    "genres": []
   },
   {
@@ -1468,7 +1465,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
    "endsAt": null,
    "rating": 79,
-   "reviews": 13118,
+   "reviews": 13119,
    "genres": []
   },
   {
@@ -4601,7 +4598,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898780,
+   "reviews": 898811,
    "appId": 1174180,
    "genres": [
     "action",
@@ -5030,7 +5027,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 930085,
+   "reviews": 930105,
    "appId": 1091500,
    "genres": [
     "rpg"
