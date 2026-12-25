@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T14:02:38.247Z",
+ "generatedAt": "2026-12-25T14:15:42.114Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T14:02:38.247Z"
+   "updatedAt": "2026-12-25T14:15:42.114Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T14:02:38.247Z"
+   "updatedAt": "2026-12-25T14:15:42.114Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T14:02:38.247Z"
+   "updatedAt": "2026-12-25T14:15:42.114Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T14:02:38.247Z"
+   "updatedAt": "2026-12-25T14:15:42.114Z"
   }
  ],
  "deals": [
@@ -137,6 +137,23 @@
    "discount": 100,
    "url": "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6a59119a8eb8d.jpg",
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0,
+   "genres": []
+  },
+  {
+   "id": "gamerpower:819",
+   "source": "gamerpower",
+   "title": "Exit Limbo: Opening",
+   "store": "IndieGala",
+   "category": "Gaming",
+   "price": 0,
+   "oldPrice": 6.99,
+   "currency": "USD",
+   "discount": 100,
+   "url": "https://www.gamerpower.com/open/exit-limbo-opening-pc",
+   "image": "https://www.gamerpower.com/offers/1/6079878af2b57.jpg",
    "endsAt": null,
    "rating": null,
    "reviews": 0,
