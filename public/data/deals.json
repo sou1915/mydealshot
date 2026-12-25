@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T01:29:20.596Z",
+ "generatedAt": "2026-12-25T02:15:17.778Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T01:29:20.596Z"
+   "updatedAt": "2026-12-25T02:15:17.778Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T01:29:20.596Z"
+   "updatedAt": "2026-12-25T02:15:17.778Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T01:29:20.596Z"
+   "updatedAt": "2026-12-25T02:15:17.778Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T01:29:20.596Z"
+   "updatedAt": "2026-12-25T02:15:17.778Z"
   }
  ],
  "deals": [
@@ -1373,7 +1373,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
    "endsAt": null,
    "rating": 99,
-   "reviews": 3582,
+   "reviews": 3585,
    "genres": [
     "adventure",
     "casual",
@@ -1394,7 +1394,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
    "endsAt": null,
    "rating": 99,
-   "reviews": 3582,
+   "reviews": 3585,
    "genres": [
     "adventure",
     "casual",
@@ -1415,7 +1415,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
    "endsAt": null,
    "rating": 99,
-   "reviews": 3582,
+   "reviews": 3585,
    "genres": [
     "adventure",
     "casual",
@@ -1948,7 +1948,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
    "endsAt": null,
    "rating": 79,
-   "reviews": 169574,
+   "reviews": 169636,
    "genres": [
     "action",
     "adventure",
@@ -1990,7 +1990,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
    "endsAt": null,
    "rating": 90,
-   "reviews": 38791,
+   "reviews": 38793,
    "genres": [
     "action",
     "adventure"
@@ -2050,7 +2050,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564",
    "endsAt": null,
    "rating": 90,
-   "reviews": 154385,
+   "reviews": 154391,
    "genres": [
     "action",
     "adventure",
@@ -2110,7 +2110,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
    "endsAt": null,
    "rating": 79,
-   "reviews": 169574,
+   "reviews": 169636,
    "genres": [
     "action",
     "adventure",
@@ -2131,7 +2131,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/816ea59d6d8ac525f79a07c3a7afa94eddb3437c/header.jpg?t=1780913406",
    "endsAt": null,
    "rating": 92,
-   "reviews": 59012,
+   "reviews": 59020,
    "appId": 632470,
    "genres": [
     "rpg"
@@ -2151,7 +2151,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/373420/capsule_231x87.jpg?t=1765505119",
    "endsAt": null,
    "rating": 86,
-   "reviews": 12089,
+   "reviews": 12090,
    "appId": 373420,
    "genres": [
     "adventure",
@@ -2174,7 +2174,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/238010/capsule_231x87.jpg?t=1779722099",
    "endsAt": null,
    "rating": 91,
-   "reviews": 13703,
+   "reviews": 13704,
    "genres": [
     "action",
     "rpg"
@@ -2194,7 +2194,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
    "endsAt": null,
    "rating": 99,
-   "reviews": 3582,
+   "reviews": 3585,
    "appId": 1307580,
    "genres": [
     "adventure",
@@ -2233,7 +2233,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
    "endsAt": null,
    "rating": 98,
-   "reviews": 66495,
+   "reviews": 66507,
    "appId": 433340,
    "genres": [
     "action",
@@ -2256,7 +2256,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1082430/capsule_231x87.jpg?t=1791145610",
    "endsAt": null,
    "rating": 98,
-   "reviews": 16317,
+   "reviews": 16319,
    "appId": 1082430,
    "genres": [
     "adventure",
@@ -2673,7 +2673,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg?t=1791210023",
    "endsAt": null,
    "rating": 99,
-   "reviews": 3582,
+   "reviews": 3585,
    "genres": [
     "adventure",
     "casual",
@@ -3714,7 +3714,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1082430/capsule_231x87.jpg?t=1791145610",
    "endsAt": null,
    "rating": 98,
-   "reviews": 16317,
+   "reviews": 16319,
    "genres": [
     "adventure",
     "indie"
@@ -3877,7 +3877,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12207,
+   "reviews": 12209,
    "genres": [
     "casual",
     "indie",
@@ -3898,7 +3898,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1082430/capsule_231x87.jpg?t=1791145610",
    "endsAt": null,
    "rating": 98,
-   "reviews": 16317,
+   "reviews": 16319,
    "genres": [
     "adventure",
     "indie"
@@ -4061,7 +4061,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
    "endsAt": null,
    "rating": 98,
-   "reviews": 66495,
+   "reviews": 66507,
    "genres": [
     "action",
     "adventure",
@@ -4083,7 +4083,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
    "endsAt": null,
    "rating": 98,
-   "reviews": 66495,
+   "reviews": 66507,
    "genres": [
     "action",
     "adventure",
@@ -4105,7 +4105,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
    "endsAt": null,
    "rating": 98,
-   "reviews": 66495,
+   "reviews": 66507,
    "genres": [
     "action",
     "adventure",
@@ -4127,7 +4127,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/faffc0f560786e2f05104a8d2fac837c6969bf13/header.jpg?t=1790187113",
    "endsAt": null,
    "rating": 98,
-   "reviews": 175843,
+   "reviews": 175864,
    "appId": 620,
    "genres": [
     "action",
@@ -4148,7 +4148,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/400/capsule_231x87.jpg?t=1745368554",
    "endsAt": null,
    "rating": 98,
-   "reviews": 85845,
+   "reviews": 85857,
    "appId": 400,
    "genres": [
     "action"
@@ -4227,7 +4227,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1082430/capsule_231x87.jpg?t=1791145610",
    "endsAt": null,
    "rating": 98,
-   "reviews": 16317,
+   "reviews": 16319,
    "genres": [
     "adventure",
     "indie"
@@ -4268,7 +4268,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/816ea59d6d8ac525f79a07c3a7afa94eddb3437c/header.jpg?t=1780913406",
    "endsAt": null,
    "rating": 92,
-   "reviews": 59012,
+   "reviews": 59020,
    "genres": [
     "rpg"
    ]
@@ -4287,7 +4287,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
    "endsAt": null,
    "rating": 98,
-   "reviews": 66495,
+   "reviews": 66507,
    "genres": [
     "action",
     "adventure",
@@ -4309,7 +4309,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12207,
+   "reviews": 12209,
    "genres": [
     "casual",
     "indie",
@@ -4351,7 +4351,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/546560/capsule_231x87.jpg?t=1790202165",
    "endsAt": null,
    "rating": 98,
-   "reviews": 62216,
+   "reviews": 62220,
    "appId": 546560,
    "genres": [
     "action",
@@ -4372,7 +4372,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/capsule_231x87.jpg?t=1758127023",
    "endsAt": null,
    "rating": 98,
-   "reviews": 143994,
+   "reviews": 144001,
    "appId": 1145360,
    "genres": [
     "action",
@@ -4394,7 +4394,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
    "endsAt": null,
    "rating": 98,
-   "reviews": 85800,
+   "reviews": 85802,
    "genres": [
     "indie",
     "simulation",
@@ -4415,7 +4415,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
    "endsAt": null,
    "rating": 98,
-   "reviews": 66495,
+   "reviews": 66507,
    "genres": [
     "action",
     "adventure",
@@ -4437,7 +4437,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
    "endsAt": null,
    "rating": 98,
-   "reviews": 66495,
+   "reviews": 66507,
    "genres": [
     "action",
     "adventure",
@@ -4459,7 +4459,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg?t=1758651509",
    "endsAt": null,
    "rating": 98,
-   "reviews": 66495,
+   "reviews": 66507,
    "genres": [
     "action",
     "adventure",
@@ -4481,7 +4481,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12207,
+   "reviews": 12209,
    "appId": 1424330,
    "genres": [
     "casual",
@@ -4503,7 +4503,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12207,
+   "reviews": 12209,
    "genres": [
     "casual",
     "indie",
@@ -4590,7 +4590,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1634860/header.jpg?t=1778570664",
    "endsAt": null,
    "rating": 98,
-   "reviews": 4264,
+   "reviews": 4265,
    "genres": [
     "action",
     "adventure",
@@ -4612,7 +4612,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12207,
+   "reviews": 12209,
    "genres": [
     "casual",
     "indie",
@@ -4633,7 +4633,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12207,
+   "reviews": 12209,
    "genres": [
     "casual",
     "indie",
@@ -4654,7 +4654,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/31c0df09b6a9d4bebe1444bfbd3304504dd3ac89/header.jpg?t=1796811542",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12207,
+   "reviews": 12209,
    "genres": [
     "casual",
     "indie",
@@ -4696,7 +4696,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
    "endsAt": null,
    "rating": 98,
-   "reviews": 85800,
+   "reviews": 85802,
    "genres": [
     "indie",
     "simulation",
@@ -4717,7 +4717,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
    "endsAt": null,
    "rating": 98,
-   "reviews": 85800,
+   "reviews": 85802,
    "genres": [
     "indie",
     "simulation",
@@ -4779,7 +4779,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
    "endsAt": null,
    "rating": 98,
-   "reviews": 85800,
+   "reviews": 85802,
    "genres": [
     "indie",
     "simulation",
@@ -4864,7 +4864,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12863,
+   "reviews": 12865,
    "genres": [
     "action",
     "adventure",
@@ -4949,7 +4949,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12863,
+   "reviews": 12865,
    "genres": [
     "action",
     "adventure",
@@ -4970,7 +4970,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12863,
+   "reviews": 12865,
    "genres": [
     "action",
     "adventure",
@@ -5011,7 +5011,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12863,
+   "reviews": 12865,
    "genres": [
     "action",
     "adventure",
@@ -5032,7 +5032,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
    "endsAt": null,
    "rating": 98,
-   "reviews": 85800,
+   "reviews": 85802,
    "appId": 508440,
    "genres": [
     "indie",
@@ -5054,7 +5054,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/508440/capsule_231x87.jpg?t=1730715415",
    "endsAt": null,
    "rating": 98,
-   "reviews": 85800,
+   "reviews": 85802,
    "genres": [
     "indie",
     "simulation",
@@ -5075,7 +5075,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12863,
+   "reviews": 12865,
    "genres": [
     "action",
     "adventure",
@@ -5096,7 +5096,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12863,
+   "reviews": 12865,
    "appId": 1533420,
    "genres": [
     "action",
@@ -5118,7 +5118,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12863,
+   "reviews": 12865,
    "genres": [
     "action",
     "adventure",
@@ -5199,7 +5199,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1089980/capsule_231x87.jpg?t=1781289354",
    "endsAt": null,
    "rating": 98,
-   "reviews": 41492,
+   "reviews": 41500,
    "appId": 1089980,
    "genres": [
     "adventure",
@@ -5242,7 +5242,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/420530/capsule_231x87.jpg?t=1797837920",
    "endsAt": null,
    "rating": 98,
-   "reviews": 33539,
+   "reviews": 33553,
    "appId": 420530,
    "genres": [
     "adventure",
@@ -5304,7 +5304,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12863,
+   "reviews": 12865,
    "genres": [
     "action",
     "adventure",
@@ -5325,7 +5325,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1533420/capsule_231x87.jpg?t=1785424399",
    "endsAt": null,
    "rating": 98,
-   "reviews": 12863,
+   "reviews": 12865,
    "genres": [
     "action",
     "adventure",
@@ -5469,7 +5469,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3862670/e967f8f5201f55f7b098bf3b9a54c8c8f38012b3/header.jpg?t=1790864377",
    "endsAt": null,
    "rating": 98,
-   "reviews": 5160,
+   "reviews": 5162,
    "appId": 3862670,
    "genres": [
     "action",
@@ -5490,7 +5490,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
    "endsAt": null,
    "rating": 98,
-   "reviews": 13834,
+   "reviews": 13841,
    "genres": [
     "adventure",
     "indie"
@@ -5510,7 +5510,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
    "endsAt": null,
    "rating": 98,
-   "reviews": 13834,
+   "reviews": 13841,
    "genres": [
     "adventure",
     "indie"
@@ -5530,7 +5530,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1353230/capsule_231x87.jpg?t=1785851738",
    "endsAt": null,
    "rating": 98,
-   "reviews": 10488,
+   "reviews": 10489,
    "genres": [
     "action",
     "adventure",
@@ -5551,7 +5551,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1353230/capsule_231x87.jpg?t=1785851738",
    "endsAt": null,
    "rating": 98,
-   "reviews": 10488,
+   "reviews": 10489,
    "appId": 1353230,
    "genres": [
     "action",
@@ -5573,7 +5573,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/253230/capsule_231x87.jpg?t=1790173529",
    "endsAt": null,
    "rating": 98,
-   "reviews": 29453,
+   "reviews": 29452,
    "appId": 253230,
    "genres": [
     "adventure",
@@ -5637,7 +5637,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
    "endsAt": null,
    "rating": 98,
-   "reviews": 13834,
+   "reviews": 13841,
    "appId": 1931770,
    "genres": [
     "adventure",
@@ -5658,7 +5658,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
    "endsAt": null,
    "rating": 98,
-   "reviews": 13834,
+   "reviews": 13841,
    "genres": [
     "adventure",
     "indie"
@@ -5678,7 +5678,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
    "endsAt": null,
    "rating": 98,
-   "reviews": 13834,
+   "reviews": 13841,
    "genres": [
     "adventure",
     "indie"
@@ -5698,7 +5698,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1931770/capsule_231x87.jpg?t=1797432275",
    "endsAt": null,
    "rating": 98,
-   "reviews": 13834,
+   "reviews": 13841,
    "genres": [
     "adventure",
     "indie"
@@ -5850,27 +5850,6 @@
    ]
   },
   {
-   "id": "cheapshark:yo%2FprIbLVgIL%2FDDpx%2FI6QNTcu7QM858EpBvHvJsheKI%3D",
-   "source": "cheapshark",
-   "title": "Mad Father",
-   "store": "Steam",
-   "category": "Gaming",
-   "price": 4.99,
-   "oldPrice": 9.99,
-   "currency": "USD",
-   "discount": 50,
-   "url": "https://www.cheapshark.com/redirect?dealID=yo%2FprIbLVgIL%2FDDpx%2FI6QNTcu7QM858EpBvHvJsheKI%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/483980/capsule_231x87.jpg?t=1779842400",
-   "endsAt": null,
-   "rating": 98,
-   "reviews": 2627,
-   "appId": 483980,
-   "genres": [
-    "adventure",
-    "indie"
-   ]
-  },
-  {
    "id": "cheapshark:zshv3wzX5Vytla7VqlfpdQkHJo4ijwx5oacM1f5EbXM%3D",
    "source": "cheapshark",
    "title": "Picayune Dreams",
@@ -5925,7 +5904,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/397740/capsule_231x87.jpg?t=1796456440",
    "endsAt": null,
    "rating": 98,
-   "reviews": 6044,
+   "reviews": 6048,
    "appId": 397740,
    "genres": [
     "indie",
