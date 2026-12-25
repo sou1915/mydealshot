@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T17:19:14.529Z",
+ "generatedAt": "2026-12-25T17:33:15.498Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T17:19:14.529Z"
+   "updatedAt": "2026-12-25T17:33:15.498Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T17:19:14.529Z"
+   "updatedAt": "2026-12-25T17:33:15.498Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T17:19:14.529Z"
+   "updatedAt": "2026-12-25T17:33:15.498Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T17:19:14.529Z"
+   "updatedAt": "2026-12-25T17:33:15.498Z"
   }
  ],
  "deals": [
@@ -38,23 +38,6 @@
    "endsAt": "2026-12-26T23:59:00.000Z",
    "rating": null,
    "reviews": 0,
-   "genres": []
-  },
-  {
-   "id": "cheapshark:SBHNYrVuxTxahGqelM6hW%2BNsuj1WJbY5BlBRT5SqBrw%3D",
-   "source": "cheapshark",
-   "title": "Sea of Stars: Sunset Edition",
-   "store": "Epic Games Store",
-   "category": "Gaming",
-   "price": 0,
-   "oldPrice": 34.99,
-   "currency": "USD",
-   "discount": 100,
-   "url": "https://www.cheapshark.com/redirect?dealID=SBHNYrVuxTxahGqelM6hW%2BNsuj1WJbY5BlBRT5SqBrw%3D",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1244090/2e96ccd2714fafb5a8df7ddd97ff01fef2096b29/header.jpg?t=1796951944",
-   "endsAt": null,
-   "rating": 88,
-   "reviews": 6833,
    "genres": []
   },
   {
@@ -1566,7 +1549,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
    "endsAt": null,
    "rating": 90,
-   "reviews": 38795,
+   "reviews": 38798,
    "genres": [
     "action",
     "adventure"
@@ -1605,7 +1588,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564",
    "endsAt": null,
    "rating": 90,
-   "reviews": 154393,
+   "reviews": 154395,
    "genres": [
     "action",
     "adventure",
@@ -1701,10 +1684,10 @@
    "currency": "USD",
    "discount": 90,
    "url": "https://www.cheapshark.com/redirect?dealID=6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%3D",
-   "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1572270/capsule_231x87.jpg?t=1678492398",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572270/header.jpg?t=1678492398",
    "endsAt": null,
-   "rating": 92,
-   "reviews": 190,
+   "rating": 95,
+   "reviews": 985,
    "genres": [
     "indie"
    ]
@@ -2135,7 +2118,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
    "endsAt": null,
    "rating": 79,
-   "reviews": 169673,
+   "reviews": 169720,
    "genres": [
     "action",
     "adventure",
@@ -2216,7 +2199,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
    "endsAt": null,
    "rating": 79,
-   "reviews": 169673,
+   "reviews": 169720,
    "genres": [
     "action",
     "adventure",
@@ -2318,7 +2301,7 @@
    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564",
    "endsAt": null,
    "rating": 90,
-   "reviews": 154393,
+   "reviews": 154395,
    "genres": [
     "action",
     "adventure",
@@ -2399,7 +2382,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/816ea59d6d8ac525f79a07c3a7afa94eddb3437c/header.jpg?t=1780913406",
    "endsAt": null,
    "rating": 92,
-   "reviews": 59023,
+   "reviews": 59025,
    "appId": 632470,
    "genres": [
     "rpg"
