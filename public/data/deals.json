@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T08:40:21.250Z",
+ "generatedAt": "2026-12-25T09:26:53.705Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T08:40:21.250Z"
+   "updatedAt": "2026-12-25T09:26:53.705Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T08:40:21.250Z"
+   "updatedAt": "2026-12-25T09:26:53.705Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T08:40:21.250Z"
+   "updatedAt": "2026-12-25T09:26:53.705Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T08:40:21.250Z"
+   "updatedAt": "2026-12-25T09:26:53.705Z"
   }
  ],
  "deals": [
@@ -4296,6 +4296,27 @@
    ]
   },
   {
+   "id": "steam:1174180",
+   "source": "steam",
+   "title": "Red Dead Redemption 2",
+   "store": "Steam",
+   "category": "Gaming",
+   "price": 14.99,
+   "oldPrice": 59.99,
+   "currency": "USD",
+   "discount": 75,
+   "url": "https://store.steampowered.com/app/1174180/",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+   "endsAt": "2027-01-04T18:00:00.000Z",
+   "rating": null,
+   "reviews": 898468,
+   "appId": 1174180,
+   "genres": [
+    "action",
+    "adventure"
+   ]
+  },
+  {
    "id": "cheapshark:o8vfakRP1Fk4UFNZPw3f7xCLtxfF5HJB%2BkifJVmV%2Bwo%3D",
    "source": "cheapshark",
    "title": "Half-Life: Alyx",
@@ -4717,7 +4738,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 929844,
+   "reviews": 929861,
    "appId": 1091500,
    "genres": [
     "rpg"
@@ -5495,27 +5516,6 @@
    "genres": [
     "adventure",
     "indie"
-   ]
-  },
-  {
-   "id": "steam:3768760",
-   "source": "steam",
-   "title": "007 First Light",
-   "store": "Steam",
-   "category": "Gaming",
-   "price": 34.99,
-   "oldPrice": 69.99,
-   "currency": "USD",
-   "discount": 50,
-   "url": "https://store.steampowered.com/app/3768760/",
-   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
-   "endsAt": "2027-01-04T18:00:00.000Z",
-   "rating": null,
-   "reviews": 43441,
-   "appId": 3768760,
-   "genres": [
-    "action",
-    "adventure"
    ]
   },
   {
