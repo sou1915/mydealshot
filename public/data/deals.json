@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T10:58:59.954Z",
+ "generatedAt": "2026-12-25T11:45:02.592Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T10:58:59.954Z"
+   "updatedAt": "2026-12-25T11:45:02.592Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T10:58:59.954Z"
+   "updatedAt": "2026-12-25T11:45:02.592Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T10:58:59.954Z"
+   "updatedAt": "2026-12-25T11:45:02.592Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T10:58:59.954Z"
+   "updatedAt": "2026-12-25T11:45:02.592Z"
   }
  ],
  "deals": [
@@ -1167,26 +1167,6 @@
    ]
   },
   {
-   "id": "cheapshark:y7ujahjHzWcqASOz7OUxi2qjKEgmf9vbOXOxobV30mE%3D",
-   "source": "cheapshark",
-   "title": "Warhammer Age of Sigmar: Realms of Ruin Ultimate Edition",
-   "store": "GameBillet",
-   "category": "Gaming",
-   "price": 6.33,
-   "oldPrice": 74.99,
-   "currency": "USD",
-   "discount": 91,
-   "url": "https://www.cheapshark.com/redirect?dealID=y7ujahjHzWcqASOz7OUxi2qjKEgmf9vbOXOxobV30mE%3D",
-   "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-ultimate-edition/cover-180-f62047.jpg",
-   "endsAt": null,
-   "rating": null,
-   "reviews": 0,
-   "genres": [
-    "action",
-    "strategy"
-   ]
-  },
-  {
    "id": "cheapshark:1F%2Fs0kTRNaj6kR1b%2Fc7nUJHql%2FiZ3IW1pWHnXEOwVX4%3D",
    "source": "cheapshark",
    "title": "The Incredible Adventures of Van Helsing Anthology",
@@ -1219,26 +1199,6 @@
    "rating": 79,
    "reviews": 13118,
    "genres": []
-  },
-  {
-   "id": "cheapshark:RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
-   "source": "cheapshark",
-   "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
-   "store": "GameBillet",
-   "category": "Gaming",
-   "price": 5.9,
-   "oldPrice": 69.99,
-   "currency": "USD",
-   "discount": 91,
-   "url": "https://www.cheapshark.com/redirect?dealID=RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
-   "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-deluxe-edition/cover-180-974999.jpg",
-   "endsAt": null,
-   "rating": null,
-   "reviews": 0,
-   "genres": [
-    "action",
-    "strategy"
-   ]
   },
   {
    "id": "cheapshark:pkOw12UM562BX4yJfDagrkUDQ6I1fP%2BgCb%2FWXyzD1gg%3D",
@@ -2481,6 +2441,26 @@
    ]
   },
   {
+   "id": "cheapshark:y7ujahjHzWcqASOz7OUxi2qjKEgmf9vbOXOxobV30mE%3D",
+   "source": "cheapshark",
+   "title": "Warhammer Age of Sigmar: Realms of Ruin Ultimate Edition",
+   "store": "GameBillet",
+   "category": "Gaming",
+   "price": 7.5,
+   "oldPrice": 74.99,
+   "currency": "USD",
+   "discount": 89,
+   "url": "https://www.cheapshark.com/redirect?dealID=y7ujahjHzWcqASOz7OUxi2qjKEgmf9vbOXOxobV30mE%3D",
+   "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-ultimate-edition/cover-180-f62047.jpg",
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0,
+   "genres": [
+    "action",
+    "strategy"
+   ]
+  },
+  {
    "id": "cheapshark:IZE0Ktezh1S5r0%2BqSsR5WLWa1iGWK1%2ByLqV5ThFmzUM%3D",
    "source": "cheapshark",
    "title": "ONE PIECE BURNING BLOOD GOLD EDITION",
@@ -2536,6 +2516,26 @@
    "reviews": 0,
    "genres": [
     "action"
+   ]
+  },
+  {
+   "id": "cheapshark:RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
+   "source": "cheapshark",
+   "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
+   "store": "GameBillet",
+   "category": "Gaming",
+   "price": 7,
+   "oldPrice": 69.99,
+   "currency": "USD",
+   "discount": 89,
+   "url": "https://www.cheapshark.com/redirect?dealID=RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
+   "image": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-deluxe-edition/cover-180-974999.jpg",
+   "endsAt": null,
+   "rating": null,
+   "reviews": 0,
+   "genres": [
+    "action",
+    "strategy"
    ]
   },
   {
@@ -4312,7 +4312,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898489,
+   "reviews": 898502,
    "appId": 1174180,
    "genres": [
     "action",
@@ -4741,7 +4741,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 929868,
+   "reviews": 929878,
    "appId": 1091500,
    "genres": [
     "rpg"
@@ -5453,7 +5453,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3309750/61afdb13c28f2042d9f94a9551fb6918ee8fe667/header.jpg?t=1796303546",
    "endsAt": null,
    "rating": 99,
-   "reviews": 537,
+   "reviews": 538,
    "appId": 3309750,
    "genres": [
     "adventure",
@@ -5970,7 +5970,7 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3793580/7ee9567e12bd796759da808b4b192602bf83acf3/header.jpg?t=1797517737",
    "endsAt": null,
    "rating": 99,
-   "reviews": 1550,
+   "reviews": 1552,
    "appId": 3793580,
    "genres": [
     "adventure",
