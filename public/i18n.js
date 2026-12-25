@@ -41,7 +41,7 @@ export const TEXT = {
     compare: (n) => `Comparer ${n} magasins`, at: 'Chez', instead: ', au lieu de', free: 'Gratuit',
     positive: (n) => `${n} % d’avis positifs sur Steam`, until: (d) => `Jusqu’au ${d}`, hours: (h) => h < 1 ? 'Finit dans moins d’une heure' : `Finit dans ${h} h`,
     note: 'Prix Steam de votre pays ; pour les autres magasins, prix américain converti au taux du jour. Relevés automatiquement plusieurs fois par jour. Vérifiez le prix final chez le magasin avant d’acheter.',
-    sources: 'Données :', independent: 'MyDealShot n’est affilié à aucun de ces sites.',
+    sources: 'Données :', independent: 'MyDealShot n’est affilié à aucun de ces sites.', visits: 'Visites comptées sans cookies, avec GoatCounter.',
   },
   ar: {
     steamFor: 'أسعار Steam في', usPrice: (m) => m ? `السعر في الولايات المتحدة: ${m}` : 'السعر في الولايات المتحدة', usOthers: 'المتاجر الأخرى: الأسعار في الولايات المتحدة', where: (c) => `أسعار Steam في ${c}. المتاجر الأخرى: الأسعار في الولايات المتحدة.`, usOnly: 'الأسعار في الولايات المتحدة، بالدولار.',
@@ -60,7 +60,7 @@ export const TEXT = {
     compare: (n) => n === 2 ? 'قارن بين متجرين' : n <= 10 ? `قارن بين ${n} متاجر` : `قارن بين ${n} متجرًا`, at: 'لدى', instead: '، بدلًا من', free: 'مجانًا',
     positive: (n) => `${n}% تقييمات إيجابية على Steam`, until: (d) => `حتى ${d}`, hours: (h) => h < 1 ? 'ينتهي خلال أقل من ساعة' : `ينتهي خلال ${h} س`,
     note: 'أسعار Steam حسب بلدك، أما المتاجر الأخرى فبالسعر الأمريكي محوّلًا بسعر صرف اليوم. تُجمع آليًا عدة مرات في اليوم. تأكد من السعر النهائي في المتجر قبل الشراء.',
-    sources: 'مصادر البيانات:', independent: 'موقع MyDealShot غير تابع لأي من هذه المواقع.',
+    sources: 'مصادر البيانات:', independent: 'موقع MyDealShot غير تابع لأي من هذه المواقع.', visits: 'تُحسب الزيارات بدون ملفات تعريف الارتباط، عبر GoatCounter.',
   },
   en: {
     steamFor: 'Steam prices for', usPrice: (m) => m ? `US price: ${m}` : 'US price', usOthers: 'Other stores: US prices', where: (c) => `Steam prices for ${c}. Other stores: US prices.`, usOnly: 'US prices, in dollars.',
@@ -79,7 +79,7 @@ export const TEXT = {
     compare: (n) => `Compare ${n} stores`, at: 'At', instead: ', instead of', free: 'Free',
     positive: (n) => `${n}% positive reviews on Steam`, until: (d) => `Until ${d}`, hours: (h) => h < 1 ? 'Ends in under an hour' : `Ends in ${h} h`,
     note: 'Steam prices are those of your country; for other stores, the US price converted at the day’s rate. Collected automatically several times a day. Check the final price at the store before you buy.',
-    sources: 'Data:', independent: 'MyDealShot is not affiliated with any of these sites.',
+    sources: 'Data:', independent: 'MyDealShot is not affiliated with any of these sites.', visits: 'Visits are counted without cookies, using GoatCounter.',
   },
   es: {
     steamFor: 'Precios de Steam para', usPrice: (m) => m ? `Precio en EE. UU.: ${m}` : 'Precio en EE. UU.', usOthers: 'Otras tiendas: precios en EE. UU.', where: (c) => `Precios de Steam para ${c}. Otras tiendas: precios en EE. UU.`, usOnly: 'Precios de EE. UU., en dólares.',
@@ -98,7 +98,7 @@ export const TEXT = {
     compare: (n) => `Comparar ${n} tiendas`, at: 'En', instead: ', en lugar de', free: 'Gratis',
     positive: (n) => `${n} % de reseñas positivas en Steam`, until: (d) => `Hasta el ${d}`, hours: (h) => h < 1 ? 'Termina en menos de una hora' : `Termina en ${h} h`,
     note: 'Los precios de Steam son los de tu país; para las demás tiendas, el precio de EE. UU. convertido al cambio del día. Se recogen automáticamente varias veces al día. Comprueba el precio final en la tienda antes de comprar.',
-    sources: 'Datos:', independent: 'MyDealShot no está afiliado a ninguno de estos sitios.',
+    sources: 'Datos:', independent: 'MyDealShot no está afiliado a ninguno de estos sitios.', visits: 'Las visitas se cuentan sin cookies, con GoatCounter.',
   },
   pt: {
     steamFor: 'Preços da Steam para', usPrice: (m) => m ? `Preço nos EUA: ${m}` : 'Preço nos EUA', usOthers: 'Outras lojas: preços nos EUA', where: (c) => `Preços da Steam para: ${c}. Outras lojas: preços nos EUA.`, usOnly: 'Preços nos EUA, em dólares.',
@@ -117,7 +117,7 @@ export const TEXT = {
     compare: (n) => `Comparar ${n} lojas`, at: 'Loja:', instead: ', em vez de', free: 'Grátis',
     positive: (n) => `${n}% de análises positivas na Steam`, until: (d) => `Até ${d}`, hours: (h) => h < 1 ? 'Acaba em menos de uma hora' : `Acaba em ${h} h`,
     note: 'Os preços da Steam são os do seu país; para as outras lojas, o preço dos EUA convertido na cotação do dia. Coletados automaticamente várias vezes ao dia. Confira o preço final na loja antes de comprar.',
-    sources: 'Dados:', independent: 'O MyDealShot não é afiliado a nenhum destes sites.',
+    sources: 'Dados:', independent: 'O MyDealShot não é afiliado a nenhum destes sites.', visits: 'As visitas são contadas sem cookies, com o GoatCounter.',
   },
   de: {
     steamFor: 'Steam-Preise für', usPrice: (m) => m ? `US-Preis: ${m}` : 'US-Preis', usOthers: 'Andere Shops: US-Preise', where: (c) => `Steam-Preise für: ${c}. Andere Shops: US-Preise.`, usOnly: 'US-Preise in Dollar.',
@@ -136,7 +136,7 @@ export const TEXT = {
     compare: (n) => `${n} Shops vergleichen`, at: 'Bei', instead: ', statt', free: 'Kostenlos',
     positive: (n) => `${n} % positive Rezensionen auf Steam`, until: (d) => `Bis ${d}`, hours: (h) => h < 1 ? 'Endet in weniger als einer Stunde' : `Endet in ${h} Std.`,
     note: 'Steam-Preise gelten für dein Land; bei anderen Shops ist es der US-Preis, umgerechnet zum Tageskurs. Mehrmals täglich automatisch erfasst. Prüfe vor dem Kauf den Endpreis im Shop.',
-    sources: 'Daten:', independent: 'MyDealShot ist mit keiner dieser Seiten verbunden.',
+    sources: 'Daten:', independent: 'MyDealShot ist mit keiner dieser Seiten verbunden.', visits: 'Besuche werden ohne Cookies gezählt, mit GoatCounter.',
   },
   tr: {
     steamFor: 'Steam fiyatları:', usPrice: (m) => m ? `ABD fiyatı: ${m}` : 'ABD fiyatı', usOthers: 'Diğer mağazalar: ABD fiyatları', where: (c) => `Steam fiyatları: ${c}. Diğer mağazalar: ABD fiyatları.`, usOnly: 'ABD fiyatları, dolar olarak.',
@@ -155,7 +155,7 @@ export const TEXT = {
     compare: (n) => `${n} mağazayı karşılaştır`, at: 'Mağaza:', instead: ', normal fiyatı', free: 'Ücretsiz',
     positive: (n) => `Steam’de %${n} olumlu inceleme`, until: (d) => `Son gün: ${d}`, hours: (h) => h < 1 ? 'Bir saatten az kaldı' : `${h} saat kaldı`,
     note: 'Steam fiyatları ülkene göredir; diğer mağazalarda ABD fiyatı günün kuruyla çevrilir. Fiyatlar günde birkaç kez otomatik olarak toplanır. Satın almadan önce mağazadaki son fiyatı kontrol et.',
-    sources: 'Veriler:', independent: 'MyDealShot’ın bu sitelerin hiçbiriyle bağlantısı yoktur.',
+    sources: 'Veriler:', independent: 'MyDealShot’ın bu sitelerin hiçbiriyle bağlantısı yoktur.', visits: 'Ziyaretler GoatCounter ile çerez kullanılmadan sayılır.',
   },
   id: {
     steamFor: 'Harga Steam untuk', usPrice: (m) => m ? `Harga di AS: ${m}` : 'Harga di AS', usOthers: 'Toko lain: harga di AS', where: (c) => `Harga Steam untuk ${c}. Toko lain: harga di AS.`, usOnly: 'Harga di AS, dalam dolar.',
@@ -174,6 +174,6 @@ export const TEXT = {
     compare: (n) => `Bandingkan ${n} toko`, at: 'Di', instead: ', harga normal', free: 'Gratis',
     positive: (n) => `${n}% ulasan positif di Steam`, until: (d) => `Sampai ${d}`, hours: (h) => h < 1 ? 'Berakhir kurang dari satu jam lagi' : `Berakhir dalam ${h} jam`,
     note: 'Harga Steam sesuai negaramu; untuk toko lain, harga di AS dikonversi dengan kurs hari ini. Dikumpulkan otomatis beberapa kali sehari. Periksa harga akhir di toko sebelum membeli.',
-    sources: 'Data:', independent: 'MyDealShot tidak berafiliasi dengan situs-situs ini.',
+    sources: 'Data:', independent: 'MyDealShot tidak berafiliasi dengan situs-situs ini.', visits: 'Kunjungan dihitung tanpa cookie, dengan GoatCounter.',
   },
 };

@@ -51,6 +51,12 @@ Violet et vert citron ; toutes les couleurs (clair et sombre) sont en haut de `p
 `logo.svg` (en-tête), `icon.svg` (onglet), `shooter.svg` (le joueur et la cible), `preview-2.png` (1200 x 630, image des liens partagés).
 Si `preview-2.png` change, lui donner un nouveau nom : Discord et WhatsApp gardent l'ancienne en mémoire.
 
+## Visiteurs
+
+`public/visits.js` compte les visites avec GoatCounter (gratuit, sans cookies). `CODE` est le nom du compte ; vide, rien n'est compté ni envoyé.
+Les chiffres sont sur `https://CODE.goatcounter.com`. Un lien `https://mydealshot.net/?ref=discord` range la visite sous « discord ».
+Pour ne pas compter ses propres visites, ouvrir une fois `https://mydealshot.net/#moi` sur chaque appareil (une deuxième fois pour annuler).
+
 ## Publicités
 
 Trois emplacements carrés au maximum, dans `public/ads.json`. Une liste vide `[]` n'affiche rien.

@@ -117,9 +117,11 @@ ${hreflang(topic)}
   <p>${esc(t.note)}</p>
   <p>${esc(t.sources)} <a href="https://www.cheapshark.com">CheapShark</a>, <a href="https://www.gamerpower.com">GamerPower</a>, <a href="https://store.steampowered.com">Steam</a>, <a href="https://store.epicgames.com">Epic Games</a></p>
   <p>${esc(t.independent)}</p>
+  <p id="visits" hidden>${esc(t.visits)}</p>
   <p class="langs">${LANGS.filter((l) => l !== lang).map((l) => `<a href="${pathOf(topic, l)}" hreflang="${l}" lang="${l}">${NAMES[l]}</a>`).join(' ')}</p>
 </footer>
 <script type="module" src="/page.js?v=__V__"></script>
+<script type="module" src="/visits.js?v=__V__"></script>
 </body>
 </html>
 `;

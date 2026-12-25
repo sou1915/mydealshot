@@ -20,6 +20,7 @@ import { rateLine } from '../public/card.js';
 import { validAds, withAds } from '../public/ads.js';
 import { GENRES, addGenres, baseTitle, pick } from '../src/genres.mjs';
 import { NAMES, TEXT, detect } from '../public/i18n.js';
+import { visitUrl, withoutSource } from '../public/visits.js';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
 const deal = (o) => makeDeal({ source: 's', id: 1, title: 'A', store: 'X', category: 'Tech', price: 40, oldPrice: 100, url: 'https://x.test/a', ...o });
@@ -201,4 +202,11 @@ test('shared links: every page has a picture and a title for the preview', () =>
   for (const [path, html] of [['home', home], ...pages].filter(([p]) => !/\.(xml|txt)$/.test(p))) {
     assert.match(html, /og:image" content="https:\/\//, path); assert.match(html, /og:title" content="[^"]+"/, path); assert.match(html, /summary_large_image/, path);
   }
+});
+test('visits: only the page, the source and the screen width are sent', () => {
+  const at = (url, more) => { const u = new URL(visitUrl('me', { url, ...more })); return [u.origin + u.pathname, Object.fromEntries(u.searchParams)]; };
+  assert.deepEqual(at('https://mydealshot.net/?ref=discord&lang=en&q=secret#x', { title: 'T & T', width: 390 }), ['https://me.goatcounter.com/count', { p: '/', t: 'T & T', q: '?ref=discord', s: '390' }]);
+  assert.deepEqual(at('https://mydealshot.net/en/rpg-games/', { referrer: 'https://www.google.com/search?q=private' })[1], { p: '/en/rpg-games/', r: 'https://www.google.com/search' });
+  for (const referrer of ['', 'https://mydealshot.net/en/', 'not an address']) assert.deepEqual(at('https://mydealshot.net/', { referrer })[1], { p: '/' });
+  assert.equal(withoutSource('https://mydealshot.net/?ref=discord&lang=en&utm_source=a'), 'https://mydealshot.net/?lang=en');
 });
