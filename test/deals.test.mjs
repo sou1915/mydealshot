@@ -13,7 +13,9 @@ import { addNames, questions } from '../src/names.mjs';
 import { bestSellers, read as readSellers } from '../src/bestsellers.mjs';
 import { editionsAbroad, onPage, priceList, pricesOf, readPages } from '../src/editions.mjs';
 import { everyStore } from '../src/sources/cheapshark.mjs';
-import { renderPages } from '../src/pages.mjs';
+import { renderPages, shownOn, SITE } from '../src/pages.mjs';
+import { datesOf, toSecond } from '../src/dates.mjs';
+import { changedAt, KEY, tellBing } from '../src/bing.mjs';
 import { TOPICS } from '../public/topics.js';
 import { askMany, addRegions, ask as askSteam } from '../src/regions.mjs';
 import { PRICE_REGIONS } from '../public/regions.js';
@@ -406,6 +408,25 @@ test('game pages: addresses, countries sorted by value, valid page, link from th
     assert.ok(files.get(`${pathOf(null, lang).slice(1)}index.html`).includes(`href="${path}"`));
   }
   assert.ok(files.get('sitemap.xml').includes('/en/game/a-b/')); assert.ok(!files.get('sitemap.xml').includes('/en/game/c/'));
+});
+test('page dates: a new one when games or prices change, at most once a day', () => {
+  const at = (h) => toSecond(new Date(now + h * 3600e3).toISOString()), dates = (o) => Object.values(o).map((x) => x[1]);
+  const one = datesOf({ a: [5], b: [5] }, {}, at(0)), two = datesOf({ a: [5], b: [6], c: [7] }, one, at(5)), three = datesOf({ a: [5], b: [6] }, two, at(25));
+  assert.deepEqual([dates(one), dates(two), dates(three)], [[at(0), at(0)], [at(0), at(0), at(5)], [at(0), at(25)]]); // b waits for the next day, c is gone
+  const list = [{ id: 1, slug: 'a-b', title: 'A' }], prices = (steam, price = 8) => ({ list, prices: { 1: { genres: [], offers: [{ store: 'GOG', price, oldPrice: 40, url: 'https://x.test' }], steam } } }), us = ['USD', 900, 900], eur = ['EUR', 800, 900];
+  const seen = (games, known) => shownOn({ generatedAt: at(0), games }, known, now), first = seen([game(1), game(2)], prices({ us, eur }));
+  assert.deepEqual(first, seen([game(2, { reviews: 9 }), game(1)], prices({ eur: [...eur, now], us }))); assert.ok(first['/en/'].length === 2 && first['/en/game/a-b/']); // another order, the same content
+  assert.notDeepEqual(first['/en/game/a-b/'], seen([], prices({ us, eur }, 7))['/en/game/a-b/']); assert.notDeepEqual(first['/en/game/a-b/'], seen([], prices({ us, eur: ['EUR', 700, 900] }))['/en/game/a-b/']);
+  const files = renderPages({ generatedAt: new Date(now).toISOString(), games: [1, 2, 3, 4].map((n) => game(n)) }, '<meta>', now, { ...prices({ us }), dates: { '/en/game/a-b/': ['x', at(-50)] } }), map = files.get('sitemap.xml');
+  assert.ok(map.includes(`/fr/jeu/a-b/</loc><lastmod>${at(-50)}<`)); assert.ok(map.includes(`${SITE}/</loc><lastmod>${at(0)}<`));
+  assert.equal(changedAt(map, at(-50)).length, Object.keys(NAMES).length); assert.ok(changedAt(map, at(0)).includes(`${SITE}/`)); assert.deepEqual(changedAt(map, at(1)), []);
+});
+test('Bing: hears of the changed pages, with the key that the site shows', async () => {
+  assert.equal(readFileSync(new URL(`../public/${KEY}.txt`, import.meta.url), 'utf8'), KEY); assert.match(KEY, /^[0-9a-f]{32}$/);
+  const sent = [], answer = (status) => async (url, o) => { sent.push([url, o.method, JSON.parse(o.body)]); return new Response('no', { status }); };
+  assert.match(await tellBing([`${SITE}/`, `${SITE}/fr/`], answer(202)), /^2 changed pages sent, HTTP 202/);
+  assert.deepEqual(sent, [['https://www.bing.com/indexnow', 'POST', { host: 'mydealshot.net', key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: [`${SITE}/`, `${SITE}/fr/`] }]]);
+  await tellBing([], answer(200)); assert.equal(sent.length, 1); await assert.rejects(tellBing([`${SITE}/`], answer(403)), /1 changed pages: HTTP 403 no/); // nothing to say: no message
 });
 test('game list: every address is unique and safe', () => {
   const list = JSON.parse(readFileSync(new URL('../data/game-list.json', import.meta.url), 'utf8'));

@@ -3,8 +3,9 @@ import { isDeal } from '../public/offers.js';
 import { localize, placeOf } from '../public/local.js';
 import { NAMES, TEXT, formatDate, formatMoney, formatPercent } from '../public/i18n.js';
 import { TOPICS, gameTopic, pathOf } from '../public/topics.js';
-import { esc, findBox, gameContent, gameLinks, offerData, storeList } from './game-page.mjs';
+import { esc, findBox, gameContent, gameLinks, offerData, pageOffers, storeList } from './game-page.mjs';
 import { GAME_WORDS } from './game-words.mjs';
+import { toSecond } from './dates.mjs';
 export const SITE = 'https://mydealshot.net';
 const LANGS = Object.keys(NAMES), MIN_GAMES = 4, MAX_CARDS = 60;
 
@@ -125,9 +126,16 @@ ${data}</head>
 </html>
 `;
 }
-// known: { list, prices, rates } for the pages of the well-known games.
-export function renderPages(data, csp, now = Date.now(), { list: names = [], prices = {}, rates = {} } = {}) {
-  const deals = localize(data.games, placeOf('US'), now).filter(isDeal).sort(known); // US prices; page.js then shows those of the visitor's country
+const dealsIn = (data, now) => localize(data.games, placeOf('US'), now).filter(isDeal).sort(known); // US prices; page.js then shows those of the visitor's country
+// What each page shows, without its words, under its English address: the games and prices of a list, or the prices of a game.
+export const shownOn = (data, { list, prices }, now = Date.now()) => {
+  const deals = dealsIn(data, now), games = list.filter((g) => prices[g.id]).map((g) => [gameTopic(g.slug, g.title), prices[g.id]]);
+  return Object.fromEntries([...[null, ...TOPICS].map((topic) => [topic, deals.filter(ruleOf(topic)).slice(0, MAX_CARDS).map((d) => [d.title, d.price, d.store]).sort()]),
+    ...games.map(([topic, g]) => [topic, [pageOffers(g).map((o) => [o.store, o.price]), Object.entries(g.steam ?? {}).map(([region, p]) => [region, ...p.slice(0, 3)]).sort(), g.low?.price]])].map(([topic, x]) => [pathOf(topic, 'en'), x]));
+};
+// known: { list, prices, rates } for the pages of the well-known games, and dates (src/dates.mjs).
+export function renderPages(data, csp, now = Date.now(), { list: names = [], prices = {}, rates = {}, dates = {} } = {}) {
+  const deals = dealsIn(data, now);
   const games = names.filter((g) => prices[g.id]).map((g) => ({ ...g, genres: prices[g.id].genres ?? [] }));
   const files = new Map(), urls = [], stamp = data.generatedAt;
   const add = (topic, lang, content) => {
@@ -152,7 +160,7 @@ export function renderPages(data, csp, now = Date.now(), { list: names = [], pri
   // What GitHub shows for an address that does not exist. Its link opens the main page, in the visitor's language.
   files.set('404.html', page(null, 'en', { heading: 'This page does not exist', title: 'Page not found', text: ['Search for the game you want, or see today’s deals.'], usd: false, index: false, lost: true, data: '',
     body: `${findBox('en')}<a class="reset" href="/">${esc(TEXT.en.dealsTitle)}</a>` }, stamp, csp));
-  const entry = (topic, loc) => `<url><loc>${loc}</loc><lastmod>${stamp.slice(0, 10)}</lastmod>${alternates(topic).map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${u}"/>`).join('')}</url>`;
+  const entry = (topic, loc) => `<url><loc>${loc}</loc><lastmod>${dates[pathOf(topic, 'en')]?.[1] ?? toSecond(stamp)}</lastmod>${alternates(topic).map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${u}"/>`).join('')}</url>`;
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[entry(null, `${SITE}/`), ...urls.map(([t, u]) => entry(t, u))].join('\n')}\n</urlset>\n`);
   files.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   return files;

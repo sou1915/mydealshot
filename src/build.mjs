@@ -20,7 +20,7 @@ const saved = (name) => readFile(new URL(`../data/${name}.json`, import.meta.url
 const [{ us = {}, ...regions }, more, prices, { date, usd }] = await Promise.all(['steam-prices', 'steam-more', 'game-prices', 'rates'].map(saved)), list = await saved('game-list');
 const { generatedAt, games } = JSON.parse(await readFile(new URL('data/deals.json', from), 'utf8'));
 await writeFile(new URL('data/deals.json', to), JSON.stringify({ generatedAt, games })); // without what only the next update needs
-const pages = renderPages({ generatedAt, games }, csp, Date.now(), { list, prices, rates: usd });
+const pages = renderPages({ generatedAt, games }, csp, Date.now(), { list, prices, rates: usd, dates: await saved('page-dates') });
 for (const [path, body] of pages) {
   const file = fileURLToPath(new URL(path, to));
   await mkdir(dirname(file), { recursive: true });

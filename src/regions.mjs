@@ -37,5 +37,5 @@ export async function addRegions(us, previous = {}, { now = Date.now(), fetch = 
       }
     }));
   }
-  return { regions: Object.fromEntries(rows.flatMap(([r]) => regions[r] ? [[r, regions[r]]] : [])), failed, fresh };
+  return { regions: Object.fromEntries(rows.flatMap(([r]) => regions[r] ? [[r, regions[r]]] : [])), failed, fresh: Object.fromEntries(['us', ...rows.map(([r]) => r)].filter((r) => fresh[r]).map((r) => [r, fresh[r]])) };
 }
