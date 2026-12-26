@@ -1,5 +1,5 @@
 // Finds any PC game, on sale or not, with its price in every store CheapShark compares. It runs in the visitor's browser.
-import { baseOf, elsewhere, merge, near, number, offersOf, otherWay, steamOnly, tidy, widest, words } from './offers.js?v=__V__';
+import { baseOf, elsewhere, merge, near, number, offersOf, otherWay, soldAs, steamOnly, tidy, widest, words } from './offers.js?v=__V__';
 const API = 'https://www.cheapshark.com/api/1.0', WAIT = 15000, MOST = 50; // games shown for one search: 25 per request
 // Short names players type, which the stores do not know. Those of two letters count only before a number: "re4", "ff 7", "ff xvi".
 const SHORT = { gta: 'grand theft auto', rdr: 'red dead redemption', cod: 'call of duty', gow: 'god of war', tlou: 'the last of us', nfs: 'need for speed', ets: 'euro truck simulator', ats: 'american truck simulator', dmc: 'devil may cry', dbd: 'dead by daylight', nms: 'no mans sky', ksp: 'kerbal space program',
@@ -45,14 +45,16 @@ async function ask(path, signal) {
   if (!r.ok) throw new Error(r.status); return r.json();
 }
 // known: { appId: [US price on Steam in cents, usual price, name of the game's page, then for the games CheapShark does not place at Steam: title, number of reviews, % positive, picture] }
-function gameOf(c, full, known) {
-  const app = known[full.info.steamAppID ?? c.app], seen = full.deals.filter((d) => d.storeID === '1').sort((a, b) => a.price - b.price)[0], same = app && seen && near(seen.retailPrice * 100, app[1]);
-  const moved = same && Math.round(seen.price * 100) !== app[0]; // Steam's price changed since our last update: keep the newer one, without its price in other countries
-  const offers = offersOf({ ...full, info: { ...full.info, title: c.title } }, moved ? null : app);
-  return { ids: [c.id], title: tidy(c.title), image: widest([...c.images, https(full.info.thumb)]), rating: c.rating, reviews: c.reviews, genres: [], page: (same || offers.some((o) => o.appId)) && app[2] ? app[2] : undefined, checked: c.checked, offers };
+// editions: { name: [[number, price, usual price]] }, see src/editions.mjs.
+function gameOf(c, full, known, editions) {
+  const id = full.info.steamAppID ?? c.app, app = known[id], seen = full.deals.filter((d) => d.storeID === '1').sort((a, b) => a.price - b.price)[0], same = (p) => p && seen && near(seen.retailPrice * 100, p[1]);
+  const moved = (p) => same(p) && Math.round(seen.price * 100) !== p[0]; // Steam's price changed since our last update: keep the newer one, without its price in other countries
+  const offers = offersOf({ ...full, info: { ...full.info, title: c.title } }, moved(app) ? null : app, soldAs(editions, c.title).filter(([, ...p]) => !moved(p)));
+  const page = known[offers.find((o) => o.appId)?.appId ?? (same(app) ? id : null)]?.[2];
+  return { ids: [c.id], title: tidy(c.title), image: widest([...c.images, https(full.info.thumb)]), rating: c.rating, reviews: c.reviews, genres: [], page: page || undefined, checked: c.checked, offers };
 }
 // CheapShark wants the words in a row: when nothing comes back, try 5 as V, a short name in full, then without the last words.
-export async function findGames(wanted, { known = {}, signal, fetch: get = ask } = {}) {
+export async function findGames(wanted, { known = {}, editions = {}, signal, fetch: get = ask } = {}) {
   const roman = wanted.map(otherWay), [first, ...rest] = wanted, full = rest.length && first.length === 2 && has(SHORT, first) ? [[...SHORT[first].split(' '), ...rest]] : []; // "ac unity"
   const tries = [wanted, roman, ...full, wanted.slice(0, -1), wanted.slice(0, -2)], ours = Object.entries(known).filter(([, x]) => x[3] && tier(x[3], wanted) >= 0).map(([id, x]) => steamOnly(id, x, x.slice(3)));
   for (const [i, t] of tries.entries()) {
@@ -70,13 +72,14 @@ export async function findGames(wanted, { known = {}, signal, fetch: get = ask }
       try { Object.assign(full, await get(`games?ids=${part.map((c) => c.id).join(',')}`, signal)); }
       catch (e) { if (signal?.aborted) throw e; for (const c of part) c.checked = false; } // then only the offers already received are shown
     }));
-    const games = list.map((c) => gameOf(c, full[c.id] ?? { info: { steamAppID: c.app }, deals: c.deals }, known)).filter((g) => g.offers.length);
+    const games = list.map((c) => gameOf(c, full[c.id] ?? { info: { steamAppID: c.app }, deals: c.deals }, known, editions)).filter((g) => g.offers.length);
     if (games.length) return merge([...ours, ...games]);
   }
   return ours;
 }
 // One search at a time; answers are kept for this visit. While a new one is on its way, the last answer stays: the page shows what still fits.
-export function searcher(show, known) {
+// data: gives { known, editions }.
+export function searcher(show, data) {
   const done = new Map(); let timer, control, last = [];
   return (wanted, now) => {
     const key = wanted.join(' '); clearTimeout(timer); control?.abort();
@@ -85,7 +88,7 @@ export function searcher(show, known) {
     show({ key, state: 'busy', games: last });
     timer = setTimeout(async () => {
       const mine = control = new AbortController(), late = setTimeout(() => mine.abort('late'), WAIT);
-      try { const games = await findGames(wanted, { known: await known(), signal: mine.signal }); if (games.every((g) => g.checked)) done.set(key, games); if (mine === control && !mine.signal.aborted) show({ key, state: 'done', games: last = games }); }
+      try { const games = await findGames(wanted, { ...await data(), signal: mine.signal }); if (games.every((g) => g.checked)) done.set(key, games); if (mine === control && !mine.signal.aborted) show({ key, state: 'done', games: last = games }); }
       catch { if (mine === control && (!mine.signal.aborted || mine.signal.reason === 'late')) show({ key, state: 'failed', games: last }); }
       finally { clearTimeout(late); }
     }, now ? 0 : 450);

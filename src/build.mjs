@@ -33,5 +33,6 @@ for (const [region, { c, p }] of Object.entries(regions)) await writeFile(new UR
 const slugs = new Map(list.filter((g) => prices[g.id]?.steam?.us).map((g) => [String(g.id), g.slug]));
 const { games: extra = {} } = await saved('best-sellers');
 await writeFile(new URL('data/games.json', to), JSON.stringify(Object.fromEntries(Object.entries(us).map(([id, p]) => [id, extra[id] ? [...p, slugs.get(id) ?? '', ...extra[id].slice(0, 4)] : slugs.has(id) ? [...p, slugs.get(id)] : p]))));
+await writeFile(new URL('data/editions.json', to), JSON.stringify((await saved('editions')).prices ?? {}));
 await writeFile(new URL('version.json', to), JSON.stringify({ version }));
 console.log(`dist/ version ${version}`);

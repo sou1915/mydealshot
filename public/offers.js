@@ -31,10 +31,14 @@ export const near = (a, b) => Math.abs(a / b - 1) < 0.02;
 const cents = (n) => Math.round(n * 100);
 const cheapest = (a, b) => a.price - b.price || (b.store === 'Steam') - (a.store === 'Steam');
 
+// What Steam sells under this name on the pages of its games: [[number, price, usual price]] in cents. The number is the game's, or the one of an edition, such as "sub/822364".
+export const soldAs = (editions, title) => { const name = sameGame(title); return Object.hasOwn(editions, name) ? editions[name] : []; };
+const atSteam = (id, price, usual) => ({ store: 'Steam', price: price / 100, usual: usual / 100, url: `https://store.steampowered.com/${Number(id) ? 'app/' : ''}${id}/`, appId: Number(id) || id });
 // One game's offers, cheapest first, one per store.
 // game: as CheapShark gives it, { info: { title, steamAppID }, deals: [{ storeID, dealID, price, retailPrice }] }.
 // app: [price, usual price] of its Steam page in the US, in cents, read at Steam itself. Without it, Steam's price is the one CheapShark saw.
-export function offersOf({ info, deals }, app) {
+// sold: what soldAs() gives for its title. CheapShark leaves out most of the editions that Steam sells.
+export function offersOf({ info, deals }, app, sold = []) {
   const found = new Map();
   for (const d of deals) {
     const store = STORES[d.storeID], price = Number(d.price), usual = Number(d.retailPrice);
@@ -44,7 +48,11 @@ export function offersOf({ info, deals }, app) {
   // usual price that CheapShark saw at Steam, its Steam number is the wrong one: "PEAK" leads to the small "Peak", "Final Fantasy IV" to the older version.
   const seen = found.get('Steam'), others = [...found.values()].filter((o) => o !== seen), like = (n) => others.filter((o) => near(cents(o.usual), n)).length;
   const right = app && seen && (near(cents(seen.usual), app[1]) || (PARTS.test(info.title) ? others.length > 0 && like(app[1]) === others.length : !like(cents(seen.usual)) || like(app[1]) > like(cents(seen.usual))));
-  if (right) found.set('Steam', { store: 'Steam', price: app[0] / 100, usual: app[1] / 100, url: `https://store.steampowered.com/app/${info.steamAppID}/`, appId: Number(info.steamAppID) });
+  // The same name, at the usual price that CheapShark saw at Steam or that most of the other stores give: this very product. "Resident Evil 4 (2005)" shares its name with the new one, not its price.
+  const against = (n) => Math.max(0, ...others.map((o) => cents(o.usual)).filter((x) => !near(x, n)).map(like));
+  const fits = (n) => (seen && near(cents(seen.usual), n)) || like(n) > against(n) || (!seen && like(n) > 0 && like(n) === against(n));
+  const same = sold.filter(([, , usual]) => fits(usual)).sort((a, b) => a[1] - b[1])[0];
+  if (same || right) found.set('Steam', same ? atSteam(...same) : atSteam(info.steamAppID, ...app));
   if (!found.size) return [];
   // The game's usual price is Steam's when it was read there, else the one most stores give, else the lowest: a discount is never made bigger than it is.
   const steam = found.get('Steam'), all = [...found.values()], end = steam ? cents(steam.usual) % 100 : 0, bundle = steam && !steam.appId && end > 90 && end < 99; // 49.98 is two games at 24.99
@@ -98,9 +106,9 @@ export function merge(games) {
     if (same) { same.games.push(g); same.usual ||= usual; } else list.push({ key, usual, games: [g] });
   }
   // Steam sells the "Essentials Edition" of Dying Light under the name of the game. An edition that costs the same as the game, and that no store sells beside it, is the game.
-  const list = [...names.values()].flat(), sold = (x) => x.games.flatMap((g) => g.offers.map((o) => o.store)), longest = [...list].sort((a, b) => b.key.length - a.key.length);
+  const list = [...names.values()].flat(), sold = (x) => x.games.flatMap((g) => g.offers), beside = (x, y) => sold(x).some((a) => sold(y).some((b) => a.store === b.store && !(a.appId && a.appId === b.appId))), longest = [...list].sort((a, b) => b.key.length - a.key.length);
   for (const x of longest) {
-    const base = x.usual && longest.find((y) => list.includes(y) && y !== x && y.usual && !apart(x.usual, y.usual, 1.02) && x.games.some((g) => longer(y.key, g.title)) && !sold(x).some((s) => sold(y).includes(s)));
+    const base = x.usual && longest.find((y) => list.includes(y) && y !== x && y.usual && !apart(x.usual, y.usual, 1.02) && x.games.some((g) => longer(y.key, g.title)) && !beside(x, y));
     if (base) { base.named ??= [...base.games]; base.games.push(...x.games); list.splice(list.indexOf(x), 1); }
   }
   return list.map((x) => x.games.length > 1 ? join(x.games, x.named) : x.games[0]);

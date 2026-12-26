@@ -133,7 +133,7 @@ function renderGrid() {
     $('grid').append(el('div', 'empty', el('p', '', t.empty), reset));
   }
 }
-const lookUp = searcher((r) => { online = r; if (ready) renderGrid(); }, async () => { try { return await (await fetch('data/games.json')).json(); } catch { return {}; } });
+const lookUp = searcher((r) => { online = r; if (ready) renderGrid(); }, async () => { const [known, editions] = await Promise.all(['games', 'editions'].map((f) => fetch(`data/${f}.json`).then((r) => r.json()).catch(() => ({})))); return { known, editions }; });
 function search(now) {
   const wanted = wordsOf($('q').value), q = wanted.length > 0, was = root.classList.contains('searching'), url = new URL(location.href); shown = PAGE;
   // The words stay in the address: the back button closes the search, or finds the results again.

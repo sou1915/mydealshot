@@ -4,6 +4,7 @@ import { addNumbers, addPictures, gamesOf, numbersOf } from './compare.mjs';
 import { addGenres } from './genres.mjs';
 import { bestSellers } from './bestsellers.mjs';
 import { addNames } from './names.mjs';
+import { editionsAbroad, updateEditions } from './editions.mjs';
 import { addRegions, pricesIn } from './regions.mjs';
 import { linkGames, updateGames } from './games.mjs';
 import { updateRates } from './rates.mjs';
@@ -13,7 +14,7 @@ import * as epic from './sources/epic.mjs';
 import * as gamerpower from './sources/gamerpower.mjs';
 
 const at = (path) => new URL(`../${path}.json`, import.meta.url), saved = (path) => readFile(at(path), 'utf8').then(JSON.parse).catch(() => ({}));
-const lines = (list) => list.map((x) => JSON.stringify(x)).join(',\n'), table = (o) => `{\n${Object.entries(o).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`).join(',\n')}\n}\n`;
+const lines = (list) => list.map((x) => JSON.stringify(x)).join(',\n'), table = (o, line = JSON.stringify) => `{\n${Object.entries(o).map(([k, v]) => `"${k}": ${line(v)}`).join(',\n')}\n}\n`;
 
 const previous = await saved('public/data/deals');
 const { raw, ...result } = await collect([cheapshark, steam, epic, gamerpower], previous);
@@ -29,8 +30,11 @@ const before = await saved('data/best-sellers'), best = await bestSellers(before
 if (best.at) await writeFile(at('data/best-sellers'), `{\n"at": ${best.at},\n"games": ${table(best.games).trim()}\n}\n`);
 const shops = await cheapshark.everyStore(numbersOf(raw, list, names, best.games), note);
 const wanted = [...new Set([...raw.map((d) => d.appId), ...Object.values(shops).map((s) => Number(s.info.steamAppID)), ...list.map((g) => g.id), ...Object.keys(best.games ?? {}).map(Number), ...(Array.isArray(popular) ? popular : [])].filter(Boolean))];
-const us = await pricesIn('US', wanted).catch((e) => { note(e); return {}; });
-const games = gamesOf(raw, shops, us, names, best.games);
+const known = await saved('data/editions'), us = await pricesIn('US', [...new Set([...wanted, ...Object.keys(known.pages ?? {}).map(Number)])]).catch((e) => { note(e); return {}; });
+// CheapShark leaves out most of the editions that Steam sells: their price is read there.
+const { asked: pages, ...editions } = await updateEditions(wanted, raw.filter((d) => d.price > 0 && d.game && !d.appId).map((d) => d.title), known, us, note);
+await writeFile(at('data/editions'), table(editions, (part) => table(part).trim()));
+const games = gamesOf(raw, shops, us, names, best.games, editions.prices);
 console.log(`${raw.length} deals at 50% or more, ${games.length} games, ${games.filter((g) => g.checked).length} compared in every store, other names looked up for ${asked}`, errors.join('; '));
 await addPictures(games, previous.games);
 const genres = await saved('data/genres'), g = await addGenres(games, genres);
@@ -39,9 +43,10 @@ await writeFile(at('data/genres'), JSON.stringify(Object.fromEntries(Object.entr
 linkGames(games, list);
 
 const r = await addRegions(us, await saved('data/steam-prices')); // without the US prices, the site shows converted ones
-console.log(`Steam prices of ${Object.keys(us).length} games in ${Object.keys(r.regions).length} regions${r.failed.length ? `, no answer for ${r.failed.join(' ')}` : ''}`);
+const sold = await editionsAbroad(editions.prices, r.regions, (e) => r.failed.push(e.message));
+console.log(`Steam prices of ${Object.keys(us).length} games and ${sold} editions in ${Object.keys(r.regions).length} regions (${pages} pages read)${r.failed.length ? `, no answer for ${r.failed.join(' ')}` : ''}`);
 await writeFile(at('data/steam-prices'), table({ us: Object.fromEntries(Object.entries(us).map(([id, p]) => [id, p.slice(1)])), ...r.regions }));
-const w = await updateGames(list, await saved('data/game-prices'), Object.keys(us).length ? r.fresh : {}, { shops, names });
+const w = await updateGames(list, await saved('data/game-prices'), Object.keys(us).length ? r.fresh : {}, { shops, names, editions: editions.prices });
 console.log(`${Object.values(w.games).filter((x) => x.steam.us || x.offers?.length).length} of ${list.length} game pages have prices`, w.errors.join('; '));
 await writeFile(at('data/game-prices'), table(w.games));
 const { error, ...rates } = await updateRates(await saved('data/rates'));

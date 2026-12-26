@@ -7,10 +7,11 @@ import * as cheapshark from '../src/sources/cheapshark.mjs';
 import * as steam from '../src/sources/steam.mjs';
 import * as epic from '../src/sources/epic.mjs';
 import * as gamerpower from '../src/sources/gamerpower.mjs';
-import { STORES, elsewhere, merge, offersOf, sameGame, tidy } from '../public/offers.js';
+import { STORES, elsewhere, merge, offersOf, sameGame, soldAs, tidy } from '../public/offers.js';
 import { addNumbers, addPictures, gamesOf, numbersOf } from '../src/compare.mjs';
 import { addNames, questions } from '../src/names.mjs';
 import { bestSellers, read as readSellers } from '../src/bestsellers.mjs';
+import { editionsAbroad, onPage, pricesOf, updateEditions } from '../src/editions.mjs';
 import { everyStore } from '../src/sources/cheapshark.mjs';
 import { renderPages } from '../src/pages.mjs';
 import { TOPICS } from '../public/topics.js';
@@ -152,6 +153,38 @@ test('best sellers: those CheapShark does not place at Steam are found there, on
   const seen = await findGames(wordsOf('battlefield 6'), { known, fetch: answer }); assert.deepEqual(seen.map((x) => [x.title, x.reviews, x.page, x.offers.map((o) => o.store)]), [['Battlefield 6', 160687, undefined, ['Steam', 'Epic Games Store']]]);
   assert.deepEqual((await findGames(wordsOf('battlefield'), { known, fetch: async () => [] })).map((x) => x.offers[0].store), ['Steam']); assert.deepEqual(await findGames(wordsOf('hades'), { known, fetch: async () => [] }), []);
 });
+test('editions: Steam sells some that CheapShark leaves out', () => {
+  const sold = { 'game deluxe': [['sub/6', 900, 3000], ['sub/5', 1500, 6000]], game: [[8, 1000, 4000]] }, at = (title, offers, app) => offersOf(shop(title, offers), app, soldAs(sold, title));
+  const [best, steam, ...rest] = at('Game: Digital Deluxe Edition (PC)', { 3: [12, 60], 15: [20, 60] }, [1000, 4000]); assert.equal(rest.length, 1); // the usual price tells which one it is
+  assert.deepEqual([best.store, steam], ['Green Man Gaming', { store: 'Steam', price: 15, oldPrice: 60, discount: 75, url: 'https://store.steampowered.com/sub/5/', appId: 'sub/5' }]);
+  assert.deepEqual(at('Game', { 1: [2, 4], 3: [9, 40] }).map((o) => o.appId), [undefined, 8]); // CheapShark took another product for the game
+  assert.deepEqual(show(at('Game (2005)', { 23: [4.06, 19.99], 1: [4.99, 19.99], 15: [19.19, 19.99], 3: [39.99, 40] })), ['GameBillet 4.06/19.99 79%', 'Steam 4.99/19.99 75%', 'Fanatical 19.19/19.99 4%']); // an older game of the same name, and one store that mistakes it for the new one
+  assert.equal(at('Game Deluxe', { 3: [30, 100] }).length, 1); assert.deepEqual(soldAs({}, 'Constructor'), []);
+  const g = (title, ...offers) => ({ ids: [title], title, reviews: 0, rating: null, genres: [], checked: true, image: null, offers: offers.map(([store, appId]) => ({ store, price: 5, oldPrice: 40, discount: 87, url: 'https://x.test', appId })) });
+  const cards = (id) => merge([g('NieR: Automata', ['Steam', 1]), g('NieR:Automata Game of the YoRHa Edition', ['Steam', id], ['GOG'])]).length;
+  assert.deepEqual([cards(1), cards('sub/5')], [1, 2]); // the game under another name is one card, an edition that Steam sells beside it is not
+});
+test('editions: a page is read once a week, and found by name when CheapShark has no number', async () => {
+  const pages = { 1: [[11, 'Game'], [12, 'Game: Deluxe Edition']], 4: [[41, 'Ghosts'], [42, 'Ghosts: Ultimate Edition']] }, us = { 1: ['USD', 1000, 4000] }, errors = [], day = 86400e3; let asked = [];
+  const update = (apps, titles, saved, more) => { asked = []; return updateEditions(apps, titles, saved, us, (e) => errors.push(e.message), { now, page: async (app) => { asked.push(Number(app)); if (!pages[app]) throw new Error('down'); return pages[app]; },
+    search: async (words) => { asked.push(words); return words === 'ghosts' ? [{ id: 3, name: 'Ghosts 2' }, { id: 4, name: 'Ghosts™' }] : []; }, prices: async (ids, country) => { asked.push(country); return Object.fromEntries(ids.map((id) => [id, id === 11 ? [1000, 4000] : [1500, 6000]])); }, ...more }); };
+  const titles = ['Ghosts - Ultimate Edition', 'Nowhere Deluxe', 'Game Deluxe'], first = await update([9, 1], titles);
+  assert.deepEqual([asked, errors, first.missing], [[9, 1, 'ghosts', 4, 'nowhere', 'US'], ['down'], { 'nowhere deluxe': now }]); // "Game Deluxe" is on a page already read
+  assert.deepEqual(first.prices, { game: [[1, 1000, 4000]], 'game deluxe': [['sub/12', 1500, 6000]], ghosts: [['sub/41', 1500, 6000]], 'ghosts ultimate': [['sub/42', 1500, 6000]] }); // the game keeps its own number
+  await update([1], titles, first, { now: now + 6 * day }); assert.deepEqual(asked, ['US']);
+  await update([1], titles, first, { now: now + 8 * day }); assert.deepEqual(asked, [1, 4, 'nowhere', 'US']);
+  const later = await update([1], [], first, { now: now + 8 * day, prices: async () => { throw new Error('429'); } }); assert.deepEqual([Object.keys(later.pages), later.missing, later.prices, errors], [['1'], {}, {}, ['down', '429']]);
+  await update(Array.from({ length: 30 }, (_, i) => i + 10), [], {}, { limit: 24 }); assert.equal(asked.length, 7); // Steam does not answer: no need to insist
+});
+test('editions: what Steam answers, in the US and in each region', async () => {
+  const option = (packageid, option_text) => ({ packageid, option_text }), page = { 7: { success: true, data: { package_groups: [{ name: 'default', subs: [option(1, 'A &amp; B - Don&#39;t - <span class="discount_original_price">$59.99</span> $5.99'), option(2, 'A - Free'), option(4, 'A - Commercial License - $9.99')] }, { name: 'subscriptions', subs: [option(3, 'EA Play - $5.99')] }] } } };
+  assert.deepEqual(await onPage(7, async () => page), [[1, "A & B - Don't"], [2, 'A']]); assert.deepEqual(await onPage(8, async () => ({ 8: { success: false } })), []); await assert.rejects(onPage(9, async () => null));
+  const sizes = [], sold = await pricesOf(Array.from({ length: 250 }, (_, i) => i), 'FR', async (url) => { sizes.push(url.match(/packageids=([^&]*)/)[1].split(',').length); if (sizes.length === 1) throw new Error('HTTP 500 from steam'); return sizes.length > 2 ? [] : [{ packageid: 1, final_price_cents: 599, orig_price_cents: 5999 }, { packageid: 2, final_price_cents: 700, orig_price_cents: null }, { packageid: 3, final_price_cents: 0 }]; });
+  assert.deepEqual([sizes, sold], [[100, 50, 50, 50, 50, 50], { 1: [599, 5999], 2: [700, 700] }]); // too heavy: cut in two
+  const editions = { game: [[7, 1, 2]], 'game deluxe': [['sub/12', 1, 2], ['sub/42', 1, 2]] }, regions = { eur: { p: { 7: [1, 2] } }, jpy: { p: {} } }, errors = [];
+  assert.equal(await editionsAbroad(editions, regions, (e) => errors.push(e.message), async (ids, country) => country === 'JP' ? {} : { 12: [500, 1000] }), 2);
+  assert.deepEqual([regions.eur.p, regions.jpy.p, errors.length], [{ 7: [1, 2], 'sub/12': [500, 1000], 'sub/42': 0 }, {}, 1]); // 0: not sold there
+});
 test('update: every deal gets the price of every store, false deals go', async () => {
   const row = (o) => deal({ source: 'cheapshark', store: 'Steam', game: '1', appId: 7, title: 'Good', price: 15, oldPrice: 60, ...o });
   const raw = [row(), row({ id: 2, game: '2', appId: 8, title: 'Fish', store: 'Epic Games Store', price: 9.99, oldPrice: 99.99 }), row({ id: 3, source: 'steam', game: undefined, appId: 9, title: 'Portal™ 2', price: 1, oldPrice: 10, endsAt: '2026-12-30T00:00:00Z' }), deal({ id: 4, title: 'Gift', price: 0 })];
@@ -274,6 +307,7 @@ test('local prices: confirmed Steam price, other stores converted at the day rat
   assert.deepEqual([reasons(TEXT.en, near).badge, reasons(TEXT.en, near).note], [TEXT.en.sure, TEXT.en.why]); // and the page says so, as 5.40 looks lower
   const far = best('FR', [612, 2450], 3); assert.deepEqual([far.store, far.currency, far.approx], ['Fanatical', 'EUR', true]); assert.ok(Math.abs(far.price - 2.7) < 1e-9); assert.equal(reasons(TEXT.en, far).badge, TEXT.en.cheapest);
   const none = best('FR', [612, 2450], 5, {}); assert.deepEqual([none.store, none.price, none.currency], ['Fanatical', 5, 'USD']); // no rate: back to dollars
+  const edition = localize([{ title: 'A', offers: [offer('Steam', 6.24, { appId: 'sub/5' })] }], { ...at('MA', [1, 2]), steam: { c: 'USD', p: { 'sub/5': [206, 829] } } }, now)[0]; assert.deepEqual([edition.price, edition.local], [2.06, true]);
   const absent = best('RU', 0, 5); assert.deepEqual(absent.offers.map((o) => o.store), ['Fanatical']); assert.match(reasons(TEXT.en, absent).only, /12/); // Steam does not sell it there
   assert.deepEqual(localize([{ title: 'A', offers: [offer('Steam', 1, { endsAt: '2026-12-24T11:00:00Z' })] }], placeOf('US'), now), []); // the sale is over
   const [gog] = seenFrom('Fanatical', near); assert.deepEqual([gog.store, gog.local, gog.offers.length], ['Fanatical', undefined, 2]);
@@ -396,6 +430,10 @@ test('search: Steam price that moved since the update, stores that stop answerin
   const half = market({ 1: ['AA', ...all[1].slice(1)] }), [some] = await findGames(['aa'], { fetch: async (p) => { if (p.startsWith('games?ids')) throw new Error('429'); return half(p); } });
   assert.deepEqual([some.offers.length, some.checked], [1, false]);
   await assert.rejects(findGames(['aa'], { fetch: async () => { throw new Error('429'); } }));
+});
+test('search: the editions have their Steam price too, unless it moved since the update', async () => {
+  const editions = { 'nier deluxe': [['sub/5', 2000, 8000]] }, find = async (offers) => (await findGames(['nier'], { editions, known: { 7: [1600, 4000, 'nier'] }, fetch: market({ 1: ['NieR Deluxe Edition', offers, '900', '7'] }) })).map((g) => [g.page, ...g.offers.map((o) => [o.store, o.price, o.appId])]);
+  assert.deepEqual(await find({ 3: [30, 80] }), [[undefined, ['Steam', 20, 'sub/5'], ['Green Man Gaming', 30, undefined]]]); assert.deepEqual(await find({ 1: [16, 80], 3: [30, 80] }), [[undefined, ['Steam', 16, undefined], ['Green Man Gaming', 30, undefined]]]);
 });
 test('search: tries Roman numbers, then fewer words, and stops at the first answer', async () => {
   const find = async (q, title) => { const asked = [], games = await findGames(wordsOf(q), { fetch: market({ 1: [title, { 1: [1, 2] }, '1'] }, asked) }); return [games.length, asked.filter((p) => p.startsWith('deals')).map((p) => decodeURIComponent(p.match(/title=([^&]*)/)[1]))]; };

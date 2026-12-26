@@ -1,9 +1,8 @@
 // Steam's own price for every game on the site, in each price region of the world.
-import { get } from './lib.mjs';
+import { get, inParts } from './lib.mjs';
 import { off } from '../public/offers.js';
 import { PRICE_REGIONS } from '../public/regions.js';
 const KEEP_STALE_MS = 24 * 3600 * 1000;
-let most = 150; // games per request
 
 // { appId: [currency, price, usual price] } for every game sold in that country, on sale or not.
 export const read = (data) => Object.fromEntries(Object.entries(data ?? {}).flatMap(([id, app]) => {
@@ -11,16 +10,8 @@ export const read = (data) => Object.fromEntries(Object.entries(data ?? {}).flat
   return p && p.final > 0 ? [[id, [p.currency, p.final, p.initial]]] : [];
 }));
 const request = (ids, country) => get(`https://store.steampowered.com/api/appdetails?appids=${ids.join(',')}&filters=price_overview&cc=${country.toLowerCase()}`);
-// Steam answers with an error when a request weighs too much, which depends on the games: cut it in two, for the next countries as well.
-export async function ask(ids, country, one = request) {
-  const all = {};
-  for (let i = 0; i < ids.length;) {
-    const part = ids.slice(i, i + most);
-    try { Object.assign(all, await one(part, country)); i += part.length; }
-    catch (e) { if (part.length < 30 || !e.message.startsWith('HTTP 5')) throw e; most = Math.ceil(part.length / 2); }
-  }
-  return all;
-}
+const parts = inParts(150);
+export const ask = (ids, country, one = request) => parts(ids, (part) => one(part, country));
 export const pricesIn = async (country, ids, fetch = ask) => ids.length ? read(await fetch(ids, country)) : {};
 
 // us: the US prices just read. Returns, for each region, { at, c: currency, p: { appId: [price, usual price], or 0 when Steam does not sell the game there } },

@@ -1,16 +1,16 @@
 // CheapShark leaves out a few of the games Steam sells best, or does not know their number at Steam: Battlefield 6, PEAK. They are looked up once a week, so that the search finds them there too.
 // Kept as { at, games: { appId: [name, number of reviews, % positive, picture, [CheapShark's numbers for this name]] } }.
-import { get } from './lib.mjs';
+import { decode, get } from './lib.mjs';
 import { elsewhere, relatives } from '../public/offers.js';
 import { questions } from './names.mjs';
 import { bySteam, byTitle } from './sources/cheapshark.mjs';
 import { details } from './sources/steam.mjs';
-const AGAIN = 7 * 24 * 3600 * 1000, NAMES = { amp: '&', quot: '"', '#39': "'", lt: '<', gt: '>' };
+const AGAIN = 7 * 24 * 3600 * 1000;
 
 // The rows of a page of Steam's own search: [{ id, title, reviews, rating }], paid games only.
 export const read = (html) => html.split('<a href=').slice(1).flatMap((row) => {
   const [, id] = row.match(/data-ds-appid="(\d+)"/) ?? [], [, title] = row.match(/<span class="title">([^<]+)/) ?? [], [, rating, count] = row.match(/(\d+)% of the ([\d,]+) user reviews/) ?? [];
-  return id && title && title !== 'EA Play' && /data-price-final="[1-9]/.test(row) ? [{ id: Number(id), title: title.replace(/&(\w+|#\d+);/g, (all, n) => NAMES[n] ?? all).trim(), reviews: Number((count ?? '0').replaceAll(',', '')), rating: Number(rating) || null }] : [];
+  return id && title && title !== 'EA Play' && /data-price-final="[1-9]/.test(row) ? [{ id: Number(id), title: decode(title).trim(), reviews: Number((count ?? '0').replaceAll(',', '')), rating: Number(rating) || null }] : [];
 });
 const page = (start) => get(`https://store.steampowered.com/search/results/?query=&start=${start}&count=100&category1=998&filter=globaltopsellers&infinite=1&cc=us&l=english`, [5000]).then((x) => read(x.results_html));
 export async function bestSellers(saved = {}, { now = Date.now(), most = 600, pause = 1200, ask = page, find = bySteam, search = byTitle, about = details } = {}) {
