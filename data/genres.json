@@ -664,6 +664,13 @@
   "genres": [],
   "at": 1798139522116
  },
+ "robocop rogue city": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798255164723
+ },
  "sam and max beyond time and space": {
   "genres": [
    "adventure",
@@ -970,6 +977,21 @@
    "simulation"
   ],
   "at": 1798139498289
+ },
+ "wrc 9 fia world rally championship": {
+  "genres": [
+   "racing",
+   "simulation",
+   "sports"
+  ],
+  "at": 1798255164723
+ },
+ "wrc generations": {
+  "genres": [
+   "racing",
+   "simulation"
+  ],
+  "at": 1798255164723
  },
  "x4 community of planets collectors edition": {
   "genres": [
