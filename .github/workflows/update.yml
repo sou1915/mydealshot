@@ -22,7 +22,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
+      # The last state of the branch, not the one that started this run: an update that waited for another one goes on from its data.
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm test
