@@ -1,4 +1,4 @@
-// Since when each page shows what it shows: the sitemap gives this date, and Bing hears of the new ones (src/bing.mjs).
+// Since when each page shows what it shows: the sitemap gives this date, and Bing hears of the pages with a new one (src/bing.mjs).
 import { createHash } from 'node:crypto';
 const DAY = 24 * 3600 * 1000;
 export const toSecond = (iso) => `${iso.slice(0, 19)}Z`;

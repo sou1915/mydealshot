@@ -59,7 +59,7 @@ Une page de moins de 4 jeux reste en ligne, mais sort du plan du site et demande
 `404.html` est la page que GitHub affiche pour une adresse qui n'existe pas.
 
 `src/dates.mjs` retient depuis quand chaque page montre les mêmes jeux et les mêmes prix (`data/page-dates.json`). Le plan du site donne cette date, et non celle de la mise à jour : Google et Bing s'en servent pour savoir quelles pages relire. Une page change de date au plus une fois par jour.
-Après chaque mise en ligne, `src/bing.mjs` envoie à Bing les adresses des pages qui viennent de changer ([IndexNow](https://www.indexnow.org)), sans compte. Bing les transmet aux autres moteurs qui participent, comme Yandex ; Google n'en fait pas partie.
+À chaque mise à jour, `src/bing.mjs` envoie à Bing les adresses des pages en ligne qui ont changé ([IndexNow](https://www.indexnow.org)), sans compte. `data/bing.json` retient jusqu'à quelle date Bing est au courant : ce qu'il refuse est renvoyé à la mise à jour suivante. Bing transmet ces adresses aux autres moteurs qui participent, comme Yandex ; Google n'en fait pas partie.
 La clé n'est pas un secret : c'est le nom et le contenu d'un fichier de `public/`, qui prouve que le message vient du site. Pour en changer, renommer ce fichier, mettre la nouvelle clé dedans et dans `src/bing.mjs`.
 
 `public/google03cc51a739028369.html` prouve à Google Search Console que le site est à nous : ne pas le supprimer.

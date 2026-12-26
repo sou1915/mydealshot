@@ -15,7 +15,7 @@ import { editionsAbroad, onPage, priceList, pricesOf, readPages } from '../src/e
 import { everyStore } from '../src/sources/cheapshark.mjs';
 import { renderPages, shownOn, SITE } from '../src/pages.mjs';
 import { datesOf, toSecond } from '../src/dates.mjs';
-import { changedAt, KEY, tellBing } from '../src/bing.mjs';
+import { KEY, tellBing } from '../src/bing.mjs';
 import { TOPICS } from '../public/topics.js';
 import { askMany, addRegions, ask as askSteam } from '../src/regions.mjs';
 import { PRICE_REGIONS } from '../public/regions.js';
@@ -419,14 +419,17 @@ test('page dates: a new one when games or prices change, at most once a day', ()
   assert.notDeepEqual(first['/en/game/a-b/'], seen([], prices({ us, eur }, 7))['/en/game/a-b/']); assert.notDeepEqual(first['/en/game/a-b/'], seen([], prices({ us, eur: ['EUR', 700, 900] }))['/en/game/a-b/']);
   const files = renderPages({ generatedAt: new Date(now).toISOString(), games: [1, 2, 3, 4].map((n) => game(n)) }, '<meta>', now, { ...prices({ us }), dates: { '/en/game/a-b/': ['x', at(-50)] } }), map = files.get('sitemap.xml');
   assert.ok(map.includes(`/fr/jeu/a-b/</loc><lastmod>${at(-50)}<`)); assert.ok(map.includes(`${SITE}/</loc><lastmod>${at(0)}<`));
-  assert.equal(changedAt(map, at(-50)).length, Object.keys(NAMES).length); assert.ok(changedAt(map, at(0)).includes(`${SITE}/`)); assert.deepEqual(changedAt(map, at(1)), []);
 });
-test('Bing: hears of the changed pages, with the key that the site shows', async () => {
+test('Bing: hears of the changed pages, and again of what it did not take', async () => {
   assert.equal(readFileSync(new URL(`../public/${KEY}.txt`, import.meta.url), 'utf8'), KEY); assert.match(KEY, /^[0-9a-f]{32}$/);
-  const sent = [], answer = (status) => async (url, o) => { sent.push([url, o.method, JSON.parse(o.body)]); return new Response('no', { status }); };
-  assert.match(await tellBing([`${SITE}/`, `${SITE}/fr/`], answer(202)), /^2 changed pages sent, HTTP 202/);
-  assert.deepEqual(sent, [['https://www.bing.com/indexnow', 'POST', { host: 'mydealshot.net', key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: [`${SITE}/`, `${SITE}/fr/`] }]]);
-  await tellBing([], answer(200)); assert.equal(sent.length, 1); await assert.rejects(tellBing([`${SITE}/`], answer(403)), /1 changed pages: HTTP 403 no/); // nothing to say: no message
+  const row = (path, at) => `<url><loc>${SITE}${path}</loc><lastmod>${at}</lastmod></url>`, old = '2026-01-01T00:00:00Z', late = '2026-01-02T09:00:00Z', later = '2026-01-02T10:00:00Z', sent = [];
+  const bing = (status) => async (url, o) => { if (url === `${SITE}/sitemap.xml`) return new Response(row('/', late) + row('/fr/', later) + row('/en/', old)); sent.push([url, o.method, JSON.parse(o.body)]); return new Response('wait', { status }); };
+  await assert.rejects(tellBing(old, bing(403)), /2 changed pages: HTTP 403 wait/);
+  assert.deepEqual(await tellBing(old, bing(200)), { told: later, said: '2 changed pages sent, HTTP 200' });
+  assert.deepEqual(sent[1], ['https://www.bing.com/indexnow', 'POST', { host: 'mydealshot.net', key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: [`${SITE}/`, `${SITE}/fr/`] }]);
+  assert.deepEqual(await tellBing(later, bing(200)), { told: later, said: 'no page has changed' }); assert.equal(sent.length, 2);
+  await tellBing(undefined, bing(202)); assert.equal(sent[2][2].urlList.length, 3); // the first time, every page
+  await assert.rejects(tellBing(old, async () => new Response('', { status: 503 })), /sitemap answers HTTP 503/);
 });
 test('game list: every address is unique and safe', () => {
   const list = JSON.parse(readFileSync(new URL('../data/game-list.json', import.meta.url), 'utf8'));

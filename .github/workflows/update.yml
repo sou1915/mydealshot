@@ -29,6 +29,10 @@ jobs:
         with: { node-version: 22 }
       - run: npm test
       - run: npm run update
+      # For the pages that the last update put online. Whatever Bing answers, the site is fine.
+      - name: Tell Bing which pages have changed
+        continue-on-error: true
+        run: node src/bing.mjs
       - name: Save the new deals
         run: |
           git config user.name "github-actions[bot]"
@@ -59,11 +63,6 @@ jobs:
       - id: retry
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
-      # Only once the pages are online. Whatever Bing answers, the site is fine.
-      - name: Tell Bing which pages have changed
-        if: steps.pages.outputs.enabled == 'true'
-        continue-on-error: true
-        run: node src/bing.mjs
       - id: done
         if: always()
         run: echo "at=$(date +%s)" >> "$GITHUB_OUTPUT"
