@@ -6,6 +6,7 @@ import { bestSellers } from './bestsellers.mjs';
 import { addNames } from './names.mjs';
 import { editionsAbroad, priceList, readPages } from './editions.mjs';
 import { addRegions, askMany, pricesIn } from './regions.mjs';
+import { PRICE_REGIONS } from '../public/regions.js';
 import { linkGames, updateGames } from './games.mjs';
 import { updateRates } from './rates.mjs';
 import * as cheapshark from './sources/cheapshark.mjs';
@@ -52,13 +53,21 @@ const abroad = [...new Set([...shown, ...here.flatMap(([, p]) => p.sold.map(([id
 const r = await addRegions(us, await saved('data/steam-prices')); // without the US prices, the site shows converted ones
 await editionsAbroad(abroad, r.regions, (e) => r.failed.push(e.message));
 console.log(`Steam prices of ${Object.keys(us).length} games and ${abroad.length} editions in ${Object.keys(r.regions).length} regions, ${Object.keys(editions).length} names in the US (${read} pages read)${r.failed.length ? `, no answer for ${r.failed.join(' ')}` : ''}`);
-await writeFile(at('data/steam-prices'), table({ us: Object.fromEntries(Object.entries(us).map(([id, p]) => [id, p.slice(1)])), ...r.regions }));
+const inUS = (list) => Object.fromEntries(Object.entries(list).map(([id, p]) => [id, p.slice(1)]));
+await writeFile(at('data/steam-prices'), table({ us: inUS(us), ...r.regions }));
 const w = await updateGames(list, await saved('data/game-prices'), Object.keys(us).length ? r.fresh : {}, { shops, names, editions });
 console.log(`${Object.values(w.games).filter((x) => x.steam.us || x.offers?.length).length} of ${list.length} game pages have prices`, w.errors.join('; '));
 await writeFile(at('data/game-prices'), table(w.games));
 const { error, ...rates } = await updateRates(await saved('data/rates'));
 console.log(rates.date ? `exchange rates of ${rates.date}, ${Object.keys(rates.usd).length} currencies` : 'no exchange rates', error ?? '');
 await writeFile(at('data/rates'), JSON.stringify(rates, null, 1));
+// For the search, the same in each country for the other popular games, a third of the countries at a time. Asked last: when Steam refuses, nothing changes for the deals.
+const last = await saved('data/steam-more'), far = Object.fromEntries(Object.entries(more ?? {}).filter(([id]) => pages[id] && !us[id])), theirs = Object.values(editions).flat().filter(([id]) => typeof id === 'string' && !abroad.includes(id));
+const due = Object.keys(PRICE_REGIONS).filter((r) => r !== 'us').sort((a, b) => (last[a]?.at ?? 0) - (last[b]?.at ?? 0)).slice(0, 14);
+const wide = await addRegions({ ...far, ...Object.fromEntries(theirs.map(([id, ...p]) => [id, ['USD', ...p]])) }, last, { due });
+await editionsAbroad(theirs.map(([id]) => id), Object.fromEntries(due.filter((r) => wide.fresh[r]).map((r) => [r, wide.regions[r]])), (e) => wide.failed.push(e.message));
+await writeFile(at('data/steam-more'), table({ us: inUS(far), ...wide.regions }));
+console.log(`for the search, ${Object.keys(far).length} more games and ${theirs.length} editions in ${Object.keys(wide.regions).length} regions, ${due.length} of them read${wide.failed.length ? `, no answer for ${wide.failed.join(' ')}` : ''}`);
 
 // raw: kept for the next update, in case a source does not answer.
 const tmp = new URL(at('public/data/deals').href + '.tmp');

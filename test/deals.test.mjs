@@ -160,6 +160,7 @@ test('editions: Steam sells some that CheapShark leaves out', () => {
   const [best, steam, ...rest] = at('Game: Digital Deluxe Edition (PC)', { 3: [12, 60], 15: [20, 60] }, [1000, 4000]); assert.equal(rest.length, 1); // the usual price tells which one it is
   assert.deepEqual([best.store, steam], ['Green Man Gaming', { store: 'Steam', price: 15, oldPrice: 60, discount: 75, url: 'https://store.steampowered.com/sub/5/', appId: 'sub/5' }]);
   assert.deepEqual(at('Game', { 1: [2, 4], 3: [9, 40] }).map((o) => o.appId), [undefined, 8]); // CheapShark took another product for the game
+  assert.deepEqual([['Game', 1000], ['Game', 900], ['Game Gold', 1000]].map(([title, price]) => offersOf(shop(title, { 1: [10, 40], 3: [12, 40] }, 77), [1000, 4000], [['sub/9', price, 4000]])[0].appId), [77, 'sub/9', 'sub/9']); // at the same price, the page of the game
   assert.deepEqual(show(at('Game (2005)', { 23: [4.06, 19.99], 1: [4.99, 19.99], 15: [19.19, 19.99], 3: [39.99, 40] })), ['GameBillet 4.06/19.99 79%', 'Steam 4.99/19.99 75%', 'Fanatical 19.19/19.99 4%']); // an older game of the same name, and one store that mistakes it for the new one
   assert.equal(at('Game Deluxe', { 3: [30, 100] }).length, 1); assert.deepEqual(soldAs({}, 'Constructor'), []);
   const g = (title, ...offers) => ({ ids: [title], title, reviews: 0, rating: null, genres: [], checked: true, image: null, offers: offers.map(([store, appId]) => ({ store, price: 5, oldPrice: 40, discount: 87, url: 'https://x.test', appId })) });
@@ -192,7 +193,7 @@ test('editions: what Steam answers, in the US and in each region', async () => {
   assert.deepEqual(await onPage(7, steam(page, dlc)), { sold: [[1, "A & B - Don't"], [2, 'A']], dlc: [[21, 'Plague Tale Coats'], [22, 'A Plague Tale - Season Pass']] }); // "Season Pass" alone could be anyone's
   assert.deepEqual(await onPage(8, steam({ 8: { success: false } }, { status: 2 })), { sold: [], dlc: [] }); await assert.rejects(onPage(9, steam(null, dlc))); await assert.rejects(onPage(7, steam(page, null)));
   const sizes = [], sold = await pricesOf(Array.from({ length: 250 }, (_, i) => i), 'FR', async (url) => { sizes.push(url.match(/packageids=([^&]*)/)[1].split(',').length); if (sizes.length === 1) throw new Error('HTTP 500 from steam'); return sizes.length > 2 ? [] : [{ packageid: 1, final_price_cents: 599, orig_price_cents: 5999 }, { packageid: 2, final_price_cents: 700, orig_price_cents: null }, { packageid: 3, final_price_cents: 0 }]; });
-  assert.deepEqual([sizes, sold], [[100, 50, 50, 50, 50, 50], { 1: [599, 5999], 2: [700, 700] }]); // too heavy: cut in two
+  assert.deepEqual([sizes, sold], [[150, 75, 75, 75, 25], { 1: [599, 5999], 2: [700, 700] }]); // too heavy: cut in two
   const regions = { eur: { p: { 7: [1, 2] } }, jpy: { p: {} } }, errors = [];
   await editionsAbroad(['sub/12', 'sub/42'], regions, (e) => errors.push(e.message), async (ids, country) => { assert.deepEqual(ids, ['12', '42']); return country === 'JP' ? {} : { 12: [500, 1000] }; });
   assert.deepEqual([regions.eur.p, regions.jpy.p, errors.length], [{ 7: [1, 2], 'sub/12': [500, 1000], 'sub/42': 0 }, {}, 1]); // 0: not sold there
@@ -301,11 +302,13 @@ test('regions: a refused one keeps recent prices, a game not sold there is known
   const r = await addRegions(us, previous, { now, fetch });
   assert.deepEqual(r.regions.mena.p, { 1: [206, 829], 2: [300, 300] }); assert.deepEqual(r.regions.eur.p, { 1: [1999, 2499], 2: 0 });
   assert.deepEqual(r.regions.jpy.p, { 1: [70000, 280000] }); assert.equal(r.regions.uah, undefined); // an old price is only kept while the discount is the same
+  const last = { eur: { at: now - 1000, c: 'EUR', p: { 1: [1999, 2499], 2: 0, 'sub/5': [400, 800] } } }, asked = [], turn = await addRegions({ ...us, 'sub/5': ['USD', 500, 1000] }, last, { now, due: ['mena'], fetch: async (ids, c) => { asked.push([c, ...ids]); return fetch(ids, c); } });
+  assert.deepEqual([asked, turn.failed, Object.keys(turn.fresh), turn.regions.eur], [[['MA', '1', '2']], [], ['us', 'mena'], { ...last.eur, p: { 2: 0, 'sub/5': [400, 800] } }]); // a third of the countries at a time
   assert.ok(r.failed.includes('jpy')); assert.ok(!('us' in r.regions)); assert.deepEqual(Object.keys(r.fresh).sort(), ['eur', 'mena', 'us']);
 });
 test('regions: a list too heavy for Steam is cut, a refusal is not repeated', async () => {
   const sizes = [], one = async (ids) => { sizes.push(ids.length); if (ids.length > 100) throw new Error('HTTP 500 from steam'); return Object.fromEntries(ids.map((id) => [id, 1])); };
-  assert.equal(Object.keys(await askSteam(Array.from({ length: 160 }, (_, i) => i), 'US', one)).length, 160); assert.deepEqual(sizes, [150, 75, 75, 10]);
+  assert.equal(Object.keys(await askSteam(Array.from({ length: 190 }, (_, i) => i), 'US', one)).length, 190); assert.deepEqual(sizes, [180, 90, 90, 10]);
   await assert.rejects(askSteam([1, 2], 'US', async () => { throw new Error('HTTP 429 from steam'); }));
   let open = 0, most = 0; const asked = [], many = async (ids) => { most = Math.max(most, ++open); await null; open--; asked.push(...ids); if (ids.includes(1000)) throw new Error('HTTP 429 from steam'); return Object.fromEntries(ids.map((id) => [id, 1])); }, numbers = Array.from({ length: 1000 }, (_, i) => i);
   assert.equal(Object.keys(await askMany(numbers, 'US', many)).length, 1000); assert.equal(most, 4); assert.deepEqual(asked.sort((a, b) => a - b), numbers);

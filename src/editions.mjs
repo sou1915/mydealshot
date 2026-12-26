@@ -18,7 +18,7 @@ export async function onPage(app, ask = get) {
 const pagesFor = async (words) => (await get(`${STORE}/api/storesearch/?term=${encodeURIComponent(words)}&l=english&cc=US`)).items.filter((i) => i.type === 'app');
 const names = (list) => list.flatMap((p) => [...p.sold, ...p.dlc ?? []].map(([, name]) => sameGame(name)));
 // { number: [price, usual price] } in hundredths of the country's money, for the editions that Steam sells there.
-const parts = inParts(100);
+const parts = inParts(150);
 export const pricesOf = (ids, country, ask = (url) => get(url, [3000])) => parts(ids, async (part) => Object.fromEntries((await ask(`${STORE}/actions/ajaxresolvepackages?packageids=${part.join(',')}&cc=${country}&l=english`))
   .filter((p) => p.final_price_cents > 0).map((p) => [p.packageid, [p.final_price_cents, Math.max(p.orig_price_cents ?? 0, p.final_price_cents)]])));
 

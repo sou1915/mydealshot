@@ -54,7 +54,8 @@ export function offersOf({ info, deals }, app, sold = []) {
   const against = (n) => Math.max(0, ...others.map((o) => cents(o.usual)).filter((x) => !near(x, n)).map(like));
   const fits = (n) => (seen && near(cents(seen.usual), n)) || like(n) > against(n) || (!seen && like(n) > 0 && like(n) === against(n));
   const same = sold.filter(([, , usual]) => fits(usual)).sort((a, b) => a[1] - b[1])[0];
-  if (same || right) found.set('Steam', same ? atSteam(...same) : atSteam(info.steamAppID, ...app));
+  const page = right && same?.[1] === app[0] && !PARTS.test(info.title); // at the same price, the page of the game rather than the one of a package
+  if (same || right) found.set('Steam', same && !page ? atSteam(...same) : atSteam(info.steamAppID, ...app));
   if (!found.size) return [];
   // The game's usual price is Steam's when it was read there, else the one most stores give, else the lowest: a discount is never made bigger than it is.
   const steam = found.get('Steam'), all = [...found.values()], end = steam ? cents(steam.usual) % 100 : 0, bundle = steam && !steam.appId && end > 90 && end < 99; // 49.98 is two games at 24.99

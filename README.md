@@ -43,6 +43,7 @@ Un test signale tout texte oublié.
 ## Prix par pays
 
 `src/regions.mjs` demande à Steam, à chaque mise à jour, le prix de chaque jeu, et de ses éditions, dans ses 41 zones de prix hors États-Unis (`data/steam-prices.json`).
+Pour la recherche, il fait de même avec les autres jeux des mille meilleures ventes et leurs éditions, un tiers des zones à la fois (`data/steam-more.json`).
 Le site montre celui du pays du visiteur, trouvé par le fuseau horaire ou choisi dans le menu. Rien n'est envoyé.
 Les pays et leurs zones sont dans `public/regions.js`. CheapShark ne donne que le prix américain des autres magasins : le site le convertit au taux du jour et l'indique par « ≈ ».
 
@@ -79,7 +80,7 @@ Seule la page principale a le droit de le faire (`connect-src` dans `public/inde
 - Seuls les magasins de la liste `STORES` (`public/offers.js`) sont affichés. Pour en ajouter un, mettre son numéro CheapShark, et corriger le nombre de magasins dans les textes (`tagline`, `notFound`).
 - Les résultats sont rangés ainsi : le nom exact, les noms qui ont le plus de mots cherchés, les jeux avant leurs extensions et packs, puis les plus connus. Les éditions d'un jeu restent à côté de lui.
 - `SHORT` et `WHOLE` traduisent les abréviations des joueurs (gta, rdr2, re4, bf6, l4d2...). Le site essaie aussi 5 et V, puis moins de mots.
-- Le prix Steam du pays du visiteur est connu pour les promos, pour les jeux qui ont leur page et pour ceux de `data/popular.json`. Les éditions de tous ces jeux aussi. Pour les autres jeux et pour les DLC, c'est le prix américain converti, et le site le dit.
+- Le prix Steam du pays du visiteur est connu pour les promos, pour les jeux qui ont leur page, pour ceux de `data/popular.json` et pour les mille meilleures ventes de Steam. Les éditions de tous ces jeux aussi. Pour les autres jeux et pour les DLC, c'est le prix américain converti, et le site le dit.
 - Si CheapShark ne répond pas en 15 secondes, les promos déjà connues restent affichées avec un bouton pour réessayer.
 
 ## Logo et couleurs
