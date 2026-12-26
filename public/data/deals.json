@@ -1,25 +1,25 @@
 {
- "generatedAt": "2026-12-25T23:35:34.253Z",
+ "generatedAt": "2026-12-26T00:11:44.611Z",
  "sources": [
   {
    "name": "cheapshark",
    "ok": true,
-   "updatedAt": "2026-12-25T23:35:34.253Z"
+   "updatedAt": "2026-12-26T00:11:44.611Z"
   },
   {
    "name": "epic",
    "ok": true,
-   "updatedAt": "2026-12-25T23:35:34.253Z"
+   "updatedAt": "2026-12-26T00:11:44.611Z"
   },
   {
    "name": "gamerpower",
    "ok": true,
-   "updatedAt": "2026-12-25T23:35:34.253Z"
+   "updatedAt": "2026-12-26T00:11:44.611Z"
   },
   {
    "name": "steam",
    "ok": true,
-   "updatedAt": "2026-12-25T23:35:34.253Z"
+   "updatedAt": "2026-12-26T00:11:44.611Z"
   }
  ],
  "deals": [
@@ -245,23 +245,6 @@
    "genres": []
   },
   {
-   "id": "gamerpower:3432",
-   "source": "gamerpower",
-   "title": "Saga of the Moon Priestess",
-   "store": "itch.io",
-   "category": "Gaming",
-   "price": 0,
-   "oldPrice": 5.99,
-   "currency": "USD",
-   "discount": 100,
-   "url": "https://www.gamerpower.com/open/saga-of-the-moon-priestess-itch-io-giveaway",
-   "image": "https://www.gamerpower.com/offers/1/694d5a27e244c.jpg",
-   "endsAt": "2026-12-25T23:59:00.000Z",
-   "rating": null,
-   "reviews": 0,
-   "genres": []
-  },
-  {
    "id": "gamerpower:3676",
    "source": "gamerpower",
    "title": "Dire Echo",
@@ -410,23 +393,6 @@
    "url": "https://www.gamerpower.com/open/nightbell-itch-io-giveaway",
    "image": "https://www.gamerpower.com/offers/1/6a456f543d3c9.jpg",
    "endsAt": "2026-12-31T23:59:00.000Z",
-   "rating": null,
-   "reviews": 0,
-   "genres": []
-  },
-  {
-   "id": "gamerpower:3765",
-   "source": "gamerpower",
-   "title": "Poubelle City",
-   "store": "itch.io",
-   "category": "Gaming",
-   "price": 0,
-   "oldPrice": 3.99,
-   "currency": "USD",
-   "discount": 100,
-   "url": "https://www.gamerpower.com/open/poubelle-city-itch-io-giveaway",
-   "image": "https://www.gamerpower.com/offers/1/6a9990ba771d1.jpg",
-   "endsAt": "2026-12-25T23:59:00.000Z",
    "rating": null,
    "reviews": 0,
    "genres": []
@@ -4400,7 +4366,8 @@
    "genres": [
     "action",
     "adventure"
-   ]
+   ],
+   "page": "portal-2"
   },
   {
    "id": "cheapshark:rPSCN3%2FJpoZ0SjQ%2FgDXvmCifMHiePHA9JjbUPcGPS3w%3D",
@@ -4598,12 +4565,13 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 898811,
+   "reviews": 898832,
    "appId": 1174180,
    "genres": [
     "action",
     "adventure"
-   ]
+   ],
+   "page": "red-dead-redemption-2"
   },
   {
    "id": "cheapshark:o8vfakRP1Fk4UFNZPw3f7xCLtxfF5HJB%2BkifJVmV%2Bwo%3D",
@@ -4646,7 +4614,8 @@
     "action",
     "indie",
     "rpg"
-   ]
+   ],
+   "page": "hades"
   },
   {
    "id": "cheapshark:CRLYBSFKPasrXgQCCWvvqDMR2eln7gehZ%2FP4XgUG5%2Bg%3D",
@@ -5027,11 +4996,12 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
    "endsAt": "2027-01-04T18:00:00.000Z",
    "rating": null,
-   "reviews": 930105,
+   "reviews": 930120,
    "appId": 1091500,
    "genres": [
     "rpg"
-   ]
+   ],
+   "page": "cyberpunk-2077"
   },
   {
    "id": "cheapshark:h0wja8EYZOGLMu279I5U6c1BTEN2SWQcbrrngNF%2BABc%3D",
