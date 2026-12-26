@@ -25,15 +25,15 @@ async function lookup(title, appId) {
   const id = pick(title, (await get(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(baseTitle(title))}&l=english&cc=US`)).items ?? []);
   return id ? genresOf(id) : [];
 }
-export async function addGenres(deals, cache, { now = Date.now(), limit = 60, find = lookup } = {}) {
-  const games = new Map();
-  for (const d of deals) if (d.price > 0) { const k = plain(d.title); games.set(k, { title: d.title, appId: games.get(k)?.appId ?? d.appId }); }
-  const todo = [...games].filter(([k]) => !cache[k] || (!cache[k].genres.length && now - cache[k].at > RETRY_MS)).slice(0, limit);
+export async function addGenres(games, cache, { now = Date.now(), limit = 60, find = lookup } = {}) {
+  const paid = games.filter((g) => g.offers.some((o) => o.price > 0)), names = new Map(paid.map((g) => [plain(g.title), g]));
+  const had = (k) => Object.hasOwn(cache, k) ? cache[k] : null; // a game is called "Constructor"
+  const todo = [...names].filter(([k]) => !had(k) || (!had(k).genres.length && now - had(k).at > RETRY_MS)).slice(0, limit);
   for (let i = 0; i < todo.length; i += 6) {
     await Promise.all(todo.slice(i, i + 6).map(async ([k, g]) => {
-      try { cache[k] = { genres: await find(g.title, g.appId), at: now }; } catch { /* Steam did not answer: try again next time */ }
+      try { cache[k] = { genres: await find(g.title, g.app), at: now }; } catch { /* Steam did not answer: try again next time */ }
     }));
   }
-  for (const d of deals) { d.genres = cache[plain(d.title)]?.genres ?? []; if (d.store !== 'Steam') delete d.appId; }
-  return { asked: todo.length, known: [...games.keys()].filter((k) => cache[k]?.genres.length).length, games: games.size };
+  for (const g of games) g.genres = had(plain(g.title))?.genres ?? [];
+  return { asked: todo.length, known: paid.filter((g) => g.genres.length).length, games: paid.length };
 }

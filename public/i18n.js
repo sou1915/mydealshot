@@ -12,8 +12,11 @@ export function detect(timeZone = '', preferred = []) {
   const country = countryOf(timeZone), langs = Object.keys(COUNTRY_LANGS).find((k) => COUNTRY_LANGS[k].split(' ').includes(country))?.split(' ');
   return langs ? wanted.find((l) => langs.includes(l)) ?? langs[0] : wanted[0] ?? 'en';
 }
-export const dateLocale = (lang, timeZone = '') => ({ fr: 'fr-FR', en: 'en-GB', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', tr: 'tr-TR', id: 'id-ID',
+const dateLocale = (lang, timeZone = '') => ({ fr: 'fr-FR', en: 'en-GB', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', tr: 'tr-TR', id: 'id-ID',
   ar: /Casablanca|El_Aaiun/.test(timeZone) ? 'ar-MA-u-nu-latn' : 'ar-EG-u-nu-latn' })[lang]; // Morocco has its own month names
+// options: those of toLocaleString. The first day of a month has its own form in French and in Portuguese.
+const FIRST = { fr: [/^1 (?=\p{L})/u, '1er '], pt: [/^1 (?=de )/, '1º '] };
+export function formatDate(lang, date, options, timeZone) { const text = new Date(date).toLocaleString(dateLocale(lang, timeZone), options); return FIRST[lang] ? text.replace(...FIRST[lang]) : text; }
 const moneyLocale = (lang) => ({ fr: 'fr-FR', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', tr: 'tr-TR', id: 'id-ID' })[lang] ?? 'en-US';
 export const formatMoney = (lang, n, currency, digits = 2) => n === 0 ? TEXT[lang].free
   : new Intl.NumberFormat(moneyLocale(lang), { style: 'currency', currency, // "$" alone always means US dollars
@@ -25,6 +28,7 @@ const arGames = (n) => n === 1 ? 'لعبة واحدة' : n === 2 ? 'لعبتان
 
 export const TEXT = {
   fr: {
+    cheapest: 'Le moins cher', sure: 'Prix de votre pays', why: 'Pourquoi Steam ? C’est son vrai prix dans votre pays. Les prix « ≈ » sont américains et hors taxes : chez vous, ils peuvent être plus élevés.', only: (n) => `Aucun prix trouvé dans les ${n} autres magasins.`, moreResults: 'Voir plus de résultats', menu: 'Menu', also: 'Voir aussi', find: 'Chercher',
     go: 'Voir l’offre', results: 'Résultats', searching: 'Recherche dans les magasins…', searchFailed: 'Les magasins ne répondent pas. Seules les promos déjà connues sont affichées.', retry: 'Réessayer', notFound: 'Rien à ce nom dans les 13 magasins. Vérifiez l’orthographe, ou essayez le nom en anglais.', steamHint: 'Pour certains jeux, le prix Steam de votre pays n’est pas connu ici. Ouvrez Steam pour le voir : il est parfois plus bas.', privacy: 'Les mots que vous cherchez sont envoyés à CheapShark, qui donne les prix des magasins.',
     byCountry: 'Prix par pays', steamFor: 'Prix Steam pour', usPrice: (m) => m ? `Prix aux États-Unis : ${m}` : 'Prix aux États-Unis', usOthers: 'Autres magasins : prix aux États-Unis', where: (c) => `Prix Steam pour : ${c}. Autres magasins : prix aux États-Unis.`, usOnly: 'Prix aux États-Unis, en dollars.',
     usConverted: '≈ : prix aux États-Unis converti, hors taxes. Le magasin peut afficher un autre prix dans votre pays.', rate: (eq, d) => `${eq} au taux du ${d}`,
@@ -45,6 +49,7 @@ export const TEXT = {
     sources: 'Données :', independent: 'MyDealShot n’est affilié à aucun de ces sites.', visits: 'Visites comptées sans cookies, avec GoatCounter.',
   },
   ar: {
+    cheapest: 'الأرخص', sure: 'سعر بلدك', why: 'لماذا Steam؟ لأنه السعر الفعلي في بلدك. أما الأسعار المسبوقة بعلامة ≈ فهي أمريكية ودون ضرائب، وقد تكون أعلى في بلدك.', only: (n) => `لم نجد لها سعرًا في المتاجر الـ${n} الأخرى.`, moreResults: 'عرض المزيد من النتائج', menu: 'القائمة', also: 'شاهد أيضًا', find: 'بحث',
     go: 'شاهد العرض', results: 'النتائج', searching: 'جارٍ البحث في المتاجر…', searchFailed: 'المتاجر لا تستجيب. تظهر فقط العروض المعروفة لدينا.', retry: 'أعد المحاولة', notFound: 'لا توجد لعبة بهذا الاسم في المتاجر الـ13. تأكد من الكتابة أو جرّب الاسم بالإنجليزية.', steamHint: 'سعر Steam في بلدك غير معروف هنا لبعض الألعاب. افتح Steam لرؤيته، فقد يكون أقل.', privacy: 'الكلمات التي تبحث عنها تُرسل إلى CheapShark الذي يوفر أسعار المتاجر.',
     byCountry: 'السعر حسب البلد', steamFor: 'أسعار Steam في', usPrice: (m) => m ? `السعر في الولايات المتحدة: ${m}` : 'السعر في الولايات المتحدة', usOthers: 'المتاجر الأخرى: الأسعار في الولايات المتحدة', where: (c) => `أسعار Steam في ${c}. المتاجر الأخرى: الأسعار في الولايات المتحدة.`, usOnly: 'الأسعار في الولايات المتحدة، بالدولار.',
     usConverted: '≈ : السعر الأمريكي بعد التحويل، دون الضرائب. قد يعرض المتجر سعرًا آخر في بلدك.', rate: (eq, d) => `${eq} بسعر صرف ${d}`,
@@ -65,6 +70,7 @@ export const TEXT = {
     sources: 'مصادر البيانات:', independent: 'موقع MyDealShot غير تابع لأي من هذه المواقع.', visits: 'تُحسب الزيارات بدون ملفات تعريف الارتباط، عبر GoatCounter.',
   },
   en: {
+    cheapest: 'Cheapest', sure: 'Your country’s price', why: 'Why Steam? This is its real price in your country. Prices marked ≈ are US prices before tax: they may be higher where you are.', only: (n) => `No price found in the ${n} other stores.`, moreResults: 'Show more results', menu: 'Menu', also: 'See also', find: 'Search',
     go: 'See the offer', results: 'Results', searching: 'Searching the stores…', searchFailed: 'The stores are not answering. Only the deals already known are shown.', retry: 'Try again', notFound: 'Nothing by that name in the 13 stores. Check the spelling, or try the English name.', steamHint: 'For some games, the Steam price in your country is not known here. Open Steam to see it: it is sometimes lower.', privacy: 'The words you search for are sent to CheapShark, which provides the store prices.',
     byCountry: 'Price by country', steamFor: 'Steam prices for', usPrice: (m) => m ? `US price: ${m}` : 'US price', usOthers: 'Other stores: US prices', where: (c) => `Steam prices for ${c}. Other stores: US prices.`, usOnly: 'US prices, in dollars.',
     usConverted: '≈ : US price converted, before tax. The store may show another price in your country.', rate: (eq, d) => `${eq} at the rate of ${d}`,
@@ -85,6 +91,7 @@ export const TEXT = {
     sources: 'Data:', independent: 'MyDealShot is not affiliated with any of these sites.', visits: 'Visits are counted without cookies, using GoatCounter.',
   },
   es: {
+    cheapest: 'El más barato', sure: 'Precio de tu país', why: '¿Por qué Steam? Es su precio real en tu país. Los precios con ≈ son de EE. UU. y sin impuestos: en tu país pueden ser más altos.', only: (n) => `No encontramos precio en las otras ${n} tiendas.`, moreResults: 'Ver más resultados', menu: 'Menú', also: 'Ver también', find: 'Buscar',
     go: 'Ver la oferta', results: 'Resultados', searching: 'Buscando en las tiendas…', searchFailed: 'Las tiendas no responden. Solo se muestran las ofertas ya conocidas.', retry: 'Reintentar', notFound: 'No hay nada con ese nombre en las 13 tiendas. Revisa la ortografía o prueba con el nombre en inglés.', steamHint: 'En algunos juegos no conocemos aquí el precio de Steam en tu país. Abre Steam para verlo: a veces es más bajo.', privacy: 'Las palabras que buscas se envían a CheapShark, que proporciona los precios de las tiendas.',
     byCountry: 'Precio por país', steamFor: 'Precios de Steam para', usPrice: (m) => m ? `Precio en EE. UU.: ${m}` : 'Precio en EE. UU.', usOthers: 'Otras tiendas: precios en EE. UU.', where: (c) => `Precios de Steam para ${c}. Otras tiendas: precios en EE. UU.`, usOnly: 'Precios de EE. UU., en dólares.',
     usConverted: '≈ : precio de EE. UU. convertido, sin impuestos. La tienda puede mostrar otro precio en tu país.', rate: (eq, d) => `${eq} al cambio del ${d}`,
@@ -105,6 +112,7 @@ export const TEXT = {
     sources: 'Datos:', independent: 'MyDealShot no está afiliado a ninguno de estos sitios.', visits: 'Las visitas se cuentan sin cookies, con GoatCounter.',
   },
   pt: {
+    cheapest: 'Mais barato', sure: 'Preço do seu país', why: 'Por que a Steam? É o preço real no seu país. Os preços com ≈ são dos EUA e sem impostos: no seu país podem ser maiores.', only: (n) => `Nenhum preço encontrado nas outras ${n} lojas.`, moreResults: 'Ver mais resultados', menu: 'Menu', also: 'Veja também', find: 'Buscar',
     go: 'Ver a oferta', results: 'Resultados', searching: 'Buscando nas lojas…', searchFailed: 'As lojas não estão respondendo. Só aparecem as promoções já conhecidas.', retry: 'Tentar de novo', notFound: 'Nada com esse nome nas 13 lojas. Confira a grafia ou tente o nome em inglês.', steamHint: 'Para alguns jogos, não sabemos aqui o preço da Steam no seu país. Abra a Steam para ver: às vezes é menor.', privacy: 'As palavras que você busca são enviadas ao CheapShark, que fornece os preços das lojas.',
     byCountry: 'Preço por país', steamFor: 'Preços da Steam para', usPrice: (m) => m ? `Preço nos EUA: ${m}` : 'Preço nos EUA', usOthers: 'Outras lojas: preços nos EUA', where: (c) => `Preços da Steam para: ${c}. Outras lojas: preços nos EUA.`, usOnly: 'Preços nos EUA, em dólares.',
     usConverted: '≈ : preço dos EUA convertido, sem impostos. A loja pode mostrar outro preço no seu país.', rate: (eq, d) => `${eq} na cotação de ${d}`,
@@ -125,6 +133,7 @@ export const TEXT = {
     sources: 'Dados:', independent: 'O MyDealShot não é afiliado a nenhum destes sites.', visits: 'As visitas são contadas sem cookies, com o GoatCounter.',
   },
   de: {
+    cheapest: 'Am günstigsten', sure: 'Preis in deinem Land', why: 'Warum Steam? Das ist der echte Preis in deinem Land. Preise mit ≈ sind US-Preise ohne Steuern: Bei dir können sie höher sein.', only: (n) => `Kein Preis in den ${n} anderen Shops gefunden.`, moreResults: 'Mehr Ergebnisse anzeigen', menu: 'Menü', also: 'Siehe auch', find: 'Suchen',
     go: 'Zum Angebot', results: 'Ergebnisse', searching: 'Shops werden durchsucht…', searchFailed: 'Die Shops antworten nicht. Nur bereits bekannte Angebote werden angezeigt.', retry: 'Erneut versuchen', notFound: 'In den 13 Shops gibt es nichts mit diesem Namen. Prüfe die Schreibweise oder versuche den englischen Namen.', steamHint: 'Bei manchen Spielen ist der Steam-Preis in deinem Land hier nicht bekannt. Öffne Steam, um ihn zu sehen: Manchmal ist er niedriger.', privacy: 'Deine Suchwörter werden an CheapShark gesendet, das die Preise der Shops liefert.',
     byCountry: 'Preis je Land', steamFor: 'Steam-Preise für', usPrice: (m) => m ? `US-Preis: ${m}` : 'US-Preis', usOthers: 'Andere Shops: US-Preise', where: (c) => `Steam-Preise für: ${c}. Andere Shops: US-Preise.`, usOnly: 'US-Preise in Dollar.',
     usConverted: '≈ : umgerechneter US-Preis ohne Steuern. In deinem Land kann der Shop einen anderen Preis zeigen.', rate: (eq, d) => `${eq} zum Kurs vom ${d}`,
@@ -145,6 +154,7 @@ export const TEXT = {
     sources: 'Daten:', independent: 'MyDealShot ist mit keiner dieser Seiten verbunden.', visits: 'Besuche werden ohne Cookies gezählt, mit GoatCounter.',
   },
   tr: {
+    cheapest: 'En ucuz', sure: 'Ülkendeki fiyat', why: 'Neden Steam? Bu, ülkendeki gerçek fiyat. ≈ işaretli fiyatlar vergisiz ABD fiyatlarıdır: Ülkende daha yüksek olabilir.', only: (n) => `Diğer ${n} mağazada fiyat bulunamadı.`, moreResults: 'Daha fazla sonuç göster', menu: 'Menü', also: 'Ayrıca bak', find: 'Ara',
     go: 'Teklifi gör', results: 'Sonuçlar', searching: 'Mağazalarda aranıyor…', searchFailed: 'Mağazalar yanıt vermiyor. Yalnızca bilinen indirimler gösteriliyor.', retry: 'Tekrar dene', notFound: '13 mağazada bu adla bir şey yok. Yazımı kontrol et veya İngilizce adını dene.', steamHint: 'Bazı oyunların ülkendeki Steam fiyatı burada bilinmiyor. Görmek için Steam’i aç: Bazen daha düşüktür.', privacy: 'Aradığın kelimeler, mağaza fiyatlarını sağlayan CheapShark’a gönderilir.',
     byCountry: 'Ülkelere göre fiyat', steamFor: 'Steam fiyatları:', usPrice: (m) => m ? `ABD fiyatı: ${m}` : 'ABD fiyatı', usOthers: 'Diğer mağazalar: ABD fiyatları', where: (c) => `Steam fiyatları: ${c}. Diğer mağazalar: ABD fiyatları.`, usOnly: 'ABD fiyatları, dolar olarak.',
     usConverted: '≈ : çevrilmiş ABD fiyatı, vergi hariç. Mağaza, ülkende farklı bir fiyat gösterebilir.', rate: (eq, d) => `${eq} (${d} kuru)`,
@@ -165,6 +175,7 @@ export const TEXT = {
     sources: 'Veriler:', independent: 'MyDealShot’ın bu sitelerin hiçbiriyle bağlantısı yoktur.', visits: 'Ziyaretler GoatCounter ile çerez kullanılmadan sayılır.',
   },
   id: {
+    cheapest: 'Termurah', sure: 'Harga di negaramu', why: 'Kenapa Steam? Ini harga sebenarnya di negaramu. Harga bertanda ≈ adalah harga AS sebelum pajak: di negaramu bisa lebih tinggi.', only: (n) => `Harga tidak ditemukan di ${n} toko lainnya.`, moreResults: 'Lihat hasil lainnya', menu: 'Menu', also: 'Lihat juga', find: 'Cari',
     go: 'Lihat penawaran', results: 'Hasil', searching: 'Mencari di toko…', searchFailed: 'Toko tidak merespons. Hanya diskon yang sudah diketahui yang ditampilkan.', retry: 'Coba lagi', notFound: 'Tidak ada yang bernama itu di 13 toko. Periksa ejaannya, atau coba nama bahasa Inggrisnya.', steamHint: 'Untuk beberapa game, harga Steam di negaramu tidak diketahui di sini. Buka Steam untuk melihatnya: kadang lebih murah.', privacy: 'Kata yang kamu cari dikirim ke CheapShark, yang menyediakan harga toko.',
     byCountry: 'Harga per negara', steamFor: 'Harga Steam untuk', usPrice: (m) => m ? `Harga di AS: ${m}` : 'Harga di AS', usOthers: 'Toko lain: harga di AS', where: (c) => `Harga Steam untuk ${c}. Toko lain: harga di AS.`, usOnly: 'Harga di AS, dalam dolar.',
     usConverted: '≈ : harga di AS yang dikonversi, belum termasuk pajak. Toko bisa menampilkan harga lain di negaramu.', rate: (eq, d) => `${eq} dengan kurs ${d}`,

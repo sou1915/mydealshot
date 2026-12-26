@@ -1,12 +1,13 @@
-import { groupDeals } from './group.js?v=__V__';
-import { byName, searcher, tier, words, wordsOf } from './search.js?v=__V__';
+import { MIN_DISCOUNT, isDeal, merge, widest } from './offers.js?v=__V__';
+import { searcher, sorted, tier, wordsOf } from './search.js?v=__V__';
 import { TOPICS, gameTopic, pathOf } from './topics.js?v=__V__';
 import { validAds, withAds } from './ads.js?v=__V__';
-import { COUNTRIES, countryName, countryOf, loadPlace, localize, placeOf, worth } from './local.js?v=__V__';
-import { compare, el, link, ltr, money, priceTag, rateLine, usNote } from './card.js?v=__V__';
-import { NAMES, TEXT, detect, dateLocale, formatMoney, formatPercent } from './i18n.js?v=__V__';
+import { COUNTRIES, countryName, countryOf, loadPlace, localize, placeOf, seenFrom, worth } from './local.js?v=__V__';
+import { el, link, ltr, money, priceTag, rateLine, stores, usNote } from './card.js?v=__V__';
+import { NAMES, TEXT, detect, formatDate, formatMoney, formatPercent } from './i18n.js?v=__V__';
 const $ = (id) => document.getElementById(id), PAGE = 36, HOUR = 36e5, root = document.documentElement;
-let ads = [], deals = [], games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, failed = false, online = { key: '', state: 'short', deals: [] };
+// deals: the games as published; games: the same with the prices of the visitor's country; online: the answer to the search.
+let ads = [], deals = [], games = [], made = new Map(), shown = PAGE, chip = 'all', genre = '', stamp = null, ready = false, failed = false, online = { key: '', state: 'short', games: [] };
 
 // Private browsing can refuse storage; the choice then lasts for this visit only.
 const saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -21,7 +22,7 @@ let place = { ...placeOf(country), rates: {} };
 
 const percent = (n) => formatPercent(lang, n);
 const isolate = (s) => `\u2066${s}\u2069`;
-const day = (d, time) => new Date(d).toLocaleString(dateLocale(lang, zone), { day: 'numeric', month: 'long', ...(time && { hour: '2-digit', minute: '2-digit' }) });
+const day = (d, time) => formatDate(lang, d, { day: 'numeric', month: 'long', ...(time && { hour: '2-digit', minute: '2-digit' }) }, zone);
 
 function picture(url, eager) {
   const box = el('span', 'pic');
@@ -40,14 +41,20 @@ function ends(d) {
   return el('span', 'note', t.until(day(d.endsAt)));
 }
 const price = (d) => priceTag(lang, d, place);
-const rating = (d) => d.rating && d.reviews >= 50 ? t.positive(d.rating) : null;
+const rating = (d) => d.rating && d.reviews >= 50 ? el('span', 'note', t.positive(d.rating)) : null;
 
-function card(d, first) {
-  const main = link('', d, picture(d.image), el('h3', '', d.title), el('span', 'row', price(d), el('span', 'at', d.store)), rating(d) && el('span', 'note', rating(d)), ends(d), usNote(lang, t, d), first ? el('span', 'reset', t.go) : null);
-  const c = el('article', first ? 'card game' : 'card', d.discount ? ltr(el('span', 'tag', percent(d.discount))) : null, main);
-  const others = compare(lang, t, d); if (others) { others.open = Boolean(first); c.append(others); }
+// found: a search result, with every store's price in sight. The deals keep them behind a button.
+function card(d, found) {
+  const text = [el('h3', '', d.title), el('span', 'row', price(d), el('span', 'at', d.store))], notes = [rating(d), ends(d), usNote(lang, t, d)];
+  const main = link('', d, picture(d.image), ...(found ? [el('div', 'what', ...text), el('div', 'notes', ...notes)] : [...text, ...notes]));
+  const c = el('article', found ? 'card hit' : 'card', d.discount ? ltr(el('span', 'tag', percent(d.discount))) : null, main, stores(lang, t, d, found ? { brief: true } : { folded: true }));
   if (d.page) { const by = el('a', 'by', t.byCountry); by.href = pathOf(gameTopic(d.page), lang); c.append(by); }
   return c;
+}
+// A card that has not changed is kept as it is: its picture does not blink and its list stays open.
+function cards(list, found) {
+  made = new Map(list.map((d) => { const key = `${lang}${found}${d.endsAt ? Math.floor(Date.now() / HOUR) : ''}${JSON.stringify(d)}`; return [key, made.get(key) ?? card(d, found)]; }));
+  return [...made.values()];
 }
 function adCard(a) {
   const img = new Image(); img.src = a.image; img.alt = a.text; img.loading = 'lazy'; img.width = img.height = 600;
@@ -55,7 +62,7 @@ function adCard(a) {
   const c = el('aside', 'card ad', link, el('span', 'note', t.ad)); c.setAttribute('aria-label', t.ad);
   img.onerror = () => c.remove(); return c;
 }
-function gift(d) { return link('gift', d, picture(d.image), el('div', '', el('strong', '', d.title), el('span', '', `${isolate(d.store)}${t.instead} ${isolate(money(lang, d.oldPrice, d))}`), ends(d))); }
+function gift(d) { return link('gift', d, picture(d.image), el('div', '', el('strong', '', d.title), el('span', '', isolate(d.store) + (d.oldPrice ? `${t.instead} ${isolate(money(lang, d.oldPrice, d))}` : '')), ends(d))); }
 
 const CHIPS = {
   all: [() => t.all, () => true],
@@ -71,44 +78,52 @@ const SORTS = { known, discount: (a, b) => b.discount - a.discount || known(a, b
 const live = () => games.filter((d) => !d.endsAt || Date.parse(d.endsAt) > Date.now());
 
 function renderTop() {
+  if (!stamp) return;
   const all = live(), paid = all.filter((d) => d.price > 0), free = all.filter((d) => d.price === 0);
   $('headline').textContent = t.headline(paid.length);
   $('status').textContent = t.updated(day(stamp, true));
-  $('rate').textContent = rateLine(lang, t, place, dateLocale(lang, zone));
+  $('rate').textContent = rateLine(lang, t, place, zone);
   const top = paid.filter((d) => (d.rating ?? 75) >= 75 && d.discount >= 60).sort(known)[0] ?? [...paid].sort(known)[0];
   $('feature').replaceChildren(...(top ? [link('big', top, ltr(el('span', 'burst', percent(top.discount))), picture(top.image, true), el('span', 'info', el('h2', '', top.title, el('small', '', `${t.at} ${isolate(top.store)}`)), price(top)))] : []));
   $('gratuits').hidden = !free.length;
   $('free').replaceChildren(...free.sort((a, b) => (Date.parse(a.endsAt) || Infinity) - (Date.parse(b.endsAt) || Infinity) || b.oldPrice - a.oldPrice).map(gift));
 }
-// Our own deals and what the stores answered, as one list: our deals win, they carry the end date and the genre.
+// Our own games and what the stores answered, as one list. Prices just read replace ours, which can be an hour old; ours bring the genre, the page and the free offers.
 function results(wanted) {
-  const same = (d) => words(d.title).join(''), id = (d) => `${d.store}|${same(d)}`, answered = online.key === wanted.join(' ') ? online.deals : [], names = new Set(answered.map(same));
-  const ours = deals.filter((d) => tier(d.title, wanted) >= 0 || names.has(same(d))), seen = new Set(ours.map(id));
-  const near = { ...place, steam: place.steam && { ...place.steam, p: { ...place.steam.g, ...place.steam.p } } };
-  const list = localize([...ours, ...answered.filter((d) => !seen.has(id(d)))], near).map((d) => d.local && d.source === 'search' ? { ...d, discount: Math.floor((1 - d.price / d.oldPrice) * 100 + 1e-9) } : d);
-  return groupDeals(list).filter((d) => !d.endsAt || Date.parse(d.endsAt) > Date.now());
+  const fits = (g) => tier(g.title, wanted) >= 0, used = new Set();
+  const answered = (online.key === wanted.join(' ') ? online.games : online.games.filter(fits)).map((a) => {
+    const ours = deals.find((g) => g.ids.some((id) => a.ids.includes(id))); if (!ours) return a;
+    used.add(ours);
+    const offers = a.offers.map((o) => ({ ...o, endsAt: ours.offers.find((x) => x.store === o.store && x.price === o.price)?.endsAt }));
+    return { ...a, genres: ours.genres, page: a.page ?? ours.page, image: widest([ours.image, a.image]), offers: [...ours.offers.filter((o) => !o.price), ...offers] };
+  });
+  return localize(merge([...answered, ...deals.filter((g) => !used.has(g) && fits(g))]), place);
 }
-// While searching, the filters are folded away and do not count: the closest game comes first, with every store open.
+// While searching, the filters are folded away and do not count: the closest game comes first.
 function renderSearch(wanted) {
-  const list = results(wanted).sort(byName(wanted)), busy = online.state === 'busy', broken = online.state === 'failed', again = el('button', 'reset', t.retry);
+  const list = sorted(results(wanted), wanted), busy = online.state === 'busy', broken = online.state === 'failed', again = el('button', 'reset', t.retry);
   $('count').textContent = busy ? t.searching : broken ? t.searchFailed : t.games(list.length); $('count').classList.toggle('busy', busy);
-  $('hint').hidden = place.region === 'us' || !list.some((d) => d.offers.some((o) => o.store === 'Steam' && o.abroad && o.price));
+  // What the prices are, said once for all the results.
+  const offers = list.slice(0, shown).flatMap((d) => d.offers.filter((o) => o.price)), some = (test) => offers.some(test);
+  const hints = [some((o) => o.approx) ? t.usConverted : some((o) => o.abroad) ? t.usOthers : null, some((o) => o.store === 'Steam' && o.abroad) ? t.steamHint : null].filter(Boolean);
+  $('hint').replaceChildren(...hints.map((x) => el('span', '', x))); $('hint').hidden = !hints.length;
   again.type = 'button'; again.onclick = () => search(true);
-  $('grid').replaceChildren(...list.slice(0, shown).map((d, i) => card(d, !i)), ...(broken ? [el('div', 'empty', again)] : !list.length && !busy && online.state !== 'short' ? [el('div', 'empty', el('p', '', t.notFound))] : []));
-  $('more').hidden = list.length <= shown;
+  $('grid').replaceChildren(...cards(list.slice(0, shown), true), ...(broken ? [el('div', 'empty', again)] : !list.length && !busy && online.state !== 'short' ? [el('div', 'empty', el('p', '', t.notFound))] : []));
+  $('more').hidden = list.length <= shown; $('more').textContent = t.moreResults;
 }
 function renderGrid() {
   const wanted = wordsOf($('q').value), searching = wanted.length > 0;
   root.classList.toggle('searching', searching); $('deals-title').textContent = searching ? t.results : t.dealsTitle;
   if (searching) return renderSearch(wanted);
-  $('hint').hidden = true; $('count').classList.remove('busy');
-  const store = $('store').value, found = live().filter((d) => d.price > 0 && CHIPS[chip][1](d) && (!store || d.offers.some((o) => o.store === store)));
+  $('hint').hidden = true; $('count').classList.remove('busy'); $('more').textContent = t.more;
+  if (!stamp) { $('grid').replaceChildren(); $('count').textContent = ''; $('more').hidden = true; return; } // the line at the top says why
+  const store = $('store').value, found = (store ? live().flatMap((d) => seenFrom(store, d)) : live()).filter((d) => d.price > 0 && isDeal(d) && CHIPS[chip][1](d));
   const list = found.filter((d) => !genre || d.genres.includes(genre)).sort(SORTS[$('sort').value]);
   for (const b of $('genres').children) { // counts follow the other filters; an empty genre is hidden unless selected
     const g = b.dataset.g, n = g ? found.filter((d) => d.genres.includes(g)).length : found.length;
     b.lastChild.textContent = n; b.hidden = Boolean(g) && !n && g !== genre; b.setAttribute('aria-pressed', g === genre);
   }
-  $('grid').replaceChildren(...withAds(list.slice(0, shown).map((d) => card(d)), ads.map(adCard)));
+  $('grid').replaceChildren(...withAds(cards(list.slice(0, shown), false), ads.map(adCard)));
   $('count').textContent = t.games(list.length);
   $('more').hidden = list.length <= shown;
   for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.k === chip);
@@ -118,7 +133,7 @@ function renderGrid() {
     $('grid').append(el('div', 'empty', el('p', '', t.empty), reset));
   }
 }
-const lookUp = searcher((r) => { online = r; if (stamp || failed) renderGrid(); }, async () => { try { return await (await fetch('data/games.json')).json(); } catch { return {}; } });
+const lookUp = searcher((r) => { online = r; if (ready) renderGrid(); }, async () => { try { return await (await fetch('data/games.json')).json(); } catch { return {}; } });
 function search(now) {
   const wanted = wordsOf($('q').value), q = wanted.length > 0, was = root.classList.contains('searching'), url = new URL(location.href); shown = PAGE;
   // The words stay in the address: the back button closes the search, or finds the results again.
@@ -132,25 +147,26 @@ addEventListener('popstate', () => { $('q').value = new URLSearchParams(location
 async function showPrices() {
   const asked = country, next = await loadPlace(asked);
   if (asked !== country) return;
-  place = next; games = groupDeals(localize(deals, place)); renderTop(); renderGrid();
+  place = next; ready = true; games = localize(deals, place).filter(isDeal);
+  const s = $('store'), was = s.value; s.length = 1; // the stores that have at least one deal
+  for (const name of [...new Set(games.flatMap((d) => d.offers.filter((o) => o.price > 0 && o.discount >= MIN_DISCOUNT).map((o) => o.store)))].sort()) s.add(new Option(name, name));
+  s.value = was; if (s.selectedIndex < 0) s.value = '';
+  renderTop(); renderGrid();
 }
 async function load() {
   try {
     const r = await fetch('data/deals.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
     const data = await r.json(), next = new Date(data.generatedAt);
     if (stamp && +next === +stamp) return;
-    stamp = next; failed = false; deals = data.deals;
-    const s = $('store'), was = s.value; s.length = 1;
-    for (const name of [...new Set(data.deals.filter((d) => d.price > 0).map((d) => d.store))].sort()) s.add(new Option(name, name));
-    s.value = was; if (s.selectedIndex < 0) s.value = '';
-    await showPrices();
-  } catch { if (!stamp) { failed = true; $('status').textContent = t.failed; } }
+    deals = data.games; stamp = next; failed = false;
+  } catch { if (stamp) return; failed = true; $('status').textContent = t.failed; }
+  await showPrices();
 }
 function setLang(next) {
   lang = next; t = TEXT[lang]; root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = t.title; document.querySelector('meta[name=description]').content = t.description;
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
-  $('q').placeholder = t.search;
+  $('q').placeholder = t.search; $('menu').setAttribute('aria-label', t.menu); $('topics').setAttribute('aria-label', t.also); $('go').setAttribute('aria-label', t.find);
   $('topics').replaceChildren(...TOPICS.map((x) => { const a = el('a', '', x.name[lang]); a.href = pathOf(x, lang); return a; }));
   for (const [id, key] of [['q', 'search'], ['store', 'store'], ['sort', 'sort'], ['lang', 'language']]) $(id).setAttribute('aria-label', t[key]);
   $('country').replaceChildren(...COUNTRIES.map((c) => [countryName(lang, c), c]).sort((a, b) => a[0].localeCompare(b[0], lang)).map(([name, c]) => new Option(name, c)));
@@ -166,7 +182,8 @@ function setLang(next) {
     b.onclick = () => { genre = genre === g ? '' : g; shown = PAGE; renderGrid(); }; return b;
   }));
   showTheme();
-  if (stamp) { renderTop(); renderGrid(); } else { $('headline').textContent = t.headline(0); $('deals-title').textContent = t.dealsTitle; $('status').textContent = failed ? t.failed : t.loading; }
+  if (ready) { renderTop(); renderGrid(); }
+  if (!stamp) { $('headline').textContent = t.headline(0); $('deals-title').textContent = t.dealsTitle; $('status').textContent = failed ? t.failed : t.loading; }
 }
 const system = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
@@ -177,8 +194,11 @@ function showTheme() {
 $('theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; save('theme', root.dataset.theme); showTheme(); };
 system.addEventListener('change', showTheme);
 for (const [code, name] of Object.entries(NAMES)) $('lang').add(new Option(name, code));
-$('lang').addEventListener('change', () => { save('lang', $('lang').value); setLang($('lang').value); });
-$('country').addEventListener('change', () => { country = $('country').value; save('country', country); if (stamp) showPrices(); });
+$('lang').addEventListener('change', () => {
+  const url = new URL(location.href); url.searchParams.delete('lang'); history.replaceState(null, '', url); // or the next visit to this address would bring the old language back
+  save('lang', $('lang').value); setLang($('lang').value);
+});
+$('country').addEventListener('change', () => { country = $('country').value; save('country', country); if (ready) showPrices(); });
 for (const id of ['store', 'sort']) $(id).addEventListener('input', () => { shown = PAGE; renderGrid(); });
 $('q').addEventListener('input', search);
 $('find').addEventListener('submit', (e) => { e.preventDefault(); $('q').blur(); search(true); }); // hides the phone's keyboard

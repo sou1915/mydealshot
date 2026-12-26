@@ -17,6 +17,17 @@ Deux mécanismes se complètent :
 - le job `next` : après chaque mise à jour, il attend le délai de l'environnement `hourly`, puis lance la suivante.
   Régler ce délai dans Settings > Environments > hourly > Wait timer : **45** minutes. Une exécution plus récente annule l'attente en cours.
 
+## Le prix de chaque magasin
+
+Chaque jeu montre le prix de tous les magasins comparés, et le premier est toujours celui que le site choisit. Les règles sont dans `public/offers.js`, utilisé par la mise à jour, les pages et la recherche : un jeu a donc les mêmes prix partout.
+
+- `src/compare.mjs` demande à CheapShark tous les magasins de chaque jeu en promo. Si un autre magasin est moins cher, c'est lui qui passe devant ; une promo qui n'en est pas une disparaît.
+- Le numéro Steam que donne CheapShark est parfois celui d'un autre produit (« PEAK » mène au petit « Peak »). Quand les autres magasins donnent un autre prix normal, `offersOf` ne lui fait pas confiance.
+- Les magasins n'écrivent pas les noms de la même façon. `sameGame` et `merge` réunissent « Dying Light » et « Dying Light: Essentials Edition » quand le prix normal est le même et qu'aucun magasin ne vend les deux. `src/names.mjs` cherche ces autres noms une fois par semaine pour chaque jeu (`data/names.json`).
+- CheapShark oublie quelques jeux que Steam vend beaucoup (Battlefield 6, PEAK). `src/bestsellers.mjs` les cherche une fois par semaine chez Steam (`data/best-sellers.json`).
+- `data/popular.json` : les numéros Steam de 150 jeux très connus, pour que la recherche connaisse leur prix Steam dans chaque pays.
+- Un jeu sans autre prix affiche « Aucun prix trouvé dans les 12 autres magasins » : CheapShark ne connaît pas tous les prix, surtout ceux d'Epic Games Store.
+
 ## Genres
 
 `data/genres.json` garde les genres trouvés sur Steam. Un jeu sans genre peut y être complété à la main (`"genres": ["action"]`).
@@ -42,6 +53,7 @@ Le prix américain est hors taxes : un prix converti ne passe devant un prix Ste
 `src/pages.mjs` génère à chaque mise à jour une page HTML par sujet et par langue (`/fr/jeux-gratuits/`, `/en/rpg-games/`...),
 ainsi que `sitemap.xml` et `robots.txt`. Les sujets et leurs adresses sont dans `public/topics.js` : ne pas changer une adresse déjà publiée.
 Une page de moins de 4 jeux reste en ligne, mais sort du plan du site et demande à Google de ne pas l'indexer.
+`404.html` est la page que GitHub affiche pour une adresse qui n'existe pas.
 
 `public/google03cc51a739028369.html` prouve à Google Search Console que le site est à nous : ne pas le supprimer.
 
@@ -53,7 +65,7 @@ Adresses : `/fr/jeu/elden-ring/`, `/en/game/elden-ring/`, etc. Le code est dans 
 - Chaque page montre le meilleur prix du moment, les autres magasins, le prix le plus bas relevé par CheapShark et le prix Steam dans chaque pays. Dans le navigateur, le pays du visiteur passe en premier et les prix sont convertis dans sa monnaie.
 - `data/game-prices.json` est réécrit à chaque mise à jour. Si CheapShark ou Steam ne répond pas, les derniers prix restent 48 heures, puis disparaissent ; une page sans prix n'est plus proposée à Google.
 - `history` garde le meilleur prix américain à chaque changement, depuis le 26 décembre 2026. Il n'est pas encore affiché : il servira pour une courbe des prix.
-- Une offre dont le prix normal n'est pas celui de Steam est écartée (autre édition). `since` écarte un prix record plus ancien que le jeu, par exemple pour Resident Evil 4, que CheapShark confond avec l'ancien.
+- `since` écarte un prix record plus ancien que le jeu, par exemple pour Resident Evil 4, que CheapShark confond avec l'ancien.
 
 Pour ajouter un jeu : chercher son numéro CheapShark avec `https://www.cheapshark.com/api/1.0/games?steamAppID=NUMÉRO_STEAM`, puis ajouter une ligne à la liste.
 
@@ -62,15 +74,16 @@ Pour ajouter un jeu : chercher son numéro CheapShark avec `https://www.cheapsha
 Le champ en haut du site trouve n'importe quel jeu PC, en promo ou non. Le navigateur du visiteur interroge directement CheapShark (`public/search.js`) : aucun serveur, et GitHub n'a rien à recalculer.
 Seule la page principale a le droit de le faire (`connect-src` dans `public/index.html`) ; le champ des autres pages y renvoie avec `/?q=...`.
 
-- Seuls les magasins de la liste `STORES` sont affichés. Pour en ajouter un, mettre son numéro CheapShark, et corriger le nombre de magasins dans les textes (`tagline`, `notFound`).
-- `SHORT` traduit les abréviations des joueurs (gta, rdr2, re4...). Le site essaie aussi 5 et V, puis moins de mots.
-- Le prix Steam du pays du visiteur est connu pour les promos et pour les jeux qui ont leur page. Pour les autres, c'est le prix américain converti, et le site le dit.
+- Seuls les magasins de la liste `STORES` (`public/offers.js`) sont affichés. Pour en ajouter un, mettre son numéro CheapShark, et corriger le nombre de magasins dans les textes (`tagline`, `notFound`).
+- Les résultats sont rangés ainsi : le nom exact, les noms qui ont le plus de mots cherchés, les jeux avant leurs extensions et packs, puis les plus connus. Les éditions d'un jeu restent à côté de lui.
+- `SHORT` et `WHOLE` traduisent les abréviations des joueurs (gta, rdr2, re4, bf6, l4d2...). Le site essaie aussi 5 et V, puis moins de mots.
+- Le prix Steam du pays du visiteur est connu pour les promos, pour les jeux qui ont leur page et pour ceux de `data/popular.json`. Pour les autres, c'est le prix américain converti, et le site le dit.
 - Si CheapShark ne répond pas en 15 secondes, les promos déjà connues restent affichées avec un bouton pour réessayer.
 
 ## Logo et couleurs
 
-Violet et vert citron ; toutes les couleurs (clair et sombre) sont en haut de `public/style.css`, plus `theme-color` dans `index.html`, `app.js` et `src/pages.mjs`.
-`logo.svg` (en-tête), `icon.svg` (onglet), `shooter.svg` (le joueur et la cible), `preview-2.png` (1200 x 630, image des liens partagés).
+Violet et vert citron ; toutes les couleurs (clair et sombre) sont en haut de `public/style.css`, plus `theme-color` dans `index.html`, `app.js`, `page.js` et `src/pages.mjs`.
+`logo.svg` (en-tête), `icon.svg` (onglet), `apple-touch-icon.png` (écran d'accueil d'un téléphone), `shooter.svg` (le joueur et la cible), `preview-2.png` (1200 x 630, image des liens partagés).
 Si `preview-2.png` change, lui donner un nouveau nom : Discord et WhatsApp gardent l'ancienne en mémoire.
 
 ## Visiteurs

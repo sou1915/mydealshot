@@ -1,41 +1,36 @@
 // Prices of the well-known games that have their own page (data/game-list.json), on sale or not.
 import { get } from './lib.mjs';
 import { GENRES } from './genres.mjs';
-const API = 'https://www.cheapshark.com/api/1.0', HOUR = 3600 * 1000;
+import { named } from './compare.mjs';
+import { merge, sameGame } from '../public/offers.js';
+const HOUR = 3600 * 1000;
 export const KEEP_MS = 48 * HOUR; // older prices are no longer shown
 
-const plain = (s) => s.toLowerCase().replace(/[™®©]/g, '').replace(/[^\p{L}\p{N}]+/gu, '');
-// Deals of these games get the address of the game's page.
-export function linkDeals(deals, list) {
-  const byId = new Map(list.map((g) => [g.id, g.slug])), byName = new Map(list.map((g) => [plain(g.title), g.slug]));
-  for (const d of deals) { const slug = d.price > 0 && (byId.get(d.appId) ?? byName.get(plain(d.title))); if (slug) d.page = slug; else delete d.page; }
-}
-async function shops(list) {
-  const ids = list.map((g) => g.cheapshark), names = new Map((await get(`${API}/stores`)).map((s) => [s.storeID, s.storeName])), games = {};
-  for (let i = 0; i < ids.length; i += 25) Object.assign(games, await get(`${API}/games?ids=${ids.slice(i, i + 25).join(',')}`)); // 25 at most per request
-  return { names, games };
+// The deals of these games get the address of the game's page. The number is Steam's, so an edition sold apart does not match.
+export function linkGames(games, list) {
+  const byId = new Map(list.map((g) => [g.id, g.slug])), byName = new Map(list.map((g) => [sameGame(g.title), g.slug]));
+  for (const g of games) { const slug = byId.get(g.offers.find((o) => o.appId)?.appId) ?? byName.get(sameGame(g.title)); if (slug) g.page = slug; else delete g.page; }
 }
 async function about(id) {
   const app = (await get(`https://store.steampowered.com/api/appdetails?appids=${id}&filters=basic,genres,recommendations&cc=us&l=en`))?.[id]?.data;
   return app && { image: app.header_image, reviews: app.recommendations?.total ?? 0, genres: (app.genres ?? []).map((g) => GENRES[g.id]).filter(Boolean) };
 }
-// usual: the game's normal US price on Steam. Another normal price means another edition, or an old game of the same name.
-export function readShop(game, names, usual, since = '') {
-  const offers = (game?.deals ?? []).map((d) => ({ store: names.get(d.storeID), price: Number(d.price), oldPrice: Number(d.retailPrice), url: `https://www.cheapshark.com/redirect?dealID=${d.dealID}` }))
-    .filter((o) => o.store && o.store !== 'Steam' && o.price > 0 && o.price <= o.oldPrice && (!usual || Math.abs(o.oldPrice - usual) < 0.02));
-  const low = game?.cheapestPriceEver, price = Number(low?.price), date = low?.date ? new Date(low.date * 1000).toISOString().slice(0, 10) : '';
-  return { offers, low: price > 0 && date >= since ? { price, date } : null };
+// The other stores' offers, and the lowest price CheapShark has ever seen. `since` sets aside a record older than the game: CheapShark takes Resident Evil 4 for the one of 2005.
+// numbers: the game's own, then those of its other names.
+export function readShop(shops, numbers, us = {}, since = '') {
+  const low = shops[numbers[0]].cheapestPriceEver, price = Number(low?.price), date = low?.date ? new Date(low.date * 1000).toISOString().slice(0, 10) : '';
+  const all = merge(numbers.filter((id) => shops[id]).map((id) => named(id, shops[id], us)).filter((g) => g.offers.length)).find((g) => g.ids.includes(numbers[0]))?.offers ?? [];
+  return { offers: all.filter((o) => o.store !== 'Steam').map(({ store, price: now, oldPrice, url }) => ({ store, price: now, oldPrice, url })), low: price > 0 && date >= since ? { price, date } : null };
 }
 // steam: { region: { appId: [currency, price, usual price] } } in hundredths, straight from Steam at this update.
-export async function updateGames(list, previous = {}, steam = {}, { now = Date.now(), fetchShops = shops, fetchAbout = about } = {}) {
+export async function updateGames(list, previous = {}, steam = {}, { now = Date.now(), shops = {}, names = {}, fetchAbout = about } = {}) {
   const out = {}, today = new Date(now).toISOString().slice(0, 10), errors = [];
-  const shop = await fetchShops(list).catch((e) => { errors.push(`CheapShark: ${e.message}`); });
   for (const { id, cheapshark, since } of list) {
     const old = previous[id] ?? {}, g = out[id] = { ...old, steam: {} };
     for (const [region, prices] of Object.entries(steam)) if (prices[id]) g.steam[region] = prices[id];
     for (const [region, p] of Object.entries(old.steam ?? {})) if (!steam[region] && now - (p[3] ?? now) < KEEP_MS) g.steam[region] = [...p.slice(0, 3), p[3] ?? now]; // no answer this time: note since when
-    const us = g.steam.us, info = shop?.games[cheapshark];
-    if (info) { Object.assign(g, readShop(info, shop.names, us && us[2] / 100, since)); delete g.missing; }
+    const us = g.steam.us;
+    if (shops[cheapshark]) { Object.assign(g, readShop(shops, [String(cheapshark), ...(names[cheapshark]?.also ?? [])], us && { [id]: us, [shops[cheapshark].info.steamAppID]: us }, since)); delete g.missing; }
     else if (now - (g.missing ??= now) >= KEEP_MS) g.offers = [];
     const best = Math.min(...(g.offers ?? []).map((o) => o.price), us ? us[1] / 100 : Infinity);
     if (!Number.isFinite(best)) continue;
