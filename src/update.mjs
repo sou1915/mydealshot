@@ -4,8 +4,8 @@ import { addNumbers, addPictures, gamesOf, numbersOf } from './compare.mjs';
 import { addGenres } from './genres.mjs';
 import { bestSellers } from './bestsellers.mjs';
 import { addNames } from './names.mjs';
-import { editionsAbroad, updateEditions } from './editions.mjs';
-import { addRegions, pricesIn } from './regions.mjs';
+import { editionsAbroad, priceList, readPages } from './editions.mjs';
+import { addRegions, askMany, pricesIn } from './regions.mjs';
 import { linkGames, updateGames } from './games.mjs';
 import { updateRates } from './rates.mjs';
 import * as cheapshark from './sources/cheapshark.mjs';
@@ -27,14 +27,17 @@ await addNumbers(raw).catch(note);
 const asked = await addNames([...raw.filter((d) => d.price > 0 && d.game).map((d) => ({ id: d.game, title: d.title })), ...list.map((g) => ({ id: g.cheapshark, title: g.title }))], names, note);
 await writeFile(at('data/names'), table(names));
 const before = await saved('data/best-sellers'), best = await bestSellers(before).catch((e) => { note(e); return before; });
-if (best.at) await writeFile(at('data/best-sellers'), `{\n"at": ${best.at},\n"games": ${table(best.games).trim()}\n}\n`);
+if (best.at) await writeFile(at('data/best-sellers'), `{\n"at": ${best.at},\n"top": ${JSON.stringify(best.top ?? {})},\n"games": ${table(best.games).trim()}\n}\n`);
 const shops = await cheapshark.everyStore(numbersOf(raw, list, names, best.games), note);
 const wanted = [...new Set([...raw.map((d) => d.appId), ...Object.values(shops).map((s) => Number(s.info.steamAppID)), ...list.map((g) => g.id), ...Object.keys(best.games ?? {}).map(Number), ...(Array.isArray(popular) ? popular : [])].filter(Boolean))];
-const known = await saved('data/editions'), us = await pricesIn('US', [...new Set([...wanted, ...Object.keys(known.pages ?? {}).map(Number)])]).catch((e) => { note(e); return {}; });
-// CheapShark leaves out most of the editions that Steam sells: their price is read there.
-const { asked: pages, ...editions } = await updateEditions(wanted, raw.filter((d) => d.price > 0 && d.game && !d.appId).map((d) => d.title), known, us, note);
-await writeFile(at('data/editions'), table(editions, (part) => table(part).trim()));
-const games = gamesOf(raw, shops, us, names, best.games, editions.prices);
+const us = await pricesIn('US', wanted).catch((e) => { note(e); return {}; });
+// CheapShark leaves out most of the editions and DLC that Steam sells: their price is read there, for the games above and, so that the search finds them, for the best sellers.
+const { asked: read, pages, missing } = await readPages([...wanted, ...Object.keys(best.top ?? {})], raw.filter((d) => d.price > 0 && d.game && !d.appId).map((d) => d.title), await saved('data/editions'), note);
+const others = [...new Set(Object.entries(pages).flatMap(([app, p]) => [Number(app), ...(p.dlc ?? []).map(([id]) => id)]))].filter((id) => !us[id]), more = await pricesIn('US', others, askMany).catch((e) => { note(e); return null; });
+// Without the price of a game, what its page sells first may be the game or an edition: it is left out.
+const editions = await priceList(more ? pages : Object.fromEntries(Object.entries(pages).map(([app, p]) => [app, us[app] ? p : { ...p, sold: p.sold.slice(1) }])), { ...us, ...more }, note);
+await writeFile(at('data/editions'), table({ pages, missing, prices: editions }, (part) => table(part).trim()));
+const games = gamesOf(raw, shops, us, names, best.games, editions);
 console.log(`${raw.length} deals at 50% or more, ${games.length} games, ${games.filter((g) => g.checked).length} compared in every store, other names looked up for ${asked}`, errors.join('; '));
 await addPictures(games, previous.games);
 const genres = await saved('data/genres'), g = await addGenres(games, genres);
@@ -42,11 +45,15 @@ console.log(`genres known for ${g.known} of ${g.games} games (${g.asked} looked 
 await writeFile(at('data/genres'), JSON.stringify(Object.fromEntries(Object.entries(genres).sort(([a], [b]) => a < b ? -1 : 1)), null, 1));
 linkGames(games, list);
 
+// In the other countries: the games on the site, what else it shows at Steam, and the editions of these games.
+const shown = new Set(games.flatMap((g) => g.offers.map((o) => o.appId))), sold = new Set(Object.values(editions).flat().map(([id]) => id)), here = Object.entries(pages).filter(([app, p]) => us[app] || p.sold.some(([id]) => shown.has(`sub/${id}`)));
+for (const id of [...shown, ...here.map(([app]) => app)]) if (more?.[id]) us[id] = more[id];
+const abroad = [...new Set([...shown, ...here.flatMap(([, p]) => p.sold.map(([id]) => `sub/${id}`))])].filter((id) => typeof id === 'string' && sold.has(id));
 const r = await addRegions(us, await saved('data/steam-prices')); // without the US prices, the site shows converted ones
-const sold = await editionsAbroad(editions.prices, r.regions, (e) => r.failed.push(e.message));
-console.log(`Steam prices of ${Object.keys(us).length} games and ${sold} editions in ${Object.keys(r.regions).length} regions (${pages} pages read)${r.failed.length ? `, no answer for ${r.failed.join(' ')}` : ''}`);
+await editionsAbroad(abroad, r.regions, (e) => r.failed.push(e.message));
+console.log(`Steam prices of ${Object.keys(us).length} games and ${abroad.length} editions in ${Object.keys(r.regions).length} regions, ${Object.keys(editions).length} names in the US (${read} pages read)${r.failed.length ? `, no answer for ${r.failed.join(' ')}` : ''}`);
 await writeFile(at('data/steam-prices'), table({ us: Object.fromEntries(Object.entries(us).map(([id, p]) => [id, p.slice(1)])), ...r.regions }));
-const w = await updateGames(list, await saved('data/game-prices'), Object.keys(us).length ? r.fresh : {}, { shops, names, editions: editions.prices });
+const w = await updateGames(list, await saved('data/game-prices'), Object.keys(us).length ? r.fresh : {}, { shops, names, editions });
 console.log(`${Object.values(w.games).filter((x) => x.steam.us || x.offers?.length).length} of ${list.length} game pages have prices`, w.errors.join('; '));
 await writeFile(at('data/game-prices'), table(w.games));
 const { error, ...rates } = await updateRates(await saved('data/rates'));

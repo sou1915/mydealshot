@@ -45,7 +45,7 @@ async function ask(path, signal) {
   if (!r.ok) throw new Error(r.status); return r.json();
 }
 // known: { appId: [US price on Steam in cents, usual price, name of the game's page, then for the games CheapShark does not place at Steam: title, number of reviews, % positive, picture] }
-// editions: { name: [[number, price, usual price]] }, see src/editions.mjs.
+// editions: { name: [[number, price, usual price]] } that Steam sells, see src/editions.mjs.
 function gameOf(c, full, known, editions) {
   const id = full.info.steamAppID ?? c.app, app = known[id], seen = full.deals.filter((d) => d.storeID === '1').sort((a, b) => a.price - b.price)[0], same = (p) => p && seen && near(seen.retailPrice * 100, p[1]);
   const moved = (p) => same(p) && Math.round(seen.price * 100) !== p[0]; // Steam's price changed since our last update: keep the newer one, without its price in other countries
@@ -54,7 +54,8 @@ function gameOf(c, full, known, editions) {
   return { ids: [c.id], title: tidy(c.title), image: widest([...c.images, https(full.info.thumb)]), rating: c.rating, reviews: c.reviews, genres: [], page: page || undefined, checked: c.checked, offers };
 }
 // CheapShark wants the words in a row: when nothing comes back, try 5 as V, a short name in full, then without the last words.
-export async function findGames(wanted, { known = {}, editions = {}, signal, fetch: get = ask } = {}) {
+// sold: gives the editions and DLC of these names, as in gameOf().
+export async function findGames(wanted, { known = {}, sold = async () => ({}), signal, fetch: get = ask } = {}) {
   const roman = wanted.map(otherWay), [first, ...rest] = wanted, full = rest.length && first.length === 2 && has(SHORT, first) ? [[...SHORT[first].split(' '), ...rest]] : []; // "ac unity"
   const tries = [wanted, roman, ...full, wanted.slice(0, -1), wanted.slice(0, -2)], ours = Object.entries(known).filter(([, x]) => x[3] && tier(x[3], wanted) >= 0).map(([id, x]) => steamOnly(id, x, x.slice(3)));
   for (const [i, t] of tries.entries()) {
@@ -67,18 +68,18 @@ export async function findGames(wanted, { known = {}, editions = {}, signal, fet
     for (const r of names.value ?? []) add(r.gameID, r.external, r.steamAppID, r.thumb);
     const list = sorted([...found.values()].filter((c) => tier(c.title, t) >= 0 && !elsewhere(c.title)), t).slice(0, MOST), full = {};
     if (!list.length) continue;
-    await Promise.all([0, 25].filter((n) => n < list.length).map(async (n) => {
+    const [editions] = await Promise.all([sold(list.map((c) => c.title), signal), ...[0, 25].filter((n) => n < list.length).map(async (n) => {
       const part = list.slice(n, n + 25);
       try { Object.assign(full, await get(`games?ids=${part.map((c) => c.id).join(',')}`, signal)); }
       catch (e) { if (signal?.aborted) throw e; for (const c of part) c.checked = false; } // then only the offers already received are shown
-    }));
+    })]);
     const games = list.map((c) => gameOf(c, full[c.id] ?? { info: { steamAppID: c.app }, deals: c.deals }, known, editions)).filter((g) => g.offers.length);
     if (games.length) return merge([...ours, ...games]);
   }
   return ours;
 }
 // One search at a time; answers are kept for this visit. While a new one is on its way, the last answer stays: the page shows what still fits.
-// data: gives { known, editions }.
+// data: gives { known, sold }.
 export function searcher(show, data) {
   const done = new Map(); let timer, control, last = [];
   return (wanted, now) => {

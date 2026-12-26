@@ -15,14 +15,16 @@ export async function get(url, pauses = []) {
   }
 }
 export const patiently = (url) => get(url, [5000, 20_000]);
-// A long list in several requests. Steam answers with an error when one weighs too much, which depends on the games: cut it in two, for the next lists as well.
-export const inParts = (most) => async (ids, one) => {
-  const all = {};
-  for (let i = 0; i < ids.length;) {
-    const part = ids.slice(i, i + most);
-    try { Object.assign(all, await one(part)); i += part.length; }
-    catch (e) { if (part.length < 30 || !e.message.startsWith('HTTP 5')) throw e; most = Math.ceil(part.length / 2); }
-  }
+// A long list in several requests, a few at a time. Steam answers with an error when one weighs too much, which depends on the games: cut it in two, for the next lists as well.
+export const inParts = (most, atOnce = 1) => async (ids, one) => {
+  const all = {}, left = [...ids];
+  await Promise.all(Array.from({ length: atOnce }, async () => {
+    while (left.length) {
+      const part = left.splice(0, most);
+      try { Object.assign(all, await one(part)); }
+      catch (e) { if (part.length < 30 || !e.message.startsWith('HTTP 5')) { left.length = 0; throw e; } most = Math.min(most, Math.ceil(part.length / 2)); left.unshift(...part); }
+    }
+  }));
   return all;
 };
 // Names inside Steam's HTML: "Heroes of Might &amp; Magic".

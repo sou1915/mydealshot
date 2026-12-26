@@ -13,7 +13,7 @@ export const otherWay = (w) => (/^\d+$/.test(w) && ROMAN[w]) || number(w); // 7 
 // Copies for a Mac, or that only work in one part of the world.
 export const elsewhere = (title) => /[([](?:mac|linux|eu|na|row|us\/ca|latam|ru|cis|asia|sea|emea|apac|cn|jp|kr|tr)\b[^)\]]*[)\]]/i.test(title);
 // Stores do not write a name the same way. What does not make another product: where it is played, its year, and words such as "Digital Edition".
-const TAGS = /[([](?:pc|steam|gog|epic|uplay|ubisoft|origin|ea app|microsoft store|windows|dlc|(?:19|20)\d\d|classic|retired|2d pixel remaster)\b[^)\]]*[)\]]|\bthe video ?game\b/gi, NOISE = /^(?:editions?|digital|standard|pc|version|dlc|hd|and|biohazard)$/, NAMED = /^(?:sid meiers|tom clancys) /;
+const TAGS = /[([](?:pc|steam|gog|epic|uplay|ubisoft|origin|ea app|microsoft store|windows|dlc|(?:19|20)\d\d|classic|retired|2d pixel remaster)\b[^)\]]*[)\]]|\bthe video ?game\b/gi, NOISE = /^(?:editi?ons?|digital|standard|pc|version|dlc|hd|and|biohazard)$/, NAMED = /^(?:sid meiers|tom clancys) /;
 // "Hogwarts Legacy: Deluxe Edition" and "Hogwarts Legacy Digital Deluxe", "Resident Evil 2" and "RESIDENT EVIL 2 / BIOHAZARD RE:2": the same key. merge() then compares the usual prices.
 export function sameGame(title) {
   const said = words(title.replace(TAGS, ' ')), japan = said.includes('biohazard'), list = said.filter((w, i) => said.indexOf(w) === i || (/^\d+$/.test(w) && !japan)); // a word said twice counts once, but "Space Marine 2: Season Pass 2" is not the first pass
@@ -32,6 +32,8 @@ const cents = (n) => Math.round(n * 100);
 const cheapest = (a, b) => a.price - b.price || (b.store === 'Steam') - (a.store === 'Steam');
 
 // What Steam sells under this name on the pages of its games: [[number, price, usual price]] in cents. The number is the game's, or the one of an edition, such as "sub/822364".
+// These names are kept in 32 files, by first word: a search opens the few it needs.
+export const FILES = 32, fileOf = (name) => [...name.split(' ')[0]].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 9973, 7) % FILES;
 export const soldAs = (editions, title) => { const name = sameGame(title); return Object.hasOwn(editions, name) ? editions[name] : []; };
 const atSteam = (id, price, usual) => ({ store: 'Steam', price: price / 100, usual: usual / 100, url: `https://store.steampowered.com/${Number(id) ? 'app/' : ''}${id}/`, appId: Number(id) || id });
 // One game's offers, cheapest first, one per store.

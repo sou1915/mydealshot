@@ -1,4 +1,4 @@
-import { MIN_DISCOUNT, isDeal, merge, widest } from './offers.js?v=__V__';
+import { MIN_DISCOUNT, fileOf, isDeal, merge, sameGame, widest } from './offers.js?v=__V__';
 import { searcher, sorted, tier, wordsOf } from './search.js?v=__V__';
 import { TOPICS, gameTopic, pathOf } from './topics.js?v=__V__';
 import { validAds, withAds } from './ads.js?v=__V__';
@@ -133,7 +133,9 @@ function renderGrid() {
     $('grid').append(el('div', 'empty', el('p', '', t.empty), reset));
   }
 }
-const lookUp = searcher((r) => { online = r; if (ready) renderGrid(); }, async () => { const [known, editions] = await Promise.all(['games', 'editions'].map((f) => fetch(`data/${f}.json`).then((r) => r.json()).catch(() => ({})))); return { known, editions }; });
+const read = (name, signal) => fetch(`data/${name}.json`, { signal }).then((r) => r.json()).catch(() => ({}));
+const sold = async (titles, signal) => Object.assign({}, ...await Promise.all([...new Set(titles.map((x) => fileOf(sameGame(x))))].map((n) => read(`editions/${n}`, signal))));
+const lookUp = searcher((r) => { online = r; if (ready) renderGrid(); }, async () => ({ known: await read('games'), sold }));
 function search(now) {
   const wanted = wordsOf($('q').value), q = wanted.length > 0, was = root.classList.contains('searching'), url = new URL(location.href); shown = PAGE;
   // The words stay in the address: the back button closes the search, or finds the results again.

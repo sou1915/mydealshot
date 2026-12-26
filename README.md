@@ -24,8 +24,9 @@ Chaque jeu montre le prix de tous les magasins comparés, et le premier est touj
 - `src/compare.mjs` demande à CheapShark tous les magasins de chaque jeu en promo. Si un autre magasin est moins cher, c'est lui qui passe devant ; une promo qui n'en est pas une disparaît.
 - Le numéro Steam que donne CheapShark est parfois celui d'un autre produit (« PEAK » mène au petit « Peak »). Quand les autres magasins donnent un autre prix normal, `offersOf` ne lui fait pas confiance.
 - Les magasins n'écrivent pas les noms de la même façon. `sameGame` et `merge` réunissent « Dying Light » et « Dying Light: Essentials Edition » quand le prix normal est le même et qu'aucun magasin ne vend les deux. `src/names.mjs` cherche ces autres noms une fois par semaine pour chaque jeu (`data/names.json`).
-- CheapShark oublie quelques jeux que Steam vend beaucoup (Battlefield 6, PEAK). `src/bestsellers.mjs` les cherche une fois par semaine chez Steam (`data/best-sellers.json`).
-- CheapShark oublie aussi presque toutes les éditions que Steam vend sur la page d'un jeu (Deluxe, Ultimate...). `src/editions.mjs` lit ces pages une fois par semaine et les prix à chaque mise à jour (`data/editions.json`). Une édition n'est retenue que si elle a le même nom et le prix normal que donnent la plupart des magasins. Les « bundles » de Steam, vendus à part, ne sont pas lus.
+- CheapShark oublie quelques jeux que Steam vend beaucoup (Battlefield 6, PEAK). `src/bestsellers.mjs` les cherche une fois par semaine chez Steam (`data/best-sellers.json`). La liste des meilleures ventes y reste aussi (`top`) : elle dit quelles pages de Steam valent la peine d'être lues.
+- CheapShark oublie aussi presque toutes les éditions (Deluxe, Ultimate...) et tous les DLC que Steam vend sur la page d'un jeu. `src/editions.mjs` lit une fois par semaine les pages des jeux du site et des mille meilleures ventes, et les prix à chaque mise à jour (`data/editions.json`). Une édition ou un DLC n'est retenu que s'il a le même nom et le prix normal que donnent la plupart des magasins. Les « bundles » de Steam, vendus à part, ne sont pas lus.
+- Ces prix sont rangés par nom dans 32 petits fichiers (`data/editions/0.json` à `31.json`) : une recherche n'ouvre que ceux dont elle a besoin.
 - `data/popular.json` : les numéros Steam de 150 jeux très connus, pour que la recherche connaisse leur prix Steam dans chaque pays.
 - Un jeu sans autre prix affiche « Aucun prix trouvé dans les 12 autres magasins » : CheapShark ne connaît pas tous les prix, surtout ceux d'Epic Games Store.
 
@@ -78,7 +79,7 @@ Seule la page principale a le droit de le faire (`connect-src` dans `public/inde
 - Seuls les magasins de la liste `STORES` (`public/offers.js`) sont affichés. Pour en ajouter un, mettre son numéro CheapShark, et corriger le nombre de magasins dans les textes (`tagline`, `notFound`).
 - Les résultats sont rangés ainsi : le nom exact, les noms qui ont le plus de mots cherchés, les jeux avant leurs extensions et packs, puis les plus connus. Les éditions d'un jeu restent à côté de lui.
 - `SHORT` et `WHOLE` traduisent les abréviations des joueurs (gta, rdr2, re4, bf6, l4d2...). Le site essaie aussi 5 et V, puis moins de mots.
-- Le prix Steam du pays du visiteur est connu pour les promos, pour les jeux qui ont leur page et pour ceux de `data/popular.json`. Les éditions de tous ces jeux aussi. Pour les autres, c'est le prix américain converti, et le site le dit.
+- Le prix Steam du pays du visiteur est connu pour les promos, pour les jeux qui ont leur page et pour ceux de `data/popular.json`. Les éditions de tous ces jeux aussi. Pour les autres jeux et pour les DLC, c'est le prix américain converti, et le site le dit.
 - Si CheapShark ne répond pas en 15 secondes, les promos déjà connues restent affichées avec un bouton pour réessayer.
 
 ## Logo et couleurs

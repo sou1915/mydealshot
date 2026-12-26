@@ -10,8 +10,9 @@ export const read = (data) => Object.fromEntries(Object.entries(data ?? {}).flat
   return p && p.final > 0 ? [[id, [p.currency, p.final, p.initial]]] : [];
 }));
 const request = (ids, country) => get(`https://store.steampowered.com/api/appdetails?appids=${ids.join(',')}&filters=price_overview&cc=${country.toLowerCase()}`);
-const parts = inParts(150);
+const parts = inParts(150), several = inParts(150, 4);
 export const ask = (ids, country, one = request) => parts(ids, (part) => one(part, country));
+export const askMany = (ids, country, one = request) => several(ids, (part) => one(part, country));
 export const pricesIn = async (country, ids, fetch = ask) => ids.length ? read(await fetch(ids, country)) : {};
 
 // us: the US prices just read. Returns, for each region, { at, c: currency, p: { appId: [price, usual price], or 0 when Steam does not sell the game there } },

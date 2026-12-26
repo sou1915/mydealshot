@@ -5,6 +5,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hreflang, renderPages, topicLinks } from './pages.mjs';
+import { FILES, fileOf } from '../public/offers.js';
 const from = new URL('../public/', import.meta.url), to = new URL('../dist/', import.meta.url);
 const files = (await readdir(from)).filter((f) => /\.(html|js|css|svg)$/.test(f)).sort();
 const text = Object.fromEntries(await Promise.all(files.map(async (f) => [f, await readFile(new URL(f, from), 'utf8')])));
@@ -33,6 +34,10 @@ for (const [region, { c, p }] of Object.entries(regions)) await writeFile(new UR
 const slugs = new Map(list.filter((g) => prices[g.id]?.steam?.us).map((g) => [String(g.id), g.slug]));
 const { games: extra = {} } = await saved('best-sellers');
 await writeFile(new URL('data/games.json', to), JSON.stringify(Object.fromEntries(Object.entries(us).map(([id, p]) => [id, extra[id] ? [...p, slugs.get(id) ?? '', ...extra[id].slice(0, 4)] : slugs.has(id) ? [...p, slugs.get(id)] : p]))));
-await writeFile(new URL('data/editions.json', to), JSON.stringify((await saved('editions')).prices ?? {}));
+// What Steam sells beside the games, by name, for the search too.
+const named = Array.from({ length: FILES }, () => ({}));
+for (const [name, rows] of Object.entries((await saved('editions')).prices ?? {})) named[fileOf(name)][name] = rows;
+await mkdir(new URL('data/editions/', to), { recursive: true });
+for (const [i, part] of named.entries()) await writeFile(new URL(`data/editions/${i}.json`, to), JSON.stringify(part));
 await writeFile(new URL('version.json', to), JSON.stringify({ version }));
 console.log(`dist/ version ${version}`);
