@@ -77,6 +77,16 @@ footer{background:var(--deep);color:#fff;display:grid;gap:12px}footer p{max-widt
 .short{padding-bottom:calc(36px + clamp(24px,3vw,40px))!important}.short h1{max-width:18ch}.facts{max-width:62ch;font-size:1.1rem}.when{margin-top:10px;font-size:.95rem}
 .pic .wide{object-fit:cover}a.reset{width:fit-content;text-decoration:none;display:flex;align-items:center}.also{margin-top:48px}
 .topics{display:flex;flex-wrap:wrap;gap:10px;margin:0}#topics{margin-top:44px}.topics a{display:flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--tint);font-weight:650;text-decoration:none}.topics a:hover{text-decoration:underline}
+.card .by{margin-inline:4px;min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:650;font-size:.95rem}.card .by:hover{text-decoration:underline}
+
+/* Page of one game: its offers, then Steam's price in every country. */
+.game,.sheet{max-width:960px}.game .reset{margin:4px 0 0;text-align:center;align-content:center}.game .price b{font-size:2rem}.game .at{font-size:1.15rem}.game summary{font-size:1.05rem}.rule{max-width:68ch;margin-top:14px}
+.sheet{border:2px solid var(--line);border-radius:var(--r);background:var(--card);padding:6px 14px}.sheet details{font-size:1rem;margin:0}.sheet summary{border-top:1px solid var(--line)}
+.world{width:100%;border-collapse:collapse}.world :is(th,td){padding:11px 6px;text-align:start;vertical-align:top;font-weight:400}.world tr+tr>*{border-top:1px solid var(--line)}
+.world th:first-child{width:46%;font-weight:650;overflow-wrap:anywhere;hyphens:auto}.world td{white-space:nowrap}.world thead th{color:var(--soft);font-size:.92rem;font-weight:500!important}.world small{color:var(--soft);font-size:.86rem;font-weight:400}.world small{display:block;margin-top:3px}[dir=rtl] .world td small{text-align:right}[dir=rtl] .price small{text-align:right}.world .own{text-align:end}
+.sheet details thead{position:absolute;clip-path:inset(50%)}.world .mine>*{background:var(--tint);border-color:transparent}.world .mine>:first-child{border-start-start-radius:14px;border-end-start-radius:14px;padding-inline-start:12px}.world .mine>:last-child{border-start-end-radius:14px;border-end-end-radius:14px;padding-inline-end:12px}
+@media(max-width:560px){.sheet{padding-inline:8px}.world :is(th,td){padding-inline:4px;font-size:.95rem}.world th:first-child{width:38%}}
+@media(min-width:821px){.game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 28px;padding:16px 18px 18px}.game details{padding-top:18px}}
 .langs a{display:inline-block;padding:8px 14px 8px 0}
 
 /* The shooter and the target stand on the sheet below. */

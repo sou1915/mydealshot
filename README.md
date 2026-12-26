@@ -45,6 +45,18 @@ Une page de moins de 4 jeux reste en ligne, mais sort du plan du site et demande
 
 `public/google03cc51a739028369.html` prouve à Google Search Console que le site est à nous : ne pas le supprimer.
 
+## Une page par jeu connu
+
+`data/game-list.json` contient les jeux qui ont leur page, en promo ou non : numéro Steam (`id`), numéro CheapShark (`cheapshark`), adresse (`slug`, à ne jamais changer) et nom.
+Adresses : `/fr/jeu/elden-ring/`, `/en/game/elden-ring/`, etc. Le code est dans `src/games.mjs` (données) et `src/game-page.mjs` (page), les textes dans `src/game-words.mjs`.
+
+- Chaque page montre le meilleur prix du moment, les autres magasins, le prix le plus bas relevé par CheapShark et le prix Steam dans chaque pays. Dans le navigateur, le pays du visiteur passe en premier et les prix sont convertis dans sa monnaie.
+- `data/game-prices.json` est réécrit à chaque mise à jour. Si CheapShark ou Steam ne répond pas, les derniers prix restent 48 heures, puis disparaissent ; une page sans prix n'est plus proposée à Google.
+- `history` garde le meilleur prix américain à chaque changement, depuis le 26 décembre 2026. Il n'est pas encore affiché : il servira pour une courbe des prix.
+- Une offre dont le prix normal n'est pas celui de Steam est écartée (autre édition). `since` écarte un prix record plus ancien que le jeu, par exemple pour Resident Evil 4, que CheapShark confond avec l'ancien.
+
+Pour ajouter un jeu : chercher son numéro CheapShark avec `https://www.cheapshark.com/api/1.0/games?steamAppID=NUMÉRO_STEAM`, puis ajouter une ligne à la liste.
+
 ## Logo et couleurs
 
 Violet et vert citron ; toutes les couleurs (clair et sombre) sont en haut de `public/style.css`, plus `theme-color` dans `index.html`, `app.js` et `src/pages.mjs`.

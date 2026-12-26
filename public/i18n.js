@@ -25,7 +25,7 @@ const arGames = (n) => n === 1 ? 'لعبة واحدة' : n === 2 ? 'لعبتان
 
 export const TEXT = {
   fr: {
-    steamFor: 'Prix Steam pour', usPrice: (m) => m ? `Prix aux États-Unis : ${m}` : 'Prix aux États-Unis', usOthers: 'Autres magasins : prix aux États-Unis', where: (c) => `Prix Steam pour : ${c}. Autres magasins : prix aux États-Unis.`, usOnly: 'Prix aux États-Unis, en dollars.',
+    byCountry: 'Prix par pays', steamFor: 'Prix Steam pour', usPrice: (m) => m ? `Prix aux États-Unis : ${m}` : 'Prix aux États-Unis', usOthers: 'Autres magasins : prix aux États-Unis', where: (c) => `Prix Steam pour : ${c}. Autres magasins : prix aux États-Unis.`, usOnly: 'Prix aux États-Unis, en dollars.',
     usConverted: '≈ : prix aux États-Unis converti, hors taxes. Le magasin peut afficher un autre prix dans votre pays.', rate: (eq, d) => `${eq} au taux du ${d}`,
     ad: 'Publicité', genre: 'Genre', allGenres: 'Tous les genres', genres: { action: 'Action', adventure: 'Aventure', rpg: 'RPG', strategy: 'Stratégie', simulation: 'Simulation', sports: 'Sport', racing: 'Course', casual: 'Décontracté', indie: 'Indépendant', mmo: 'MMO' },
     title: 'MyDealShot, jeux PC à -50 % et plus', description: 'Les jeux PC à moitié prix ou moins, avec le meilleur prix trouvé pour chaque jeu, et les jeux gratuits du moment.',
@@ -44,7 +44,7 @@ export const TEXT = {
     sources: 'Données :', independent: 'MyDealShot n’est affilié à aucun de ces sites.', visits: 'Visites comptées sans cookies, avec GoatCounter.',
   },
   ar: {
-    steamFor: 'أسعار Steam في', usPrice: (m) => m ? `السعر في الولايات المتحدة: ${m}` : 'السعر في الولايات المتحدة', usOthers: 'المتاجر الأخرى: الأسعار في الولايات المتحدة', where: (c) => `أسعار Steam في ${c}. المتاجر الأخرى: الأسعار في الولايات المتحدة.`, usOnly: 'الأسعار في الولايات المتحدة، بالدولار.',
+    byCountry: 'السعر حسب البلد', steamFor: 'أسعار Steam في', usPrice: (m) => m ? `السعر في الولايات المتحدة: ${m}` : 'السعر في الولايات المتحدة', usOthers: 'المتاجر الأخرى: الأسعار في الولايات المتحدة', where: (c) => `أسعار Steam في ${c}. المتاجر الأخرى: الأسعار في الولايات المتحدة.`, usOnly: 'الأسعار في الولايات المتحدة، بالدولار.',
     usConverted: '≈ : السعر الأمريكي بعد التحويل، دون الضرائب. قد يعرض المتجر سعرًا آخر في بلدك.', rate: (eq, d) => `${eq} بسعر صرف ${d}`,
     ad: 'إعلان', genre: 'النوع', allGenres: 'كل الأنواع', genres: { action: 'أكشن', adventure: 'مغامرات', rpg: 'تقمص أدوار', strategy: 'استراتيجية', simulation: 'محاكاة', sports: 'رياضة', racing: 'سباقات', casual: 'خفيفة', indie: 'مستقلة', mmo: 'جماعية ضخمة' },
     title: 'MyDealShot، ألعاب PC بخصم 50% أو أكثر', description: 'ألعاب PC بنصف السعر أو أقل، مع أفضل سعر وجدناه لكل لعبة، والألعاب المجانية حاليًا.',
@@ -63,7 +63,7 @@ export const TEXT = {
     sources: 'مصادر البيانات:', independent: 'موقع MyDealShot غير تابع لأي من هذه المواقع.', visits: 'تُحسب الزيارات بدون ملفات تعريف الارتباط، عبر GoatCounter.',
   },
   en: {
-    steamFor: 'Steam prices for', usPrice: (m) => m ? `US price: ${m}` : 'US price', usOthers: 'Other stores: US prices', where: (c) => `Steam prices for ${c}. Other stores: US prices.`, usOnly: 'US prices, in dollars.',
+    byCountry: 'Price by country', steamFor: 'Steam prices for', usPrice: (m) => m ? `US price: ${m}` : 'US price', usOthers: 'Other stores: US prices', where: (c) => `Steam prices for ${c}. Other stores: US prices.`, usOnly: 'US prices, in dollars.',
     usConverted: '≈ : US price converted, before tax. The store may show another price in your country.', rate: (eq, d) => `${eq} at the rate of ${d}`,
     ad: 'Ad', genre: 'Genre', allGenres: 'All genres', genres: { action: 'Action', adventure: 'Adventure', rpg: 'RPG', strategy: 'Strategy', simulation: 'Simulation', sports: 'Sports', racing: 'Racing', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
     title: 'MyDealShot, PC games at 50% off or more', description: 'PC games at half price or less, with the best price found for each one, plus the games that are free right now.',
@@ -82,7 +82,7 @@ export const TEXT = {
     sources: 'Data:', independent: 'MyDealShot is not affiliated with any of these sites.', visits: 'Visits are counted without cookies, using GoatCounter.',
   },
   es: {
-    steamFor: 'Precios de Steam para', usPrice: (m) => m ? `Precio en EE. UU.: ${m}` : 'Precio en EE. UU.', usOthers: 'Otras tiendas: precios en EE. UU.', where: (c) => `Precios de Steam para ${c}. Otras tiendas: precios en EE. UU.`, usOnly: 'Precios de EE. UU., en dólares.',
+    byCountry: 'Precio por país', steamFor: 'Precios de Steam para', usPrice: (m) => m ? `Precio en EE. UU.: ${m}` : 'Precio en EE. UU.', usOthers: 'Otras tiendas: precios en EE. UU.', where: (c) => `Precios de Steam para ${c}. Otras tiendas: precios en EE. UU.`, usOnly: 'Precios de EE. UU., en dólares.',
     usConverted: '≈ : precio de EE. UU. convertido, sin impuestos. La tienda puede mostrar otro precio en tu país.', rate: (eq, d) => `${eq} al cambio del ${d}`,
     ad: 'Publicidad', genre: 'Género', allGenres: 'Todos los géneros', genres: { action: 'Acción', adventure: 'Aventura', rpg: 'Rol', strategy: 'Estrategia', simulation: 'Simulación', sports: 'Deportes', racing: 'Carreras', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
     title: 'MyDealShot, juegos de PC al -50 % o más', description: 'Juegos de PC a mitad de precio o menos, con el mejor precio encontrado para cada uno, y los juegos gratis del momento.',
@@ -101,7 +101,7 @@ export const TEXT = {
     sources: 'Datos:', independent: 'MyDealShot no está afiliado a ninguno de estos sitios.', visits: 'Las visitas se cuentan sin cookies, con GoatCounter.',
   },
   pt: {
-    steamFor: 'Preços da Steam para', usPrice: (m) => m ? `Preço nos EUA: ${m}` : 'Preço nos EUA', usOthers: 'Outras lojas: preços nos EUA', where: (c) => `Preços da Steam para: ${c}. Outras lojas: preços nos EUA.`, usOnly: 'Preços nos EUA, em dólares.',
+    byCountry: 'Preço por país', steamFor: 'Preços da Steam para', usPrice: (m) => m ? `Preço nos EUA: ${m}` : 'Preço nos EUA', usOthers: 'Outras lojas: preços nos EUA', where: (c) => `Preços da Steam para: ${c}. Outras lojas: preços nos EUA.`, usOnly: 'Preços nos EUA, em dólares.',
     usConverted: '≈ : preço dos EUA convertido, sem impostos. A loja pode mostrar outro preço no seu país.', rate: (eq, d) => `${eq} na cotação de ${d}`,
     ad: 'Publicidade', genre: 'Gênero', allGenres: 'Todos os gêneros', genres: { action: 'Ação', adventure: 'Aventura', rpg: 'RPG', strategy: 'Estratégia', simulation: 'Simulação', sports: 'Esportes', racing: 'Corrida', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
     title: 'MyDealShot, jogos de PC com 50% de desconto ou mais', description: 'Jogos de PC pela metade do preço ou menos, com o melhor preço encontrado para cada um, e os jogos grátis do momento.',
@@ -120,7 +120,7 @@ export const TEXT = {
     sources: 'Dados:', independent: 'O MyDealShot não é afiliado a nenhum destes sites.', visits: 'As visitas são contadas sem cookies, com o GoatCounter.',
   },
   de: {
-    steamFor: 'Steam-Preise für', usPrice: (m) => m ? `US-Preis: ${m}` : 'US-Preis', usOthers: 'Andere Shops: US-Preise', where: (c) => `Steam-Preise für: ${c}. Andere Shops: US-Preise.`, usOnly: 'US-Preise in Dollar.',
+    byCountry: 'Preis je Land', steamFor: 'Steam-Preise für', usPrice: (m) => m ? `US-Preis: ${m}` : 'US-Preis', usOthers: 'Andere Shops: US-Preise', where: (c) => `Steam-Preise für: ${c}. Andere Shops: US-Preise.`, usOnly: 'US-Preise in Dollar.',
     usConverted: '≈ : umgerechneter US-Preis ohne Steuern. In deinem Land kann der Shop einen anderen Preis zeigen.', rate: (eq, d) => `${eq} zum Kurs vom ${d}`,
     ad: 'Anzeige', genre: 'Genre', allGenres: 'Alle Genres', genres: { action: 'Action', adventure: 'Abenteuer', rpg: 'Rollenspiel', strategy: 'Strategie', simulation: 'Simulation', sports: 'Sport', racing: 'Rennspiel', casual: 'Casual', indie: 'Indie', mmo: 'MMO' },
     title: 'MyDealShot, PC-Spiele ab 50 % Rabatt', description: 'PC-Spiele zum halben Preis oder weniger, mit dem besten gefundenen Preis für jedes Spiel, dazu die gerade kostenlosen Spiele.',
@@ -139,7 +139,7 @@ export const TEXT = {
     sources: 'Daten:', independent: 'MyDealShot ist mit keiner dieser Seiten verbunden.', visits: 'Besuche werden ohne Cookies gezählt, mit GoatCounter.',
   },
   tr: {
-    steamFor: 'Steam fiyatları:', usPrice: (m) => m ? `ABD fiyatı: ${m}` : 'ABD fiyatı', usOthers: 'Diğer mağazalar: ABD fiyatları', where: (c) => `Steam fiyatları: ${c}. Diğer mağazalar: ABD fiyatları.`, usOnly: 'ABD fiyatları, dolar olarak.',
+    byCountry: 'Ülkelere göre fiyat', steamFor: 'Steam fiyatları:', usPrice: (m) => m ? `ABD fiyatı: ${m}` : 'ABD fiyatı', usOthers: 'Diğer mağazalar: ABD fiyatları', where: (c) => `Steam fiyatları: ${c}. Diğer mağazalar: ABD fiyatları.`, usOnly: 'ABD fiyatları, dolar olarak.',
     usConverted: '≈ : çevrilmiş ABD fiyatı, vergi hariç. Mağaza, ülkende farklı bir fiyat gösterebilir.', rate: (eq, d) => `${eq} (${d} kuru)`,
     ad: 'Reklam', genre: 'Tür', allGenres: 'Tüm türler', genres: { action: 'Aksiyon', adventure: 'Macera', rpg: 'RPG', strategy: 'Strateji', simulation: 'Simülasyon', sports: 'Spor', racing: 'Yarış', casual: 'Basit eğlence', indie: 'Bağımsız', mmo: 'MMO' },
     title: 'MyDealShot, %50 ve üzeri indirimli PC oyunları', description: 'Yarı fiyatına veya daha ucuza PC oyunları, her oyun için bulunan en iyi fiyat ve şu an ücretsiz olan oyunlar.',
@@ -158,7 +158,7 @@ export const TEXT = {
     sources: 'Veriler:', independent: 'MyDealShot’ın bu sitelerin hiçbiriyle bağlantısı yoktur.', visits: 'Ziyaretler GoatCounter ile çerez kullanılmadan sayılır.',
   },
   id: {
-    steamFor: 'Harga Steam untuk', usPrice: (m) => m ? `Harga di AS: ${m}` : 'Harga di AS', usOthers: 'Toko lain: harga di AS', where: (c) => `Harga Steam untuk ${c}. Toko lain: harga di AS.`, usOnly: 'Harga di AS, dalam dolar.',
+    byCountry: 'Harga per negara', steamFor: 'Harga Steam untuk', usPrice: (m) => m ? `Harga di AS: ${m}` : 'Harga di AS', usOthers: 'Toko lain: harga di AS', where: (c) => `Harga Steam untuk ${c}. Toko lain: harga di AS.`, usOnly: 'Harga di AS, dalam dolar.',
     usConverted: '≈ : harga di AS yang dikonversi, belum termasuk pajak. Toko bisa menampilkan harga lain di negaramu.', rate: (eq, d) => `${eq} dengan kurs ${d}`,
     ad: 'Iklan', genre: 'Genre', allGenres: 'Semua genre', genres: { action: 'Aksi', adventure: 'Petualangan', rpg: 'RPG', strategy: 'Strategi', simulation: 'Simulasi', sports: 'Olahraga', racing: 'Balapan', casual: 'Kasual', indie: 'Indie', mmo: 'MMO' },
     title: 'MyDealShot, game PC diskon 50% atau lebih', description: 'Game PC setengah harga atau lebih murah, dengan harga terbaik yang ditemukan untuk tiap game, plus game yang sedang gratis.',

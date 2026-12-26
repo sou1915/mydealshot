@@ -29,4 +29,7 @@ export const TOPICS = [
   T('indie', ['jeux-independants', 'Jeux indépendants'], ['indie-games', 'Indie games'], ['juegos-indie', 'Juegos indie'], 'ألعاب مستقلة',
     { pt: ['jogos-indie', 'Jogos indie'], de: ['indie-spiele', 'Indie-Spiele'], tr: ['bagimsiz-oyunlar', 'Bağımsız oyunlar'], id: ['game-indie', 'Game indie'] }),
 ];
+// The page of one game, shaped like a topic so that the same functions build its addresses.
+const GAME = { fr: 'jeu', en: 'game', es: 'juego', pt: 'jogo', de: 'spiel', tr: 'oyun', id: 'game', ar: 'game' };
+export const gameTopic = (slug, title) => ({ key: 'game', slug: Object.fromEntries(Object.entries(GAME).map(([l, word]) => [l, `${word}/${slug}`])), name: Object.fromEntries(Object.keys(GAME).map((l) => [l, title])) });
 export const pathOf = (topic, lang) => `/${lang}/${topic ? topic.slug[lang] + '/' : ''}`;

@@ -15,16 +15,16 @@ for (const f of files) await writeFile(new URL(f, to), text[f].replaceAll('__V__
 const csp = text['index.html'].match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)[0];
 await writeFile(new URL('index.html', to), text['index.html'].replaceAll('__V__', version)
   .replace('<!--HREFLANG-->', hreflang(null)).replace('<!--TOPICS-->', topicLinks('fr', null)));
-const pages = renderPages(JSON.parse(await readFile(new URL('data/deals.json', from), 'utf8')), csp);
+const saved = (name) => readFile(new URL(`../data/${name}.json`, import.meta.url), 'utf8').then(JSON.parse).catch(() => ({}));
+const [regions, prices, { date, usd }] = await Promise.all(['steam-prices', 'game-prices', 'rates'].map(saved)), list = await saved('game-list');
+const pages = renderPages(JSON.parse(await readFile(new URL('data/deals.json', from), 'utf8')), csp, Date.now(), { list, prices, rates: usd });
 for (const [path, body] of pages) {
   const file = fileURLToPath(new URL(path, to));
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, body.replaceAll('__V__', version));
 }
-console.log(`${pages.size - 2} topic pages`);
-const regions = await readFile(new URL('../data/steam-prices.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => ({}));
+console.log(`${pages.size - 2} pages for topics and games`);
 await mkdir(new URL('data/steam/', to), { recursive: true });
-const { date, usd } = await readFile(new URL('../data/rates.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => ({}));
 if (date) await writeFile(new URL('data/rates.json', to), JSON.stringify({ date, usd }));
 for (const [region, { c, p }] of Object.entries(regions)) await writeFile(new URL(`data/steam/${region}.json`, to), JSON.stringify({ c, p }));
 await writeFile(new URL('version.json', to), JSON.stringify({ version }));

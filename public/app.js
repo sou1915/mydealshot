@@ -1,5 +1,5 @@
 import { groupDeals } from './group.js?v=__V__';
-import { TOPICS, pathOf } from './topics.js?v=__V__';
+import { TOPICS, gameTopic, pathOf } from './topics.js?v=__V__';
 import { validAds, withAds } from './ads.js?v=__V__';
 import { COUNTRIES, countryName, countryOf, loadPlace, localize, placeOf, worth } from './local.js?v=__V__';
 import { compare, el, link, ltr, money, priceTag, rateLine, usNote } from './card.js?v=__V__';
@@ -44,6 +44,7 @@ function card(d) {
   const main = link('', d, picture(d.image), el('h3', '', d.title), el('span', 'row', price(d), el('span', 'at', d.store)), rating(d) && el('span', 'note', rating(d)), ends(d), usNote(lang, t, d));
   const c = el('article', 'card', ltr(el('span', 'tag', percent(d.discount))), main);
   const others = compare(lang, t, d); if (others) c.append(others);
+  if (d.page) { const by = el('a', 'by', t.byCountry); by.href = pathOf(gameTopic(d.page), lang); c.append(by); }
   return c;
 }
 function adCard(a) {

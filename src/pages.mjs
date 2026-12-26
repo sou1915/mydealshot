@@ -1,11 +1,12 @@
 // Builds one plain HTML page per topic and language, plus the sitemap.
 import { groupDeals } from '../public/group.js';
 import { NAMES, TEXT, dateLocale, formatMoney, formatPercent } from '../public/i18n.js';
-import { TOPICS, pathOf } from '../public/topics.js';
+import { TOPICS, gameTopic, pathOf } from '../public/topics.js';
+import { esc, gameContent, gameLinks } from './game-page.mjs';
+import { GAME_WORDS } from './game-words.mjs';
 export const SITE = 'https://mydealshot.net';
 const LANGS = Object.keys(NAMES), MIN_GAMES = 4, MAX_CARDS = 60;
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const known = (a, b) => b.reviews - a.reviews || b.discount - a.discount;
 const RULES = { free: (d) => d.price === 0, under5: (d) => d.price > 0 && d.price < 5, off90: (d) => d.price > 0 && d.discount >= 90 };
 const ruleOf = (topic) => topic ? RULES[topic.key] ?? ((d) => d.price > 0 && d.genres.includes(topic.key)) : (d) => d.price > 0;
@@ -45,7 +46,7 @@ function card(d, lang, day) {
   const offers = d.offers.map((o) => [o.store, o.price, o.oldPrice, o.discount, o.url, o.appId]); // page.js prices them for the visitor's country
   return `<article class="card" data-offers="${esc(JSON.stringify(offers))}"><span class="tag" dir="ltr">${formatPercent(lang, d.discount)}</span><a ${link}><span class="pic">${img}</span><h3>${esc(d.title)}</h3>`
     + `<span class="row"><span class="price"><b dir="ltr">${esc(formatMoney(lang, d.price, d.currency))}</b><s dir="ltr">${esc(formatMoney(lang, d.oldPrice, d.currency))}</s></span><span class="at">${esc(d.store)}</span></span>`
-    + (d.rating && d.reviews >= 50 ? `<span class="note">${esc(t.positive(d.rating))}</span>` : '') + (d.endsAt ? `<span class="note">${esc(t.until(day(d.endsAt)))}</span>` : '') + `</a>${rest}</article>`;
+    + (d.rating && d.reviews >= 50 ? `<span class="note">${esc(t.positive(d.rating))}</span>` : '') + (d.endsAt ? `<span class="note">${esc(t.until(day(d.endsAt)))}</span>` : '') + `</a>${rest}${d.page ? `<a class="by" href="${pathOf(gameTopic(d.page, d.title), lang)}">${esc(t.byCountry)}</a>` : ''}</article>`;
 }
 function facts(list, topic, lang, day) {
   const w = WORDS[lang], b = (s) => `<bdi>${esc(s)}</bdi>`, money = (n, d) => b(formatMoney(lang, n, d.currency));
@@ -66,33 +67,35 @@ const alternates = (topic) => [...LANGS.map((l) => [l, SITE + pathOf(topic, l)])
 export const hreflang = (topic) => alternates(topic).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`).join('\n');
 export const topicLinks = (lang, except) => [null, ...TOPICS].filter((x) => x !== except).map((x) => `<a href="${pathOf(x, lang)}">${esc(x ? x.name[lang] : WORDS[lang].hub)}</a>`).join('');
 
-function page(topic, lang, list, stamp, csp) {
-  const t = TEXT[lang], w = WORDS[lang], zone = 'UTC';
-  const day = (d) => new Date(d).toLocaleDateString(dateLocale(lang), { day: 'numeric', month: 'long', timeZone: zone });
-  const month = new Date(stamp).toLocaleDateString(dateLocale(lang), { month: 'long', year: 'numeric', timeZone: zone });
-  const name = topic ? topic.name[lang] : w.hub, heading = topic && !RULES[topic.key] ? `${name} ${w.deals}` : name;
-  const text = facts(list, topic, lang, day), plain = text.join(' ').replace(/<\/?bdi>/g, '');
-  const game = topic && list.find((d) => /steamstatic|gamerpower/.test(d.image ?? ''))?.image;
-  const image = game ? game.replace('capsule_231x87', 'header') : `${SITE}/preview-2.png`; // shown when the link is shared
-  const updated = new Date(stamp).toLocaleString(dateLocale(lang), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: zone });
+function selection(topic, lang, list, games, day, month) {
+  const w = WORDS[lang], name = topic ? topic.name[lang] : w.hub, heading = topic && !RULES[topic.key] ? `${name} ${w.deals}` : name;
+  const picture = topic && list.find((d) => /steamstatic|gamerpower/.test(d.image ?? ''))?.image, known = topic ? games.filter((g) => g.genres.includes(topic.key)) : games;
+  return { heading, title: heading + w.month(month), text: facts(list, topic, lang, day), usd: topic?.key !== 'free' && list.length > 0, index: list.length >= MIN_GAMES, data: '',
+    image: picture?.replace('capsule_231x87', 'header'), body: `<div id="grid">${list.slice(0, MAX_CARDS).map((d) => card(d, lang, day)).join('\n')}</div>
+    <a class="reset" href="/?lang=${lang}#promos">${esc(w.app)}</a>${known.length ? `\n    <h2 class="also">${esc(GAME_WORDS[lang].known)}</h2>\n    <nav class="topics">${gameLinks(known, lang)}</nav>` : ''}` };
+}
+function page(topic, lang, { heading, title, text, usd, index, image, body, data }, stamp, csp) {
+  if (lang === 'fr') { const keep = (s) => s.replace(/ ([:;?!])/g, '\u00a0$1'); heading = keep(heading); text = text.map(keep); } // no line starts with a colon
+  const t = TEXT[lang], w = WORDS[lang], plain = text.join(' ').replace(/<[^>]*>/g, '');
+  const updated = new Date(stamp).toLocaleString(dateLocale(lang), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
 <head>
 <meta charset="utf-8">
 ${csp}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(heading + w.month(month))} | MyDealShot</title>
+<title>${esc(title)} | MyDealShot</title>
 <meta name="description" content="${plain}">
-${list.length < MIN_GAMES ? '<meta name="robots" content="noindex,follow">\n' : ''}<link rel="canonical" href="${SITE}${pathOf(topic, lang)}">
+${!index ? '<meta name="robots" content="noindex,follow">\n' : ''}<link rel="canonical" href="${SITE}${pathOf(topic, lang)}">
 ${hreflang(topic)}
 <meta property="og:title" content="${esc(heading)}"><meta property="og:description" content="${plain}">
 <meta property="og:url" content="${SITE}${pathOf(topic, lang)}"><meta property="og:type" content="website"><meta property="og:site_name" content="MyDealShot">
-<meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${esc(image ?? `${SITE}/preview-2.png`)}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5a34d6">
 <script src="/first.js?v=__V__"></script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v=__V__">
-</head>
+${data}</head>
 <body data-dark-label="${esc(t.dark)}" data-light-label="${esc(t.light)}">
 <header class="band hero short">
   <nav>
@@ -101,14 +104,13 @@ ${hreflang(topic)}
     <button class="ctl" id="theme" type="button" aria-label="${esc(t.dark)}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
   </nav>
   <h1>${esc(heading)}</h1>
-  <p class="facts">${text.join(' ')}${topic?.key === 'free' || !list.length ? '' : ` ${esc(t.usOnly)}`}</p>
+  <p class="facts">${text.join(' ')}${usd ? ` ${esc(t.usOnly)}` : ''}</p>
   <p class="when">${esc(t.updated(updated))} UTC</p>
   <p class="when" id="where" hidden></p>
 </header>
 <main>
   <section class="band" id="promos">
-    <div id="grid">${list.slice(0, MAX_CARDS).map((d) => card(d, lang, day)).join('\n')}</div>
-    <a class="reset" href="/?lang=${lang}#promos">${esc(w.app)}</a>
+    ${body}
     <h2 class="also">${esc(w.more)}</h2>
     <nav class="topics">${topicLinks(lang, topic)}</nav>
   </section>
@@ -126,18 +128,31 @@ ${hreflang(topic)}
 </html>
 `;
 }
-export function renderPages(data, csp, now = Date.now()) {
-  const games = groupDeals(data.deals.filter((d) => !d.endsAt || Date.parse(d.endsAt) > now)).sort(known);
-  const files = new Map(), urls = [];
+// known: { list, prices, rates } for the pages of the well-known games.
+export function renderPages(data, csp, now = Date.now(), { list: names = [], prices = {}, rates = {} } = {}) {
+  const deals = groupDeals(data.deals.filter((d) => !d.endsAt || Date.parse(d.endsAt) > now)).sort(known);
+  const games = names.filter((g) => prices[g.id]).map((g) => ({ ...g, genres: prices[g.id].genres ?? [] }));
+  const files = new Map(), urls = [], stamp = data.generatedAt;
+  const add = (topic, lang, content) => {
+    files.set(`${pathOf(topic, lang).slice(1)}index.html`, page(topic, lang, content, stamp, csp));
+    if (content.index) urls.push([topic, SITE + pathOf(topic, lang)]);
+  };
+  const date = (lang, options) => (d) => new Date(d).toLocaleDateString(dateLocale(lang), { timeZone: 'UTC', month: 'long', ...options });
   for (const topic of [null, ...TOPICS]) {
-    const list = games.filter(ruleOf(topic));
+    const list = deals.filter(ruleOf(topic));
     if (topic?.key === 'free') list.sort((a, b) => (Date.parse(a.endsAt) || Infinity) - (Date.parse(b.endsAt) || Infinity) || b.oldPrice - a.oldPrice);
+    for (const lang of LANGS) add(topic, lang, selection(topic, lang, list, games, date(lang, { day: 'numeric' }), date(lang, { year: 'numeric' })(stamp)));
+  }
+  for (const item of games) {
+    const topic = gameTopic(item.slug, item.title), alike = (g) => g.genres.filter((x) => item.genres.includes(x)).length;
+    const related = games.filter((g) => g !== item).sort((a, b) => alike(b) - alike(a)).slice(0, 12), end = data.deals.find((d) => d.store === 'Steam' && d.page === item.slug && Date.parse(d.endsAt) > now)?.endsAt;
     for (const lang of LANGS) {
-      files.set(`${pathOf(topic, lang).slice(1)}index.html`, page(topic, lang, list, data.generatedAt, csp));
-      if (list.length >= MIN_GAMES) urls.push([topic, SITE + pathOf(topic, lang)]);
+      const w = GAME_WORDS[lang], until = end && TEXT[lang].until(date(lang, { day: 'numeric' })(end));
+      const content = gameContent(item, prices[item.id], lang, { rates, related, until, day: date(lang, { day: 'numeric', year: 'numeric' }) });
+      add(topic, lang, { ...content, heading: w.h1(item.title), title: w.title(item.title), image: prices[item.id].image });
     }
   }
-  const entry = (topic, loc) => `<url><loc>${loc}</loc><lastmod>${data.generatedAt.slice(0, 10)}</lastmod>${alternates(topic).map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${u}"/>`).join('')}</url>`;
+  const entry = (topic, loc) => `<url><loc>${loc}</loc><lastmod>${stamp.slice(0, 10)}</lastmod>${alternates(topic).map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${u}"/>`).join('')}</url>`;
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[entry(null, `${SITE}/`), ...urls.map(([t, u]) => entry(t, u))].join('\n')}\n</urlset>\n`);
   files.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   return files;

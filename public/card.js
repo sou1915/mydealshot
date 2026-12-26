@@ -11,7 +11,7 @@ export const money = (lang, n, d) => d.approx && n ? `≈ ${formatMoney(lang, ro
 export function priceTag(lang, d, { own, rates }) {
   const extra = d.price > 0 && own !== d.currency && rates[own] ? ltr(el('small', '', `≈ ${formatMoney(lang, round(worth(d) * rates[own]), own)}`)) : null;
   const now = money(lang, d.price, d);
-  return el('span', now.length > 10 ? 'price long' : 'price', ltr(el('b', '', now)), ltr(el('s', '', formatMoney(lang, d.approx ? round(d.oldPrice) : d.oldPrice, d.currency))), extra);
+  return el('span', now.length > 10 ? 'price long' : 'price', ltr(el('b', '', now)), d.oldPrice > d.price ? ltr(el('s', '', formatMoney(lang, d.approx ? round(d.oldPrice) : d.oldPrice, d.currency))) : null, extra);
 }
 export const usNote = (lang, t, d) => !d.abroad || !d.price ? null : el('span', 'note', d.approx ? t.usPrice(`\u2066${formatMoney(lang, d.worth, 'USD')}\u2069`) : t.usPrice());
 export function compare(lang, t, d) {

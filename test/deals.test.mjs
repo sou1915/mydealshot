@@ -21,6 +21,9 @@ import { validAds, withAds } from '../public/ads.js';
 import { GENRES, addGenres, baseTitle, pick } from '../src/genres.mjs';
 import { NAMES, TEXT, detect } from '../public/i18n.js';
 import { visitUrl, withoutSource } from '../public/visits.js';
+import { linkDeals, readShop, updateGames } from '../src/games.mjs';
+import { gameTopic, pathOf } from '../public/topics.js';
+import { world } from '../src/game-page.mjs';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
 const deal = (o) => makeDeal({ source: 's', id: 1, title: 'A', store: 'X', category: 'Tech', price: 40, oldPrice: 100, url: 'https://x.test/a', ...o });
@@ -209,4 +212,50 @@ test('visits: only the page, the source and the screen width are sent', () => {
   assert.deepEqual(at('https://mydealshot.net/en/rpg-games/', { referrer: 'https://www.google.com/search?q=private' })[1], { p: '/en/rpg-games/', r: 'https://www.google.com/search' });
   for (const referrer of ['', 'https://mydealshot.net/en/', 'not an address']) assert.deepEqual(at('https://mydealshot.net/', { referrer })[1], { p: '/' });
   assert.equal(withoutSource('https://mydealshot.net/?ref=discord&lang=en&utm_source=a'), 'https://mydealshot.net/?lang=en');
+});
+const shopGame = (o = {}) => ({ cheapestPriceEver: { price: '4.99', date: Date.parse('2020-06-08') / 1000 }, deals: [{ storeID: '1', dealID: 's', price: '10.00', retailPrice: '40.00' }, { storeID: '7', dealID: 'g', price: '9.00', retailPrice: '40.00' }, { storeID: '7', dealID: 'old', price: '5.00', retailPrice: '20.00' }], ...o });
+const shopNames = new Map([['1', 'Steam'], ['7', 'GOG']]);
+test('game pages: another edition or an older game of the same name never sets the price', () => {
+  const r = readShop(shopGame(), shopNames, 40, '2023-03-24');
+  assert.deepEqual(r.offers.map((o) => [o.store, o.price]), [['GOG', 9]]); assert.equal(r.low, null);
+  assert.deepEqual(readShop(shopGame(), shopNames, 40).low, { price: 4.99, date: '2020-06-08' });
+});
+test('game pages: last good prices survive an outage for two days, then disappear', async () => {
+  const list = [{ id: 1, cheapshark: 50, slug: 'a', title: 'A' }], steam = { us: { 1: ['USD', 900, 4000] }, uah: { 1: ['UAH', 10000, 40000] } }, hours = (n) => now + n * 3600e3;
+  const fetchShops = async () => ({ names: shopNames, games: { 50: shopGame({ cheapestPriceEver: { price: '9.50', date: 1700000000 } }) } }), down = async () => { throw new Error('down'); };
+  const fetchAbout = async () => ({ image: 'https://x.test/a.jpg', reviews: 5, genres: ['rpg'] });
+  const one = (await updateGames(list, {}, steam, { now, fetchShops, fetchAbout })).games;
+  assert.deepEqual(one[1].low, { price: 9, date: new Date(now).toISOString().slice(0, 10) }); assert.equal(one[1].history.length, 1); assert.deepEqual(one[1].genres, ['rpg']);
+  const two = await updateGames(list, one, {}, { now: hours(1), fetchShops: down, fetchAbout: down });
+  assert.equal(two.errors.length, 2); assert.deepEqual(two.games[1].steam.us.slice(0, 3), ['USD', 900, 4000]); assert.equal(two.games[1].offers.length, 1); assert.equal(two.games[1].history.length, 1);
+  const late = (await updateGames(list, two.games, {}, { now: hours(50), fetchShops: down, fetchAbout })).games;
+  assert.deepEqual([late[1].steam, late[1].offers], [{}, []]);
+  const back = (await updateGames(list, two.games, steam, { now: hours(2), fetchShops, fetchAbout })).games;
+  assert.equal(back[1].steam.us.length, 3); assert.equal(back[1].missing, undefined); assert.equal(back[1].low.date, one[1].low.date);
+});
+test('game pages: Steam prices are kept there even without a discount, never on the main page', async () => {
+  const fetch = async (ids, c) => Object.fromEntries(ids.map((id) => [id, { success: true, data: { price_overview: { currency: c === 'US' ? 'USD' : 'EUR', final: 4000, initial: 4000 } } }]));
+  const r = await addRegions([], {}, { now, fetch, extra: [7] });
+  assert.deepEqual([r.all.us[7], r.all.eur[7]], [['USD', 4000, 4000], ['EUR', 4000, 4000]]); assert.deepEqual(r.regions, {});
+});
+test('game pages: addresses, countries sorted by value, valid page, link from the deals', () => {
+  const list = [{ id: 1, slug: 'a-b', title: 'A & B' }, { id: 2, slug: 'c', title: 'C' }];
+  const prices = { 1: { image: 'https://x.test/a.jpg', genres: ['rpg'], low: { price: 5, date: '2024-01-02' }, offers: [{ store: 'GOG', price: 8, oldPrice: 40, url: 'https://x.test/</script>' }], steam: { us: ['USD', 1000, 4000], eur: ['EUR', 1200, 4000], uah: ['UAH', 20000, 80000], jpy: ['JPY', 100, 200] } }, 2: { genres: ['rpg'], offers: [], steam: {} } };
+  assert.deepEqual(world(prices[1], 'en', { EUR: 0.9, UAH: 40 }).map((r) => [r.region, r.name]), [['uah', 'Ukraine'], ['us', 'United States'], ['eur', 'Eurozone'], ['jpy', 'Japan']]); // no rate for the yen: last
+  const deals = [deal({ title: 'a & b™', price: 3 }), deal({ title: 'Other', price: 3 })]; linkDeals(deals, list); assert.deepEqual(deals.map((d) => d.page), ['a-b', undefined]);
+  const files = renderPages({ generatedAt: new Date(now).toISOString(), deals }, '<meta>', now, { list, prices, rates: { EUR: 0.9, UAH: 40 } });
+  for (const lang of Object.keys(NAMES)) {
+    const path = pathOf(gameTopic('a-b'), lang), html = files.get(`${path.slice(1)}index.html`);
+    assert.match(path, /^\/[a-z]{2}\/[a-z]+\/a-b\/$/); assert.match(html, /<link rel="canonical" href="https:\/\/mydealshot\.net\//); assert.doesNotMatch(html, /undefined|NaN|noindex/);
+    assert.equal(html.match(/<script(?![^>]*\bsrc=)/g).length, 1); // the description for search engines, which is not code
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]); assert.deepEqual([data.name, data.offers.lowPrice, data.offers.highPrice], ['A & B', 8, 10]);
+    assert.match(files.get(`${pathOf(gameTopic('c'), lang).slice(1)}index.html`), /noindex/);
+    assert.ok(files.get(`${pathOf(null, lang).slice(1)}index.html`).includes(`href="${path}"`));
+  }
+  assert.ok(files.get('sitemap.xml').includes('/en/game/a-b/')); assert.ok(!files.get('sitemap.xml').includes('/en/game/c/'));
+});
+test('game list: every address is unique and safe', () => {
+  const list = JSON.parse(readFileSync(new URL('../data/game-list.json', import.meta.url), 'utf8'));
+  for (const k of ['id', 'cheapshark', 'slug']) assert.equal(new Set(list.map((g) => g[k])).size, list.length, k);
+  for (const g of list) assert.match(g.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
 });
