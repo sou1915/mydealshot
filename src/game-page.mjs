@@ -28,6 +28,9 @@ function table(rows, lang) {
 }
 export const gameLinks = (games, lang) => games.map((g) => `<a href="${pathOf(gameTopic(g.slug, g.title), lang)}">${esc(g.title)}</a>`).join('');
 
+// The search box of the pages other than the main one: page.js sends the words to the main page.
+export const findBox = (lang) => `<form class="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input type="search" enterkeyhint="search" placeholder="${esc(TEXT[lang].search)}" aria-label="${esc(TEXT[lang].search)}" autocomplete="off" spellcheck="false"></form>`;
+
 export function gameContent(item, game, lang, { rates, day, until, related }) {
   const t = TEXT[lang], w = GAME_WORDS[lang], b = (s) => `<bdi>${esc(s)}</bdi>`, n = (s) => `<bdi dir="ltr">${esc(s)}</bdi>`, usd = (x) => n(formatMoney(lang, x, 'USD'));
   const offers = offersOf(game, item.id), rows = world(game, lang, rates), best = offers[0], priced = rows.filter((r) => r.usd), low = game.low, text = [];
@@ -43,10 +46,10 @@ export function gameContent(item, game, lang, { rates, day, until, related }) {
   const stores = offers.length > 1 ? `<details open><summary>${esc(t.compare(offers.length))}</summary>${offers.map((o) => `<a href="${esc(o.url)}" target="_blank" rel="noopener nofollow"><span>${esc(o.store)}</span><b dir="ltr">${esc(formatMoney(lang, o.price, 'USD'))}</b></a>`).join('')}</details>` : '';
   const card = `<article class="card game" data-offers="${esc(JSON.stringify(offers.map((o) => [o.store, o.price, o.oldPrice, o.discount, o.url, o.appId])))}"><span class="tag" dir="ltr"${best?.discount ? '' : ' hidden'}>${formatPercent(lang, best?.discount ?? 0)}</span>`
     + lead(`<span class="pic">${game.image ? `<img class="wide" src="${esc(game.image)}" alt="${esc(item.title)}" decoding="async">` : ''}</span>${best ? `<span class="row"><span class="price"><b dir="ltr">${esc(formatMoney(lang, best.price, 'USD'))}</b>${best.discount ? `<s dir="ltr">${esc(formatMoney(lang, best.oldPrice, 'USD'))}</s>` : ''}</span><span class="at">${esc(best.store)}</span></span>`
-      + (until ? `<span class="note">Steam: ${esc(until)}</span>` : '') + `<span class="reset">${esc(w.go)}</span>` : ''}`) + `${stores}</article>`;
+      + (until ? `<span class="note">Steam: ${esc(until)}</span>` : '') + `<span class="reset">${esc(t.go)}</span>` : ''}`) + `${stores}</article>`;
   const countries = rows.length ? `<h2 class="also">${esc(w.world)}</h2><div class="sheet" data-mine="${esc(w.mine)}">${table(rows.slice(0, TOP), lang)}${rows.length > TOP ? `<details><summary>${esc(w.all(rows.length - TOP))}</summary>${table(rows.slice(TOP), lang)}</details>` : ''}</div><p class="note rule">${esc(w.rule)}</p>` : '';
   const data = best && { '@context': 'https://schema.org', '@type': 'Product', name: item.title, image: game.image, category: 'PC game',
     offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: best.price, highPrice: offers.at(-1).price, offerCount: offers.length } };
-  return { text, usd: false, index: Boolean(best), body: `${card}\n${countries}\n<h2 class="also">${esc(w.others)}</h2><nav class="topics">${gameLinks(related, lang)}</nav>`,
+  return { text, usd: false, index: Boolean(best), body: `${card}\n${countries}\n<h2 class="also">${esc(w.others)}</h2>${findBox(lang)}<nav class="topics">${gameLinks(related, lang)}</nav>`,
     data: data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : '' };
 }

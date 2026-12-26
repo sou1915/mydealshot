@@ -12,7 +12,7 @@ const version = createHash('sha256').update(JSON.stringify(text)).digest('hex').
 await rm(to, { recursive: true, force: true });
 await cp(from, to, { recursive: true });
 for (const f of files) await writeFile(new URL(f, to), text[f].replaceAll('__V__', version));
-const csp = text['index.html'].match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)[0];
+const csp = text['index.html'].match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)[0].replace(' https://www.cheapshark.com', ''); // only the main page searches the stores
 await writeFile(new URL('index.html', to), text['index.html'].replaceAll('__V__', version)
   .replace('<!--HREFLANG-->', hreflang(null)).replace('<!--TOPICS-->', topicLinks('fr', null)));
 const saved = (name) => readFile(new URL(`../data/${name}.json`, import.meta.url), 'utf8').then(JSON.parse).catch(() => ({}));
@@ -26,6 +26,12 @@ for (const [path, body] of pages) {
 console.log(`${pages.size - 2} pages for topics and games`);
 await mkdir(new URL('data/steam/', to), { recursive: true });
 if (date) await writeFile(new URL('data/rates.json', to), JSON.stringify({ date, usd }));
-for (const [region, { c, p }] of Object.entries(regions)) await writeFile(new URL(`data/steam/${region}.json`, to), JSON.stringify({ c, p }));
+// g: prices of the games with a page, on sale or not, for the search. The deals (p) stay apart: they match the discount shown.
+const priced = list.filter((g) => prices[g.id]?.steam?.us);
+for (const [region, { c, p }] of Object.entries(regions)) {
+  const g = Object.fromEntries(priced.map(({ id }) => [id, prices[id].steam[region]]).filter(([, x]) => x?.[0] === c).map(([id, [, price, usual]]) => [id, [price, usual]]));
+  await writeFile(new URL(`data/steam/${region}.json`, to), JSON.stringify({ c, p, g }));
+}
+await writeFile(new URL('data/games.json', to), JSON.stringify(Object.fromEntries(priced.map((g) => [g.id, [g.slug, prices[g.id].steam.us[1]]]))));
 await writeFile(new URL('version.json', to), JSON.stringify({ version }));
 console.log(`dist/ version ${version}`);

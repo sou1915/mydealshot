@@ -1,17 +1,19 @@
 import { groupDeals } from './group.js?v=__V__';
+import { byName, searcher, tier, words, wordsOf } from './search.js?v=__V__';
 import { TOPICS, gameTopic, pathOf } from './topics.js?v=__V__';
 import { validAds, withAds } from './ads.js?v=__V__';
 import { COUNTRIES, countryName, countryOf, loadPlace, localize, placeOf, worth } from './local.js?v=__V__';
 import { compare, el, link, ltr, money, priceTag, rateLine, usNote } from './card.js?v=__V__';
 import { NAMES, TEXT, detect, dateLocale, formatMoney, formatPercent } from './i18n.js?v=__V__';
 const $ = (id) => document.getElementById(id), PAGE = 36, HOUR = 36e5, root = document.documentElement;
-let ads = [], deals = [], games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, failed = false;
+let ads = [], deals = [], games = [], shown = PAGE, chip = 'all', genre = '', stamp = null, failed = false, online = { key: '', state: 'short', deals: [] };
 
 // Private browsing can refuse storage; the choice then lasts for this visit only.
 const saved = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-const asked = new URLSearchParams(location.search).get('lang'); // set by the links on the topic pages
+const params = new URLSearchParams(location.search), asked = params.get('lang'); // set by the links on the topic pages
+$('q').value = params.get('q')?.slice(0, 80) ?? '';
 let lang = [asked, saved('lang')].find((l) => Object.hasOwn(NAMES, l ?? '')) ?? detect(zone, navigator.languages), t = TEXT[lang];
 
 let country = COUNTRIES.includes(saved('country')) ? saved('country') : countryOf(zone);
@@ -40,10 +42,10 @@ function ends(d) {
 const price = (d) => priceTag(lang, d, place);
 const rating = (d) => d.rating && d.reviews >= 50 ? t.positive(d.rating) : null;
 
-function card(d) {
-  const main = link('', d, picture(d.image), el('h3', '', d.title), el('span', 'row', price(d), el('span', 'at', d.store)), rating(d) && el('span', 'note', rating(d)), ends(d), usNote(lang, t, d));
-  const c = el('article', 'card', ltr(el('span', 'tag', percent(d.discount))), main);
-  const others = compare(lang, t, d); if (others) c.append(others);
+function card(d, first) {
+  const main = link('', d, picture(d.image), el('h3', '', d.title), el('span', 'row', price(d), el('span', 'at', d.store)), rating(d) && el('span', 'note', rating(d)), ends(d), usNote(lang, t, d), first ? el('span', 'reset', t.go) : null);
+  const c = el('article', first ? 'card game' : 'card', d.discount ? ltr(el('span', 'tag', percent(d.discount))) : null, main);
+  const others = compare(lang, t, d); if (others) { others.open = Boolean(first); c.append(others); }
   if (d.page) { const by = el('a', 'by', t.byCountry); by.href = pathOf(gameTopic(d.page), lang); c.append(by); }
   return c;
 }
@@ -78,24 +80,54 @@ function renderTop() {
   $('gratuits').hidden = !free.length;
   $('free').replaceChildren(...free.sort((a, b) => (Date.parse(a.endsAt) || Infinity) - (Date.parse(b.endsAt) || Infinity) || b.oldPrice - a.oldPrice).map(gift));
 }
+// Our own deals and what the stores answered, as one list: our deals win, they carry the end date and the genre.
+function results(wanted) {
+  const same = (d) => words(d.title).join(''), id = (d) => `${d.store}|${same(d)}`, answered = online.key === wanted.join(' ') ? online.deals : [], names = new Set(answered.map(same));
+  const ours = deals.filter((d) => tier(d.title, wanted) >= 0 || names.has(same(d))), seen = new Set(ours.map(id));
+  const near = { ...place, steam: place.steam && { ...place.steam, p: { ...place.steam.g, ...place.steam.p } } };
+  const list = localize([...ours, ...answered.filter((d) => !seen.has(id(d)))], near).map((d) => d.local && d.source === 'search' ? { ...d, discount: Math.floor((1 - d.price / d.oldPrice) * 100 + 1e-9) } : d);
+  return groupDeals(list).filter((d) => !d.endsAt || Date.parse(d.endsAt) > Date.now());
+}
+// While searching, the filters are folded away and do not count: the closest game comes first, with every store open.
+function renderSearch(wanted) {
+  const list = results(wanted).sort(byName(wanted)), busy = online.state === 'busy', broken = online.state === 'failed', again = el('button', 'reset', t.retry);
+  $('count').textContent = busy ? t.searching : broken ? t.searchFailed : t.games(list.length); $('count').classList.toggle('busy', busy);
+  $('hint').hidden = place.region === 'us' || !list.some((d) => d.offers.some((o) => o.store === 'Steam' && o.abroad && o.price));
+  again.type = 'button'; again.onclick = () => search(true);
+  $('grid').replaceChildren(...list.slice(0, shown).map((d, i) => card(d, !i)), ...(broken ? [el('div', 'empty', again)] : !list.length && !busy && online.state !== 'short' ? [el('div', 'empty', el('p', '', t.notFound))] : []));
+  $('more').hidden = list.length <= shown;
+}
 function renderGrid() {
-  const q = $('q').value.trim().toLowerCase(), store = $('store').value;
-  const found = live().filter((d) => (q ? d.title.toLowerCase().includes(q) : d.price > 0) && CHIPS[chip][1](d) && (!store || d.offers.some((o) => o.store === store)));
+  const wanted = wordsOf($('q').value), searching = wanted.length > 0;
+  root.classList.toggle('searching', searching); $('deals-title').textContent = searching ? t.results : t.dealsTitle;
+  if (searching) return renderSearch(wanted);
+  $('hint').hidden = true; $('count').classList.remove('busy');
+  const store = $('store').value, found = live().filter((d) => d.price > 0 && CHIPS[chip][1](d) && (!store || d.offers.some((o) => o.store === store)));
   const list = found.filter((d) => !genre || d.genres.includes(genre)).sort(SORTS[$('sort').value]);
   for (const b of $('genres').children) { // counts follow the other filters; an empty genre is hidden unless selected
     const g = b.dataset.g, n = g ? found.filter((d) => d.genres.includes(g)).length : found.length;
     b.lastChild.textContent = n; b.hidden = Boolean(g) && !n && g !== genre; b.setAttribute('aria-pressed', g === genre);
   }
-  $('grid').replaceChildren(...withAds(list.slice(0, shown).map(card), q ? [] : ads.map(adCard))); // no ads while searching
+  $('grid').replaceChildren(...withAds(list.slice(0, shown).map((d) => card(d)), ads.map(adCard)));
   $('count').textContent = t.games(list.length);
   $('more').hidden = list.length <= shown;
   for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.k === chip);
   if (!list.length) {
     const reset = el('button', 'reset', t.reset); reset.type = 'button';
-    reset.onclick = () => { $('q').value = $('store').value = ''; chip = 'all'; genre = ''; renderGrid(); };
+    reset.onclick = () => { $('store').value = ''; chip = 'all'; genre = ''; renderGrid(); };
     $('grid').append(el('div', 'empty', el('p', '', t.empty), reset));
   }
 }
+const lookUp = searcher((r) => { online = r; if (stamp || failed) renderGrid(); }, async () => { try { return await (await fetch('data/games.json')).json(); } catch { return {}; } });
+function search(now) {
+  const wanted = wordsOf($('q').value), q = wanted.length > 0, was = root.classList.contains('searching'), url = new URL(location.href); shown = PAGE;
+  // The words stay in the address: the back button closes the search, or finds the results again.
+  if (q) url.searchParams.set('q', $('q').value.trim()); else url.searchParams.delete('q');
+  if (url.href !== location.href) history[q && !was ? 'pushState' : 'replaceState'](null, '', url);
+  if (q !== was) { root.classList.toggle('searching', q); scrollTo({ top: 0, behavior: 'instant' }); } // the page above the results folds or comes back
+  lookUp(wanted, now === true);
+}
+addEventListener('popstate', () => { $('q').value = new URLSearchParams(location.search).get('q') ?? ''; search(true); });
 // Runs when the deals or the country change; an answer for a country no longer selected is dropped.
 async function showPrices() {
   const asked = country, next = await loadPlace(asked);
@@ -134,7 +166,7 @@ function setLang(next) {
     b.onclick = () => { genre = genre === g ? '' : g; shown = PAGE; renderGrid(); }; return b;
   }));
   showTheme();
-  if (stamp) { renderTop(); renderGrid(); } else { $('headline').textContent = t.headline(0); $('status').textContent = failed ? t.failed : t.loading; }
+  if (stamp) { renderTop(); renderGrid(); } else { $('headline').textContent = t.headline(0); $('deals-title').textContent = t.dealsTitle; $('status').textContent = failed ? t.failed : t.loading; }
 }
 const system = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
@@ -147,8 +179,9 @@ system.addEventListener('change', showTheme);
 for (const [code, name] of Object.entries(NAMES)) $('lang').add(new Option(name, code));
 $('lang').addEventListener('change', () => { save('lang', $('lang').value); setLang($('lang').value); });
 $('country').addEventListener('change', () => { country = $('country').value; save('country', country); if (stamp) showPrices(); });
-for (const id of ['q', 'store', 'sort']) $(id).addEventListener('input', () => { shown = PAGE; renderGrid(); });
-$('filters').addEventListener('submit', (e) => e.preventDefault());
+for (const id of ['store', 'sort']) $(id).addEventListener('input', () => { shown = PAGE; renderGrid(); });
+$('q').addEventListener('input', search);
+$('find').addEventListener('submit', (e) => { e.preventDefault(); $('q').blur(); search(true); }); // hides the phone's keyboard
 $('more').onclick = () => { shown += PAGE; renderGrid(); };
 setLang(lang); root.classList.remove('wait');
 // GitHub lets browsers keep a page for ten minutes. When a newer version is out, reload once to get it.
@@ -163,4 +196,5 @@ async function loadAds() {
   try { ads = validAds(await (await fetch('ads.json', { cache: 'no-cache' })).json()); } catch { ads = []; }
   if (ads.length && stamp) renderGrid();
 }
+if ($('q').value) search(true);
 load(); loadAds(); checkVersion(); setInterval(load, 10 * 60 * 1000);

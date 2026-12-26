@@ -10,6 +10,7 @@ function show() { root.toggleAttribute('data-dark', isDark()); $('theme').setAtt
 $('theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; save('theme', root.dataset.theme); show(); };
 system.addEventListener('change', show);
 $('lang').addEventListener('change', (e) => { save('lang', e.target.selectedOptions[0].dataset.lang); location.href = e.target.value; });
+document.querySelector('.find').addEventListener('submit', (e) => { e.preventDefault(); const q = e.target.firstElementChild.nextElementSibling.value.trim(); if (q) location.href = `/?lang=${root.lang}&q=${encodeURIComponent(q)}`; });
 function repair(img) { const alt = img.dataset.alt; if (alt) { delete img.dataset.alt; img.src = alt; } else img.remove(); }
 for (const img of document.querySelectorAll('.pic img')) {
   img.addEventListener('error', () => repair(img));

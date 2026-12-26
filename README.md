@@ -57,6 +57,16 @@ Adresses : `/fr/jeu/elden-ring/`, `/en/game/elden-ring/`, etc. Le code est dans 
 
 Pour ajouter un jeu : chercher son numéro CheapShark avec `https://www.cheapshark.com/api/1.0/games?steamAppID=NUMÉRO_STEAM`, puis ajouter une ligne à la liste.
 
+## Recherche dans tous les magasins
+
+Le champ en haut du site trouve n'importe quel jeu PC, en promo ou non. Le navigateur du visiteur interroge directement CheapShark (`public/search.js`) : aucun serveur, et GitHub n'a rien à recalculer.
+Seule la page principale a le droit de le faire (`connect-src` dans `public/index.html`) ; le champ des autres pages y renvoie avec `/?q=...`.
+
+- Seuls les magasins de la liste `STORES` sont affichés. Pour en ajouter un, mettre son numéro CheapShark, et corriger le nombre de magasins dans les textes (`tagline`, `notFound`).
+- `SHORT` traduit les abréviations des joueurs (gta, rdr2, re4...). Le site essaie aussi 5 et V, puis moins de mots.
+- Le prix Steam du pays du visiteur est connu pour les promos et pour les jeux qui ont leur page. Pour les autres, c'est le prix américain converti, et le site le dit.
+- Si CheapShark ne répond pas en 15 secondes, les promos déjà connues restent affichées avec un bouton pour réessayer.
+
 ## Logo et couleurs
 
 Violet et vert citron ; toutes les couleurs (clair et sombre) sont en haut de `public/style.css`, plus `theme-color` dans `index.html`, `app.js` et `src/pages.mjs`.

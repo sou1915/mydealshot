@@ -2,7 +2,7 @@
 import { groupDeals } from '../public/group.js';
 import { NAMES, TEXT, dateLocale, formatMoney, formatPercent } from '../public/i18n.js';
 import { TOPICS, gameTopic, pathOf } from '../public/topics.js';
-import { esc, gameContent, gameLinks } from './game-page.mjs';
+import { esc, findBox, gameContent, gameLinks } from './game-page.mjs';
 import { GAME_WORDS } from './game-words.mjs';
 export const SITE = 'https://mydealshot.net';
 const LANGS = Object.keys(NAMES), MIN_GAMES = 4, MAX_CARDS = 60;
@@ -72,7 +72,7 @@ function selection(topic, lang, list, games, day, month) {
   const picture = topic && list.find((d) => /steamstatic|gamerpower/.test(d.image ?? ''))?.image, known = topic ? games.filter((g) => g.genres.includes(topic.key)) : games;
   return { heading, title: heading + w.month(month), text: facts(list, topic, lang, day), usd: topic?.key !== 'free' && list.length > 0, index: list.length >= MIN_GAMES, data: '',
     image: picture?.replace('capsule_231x87', 'header'), body: `<div id="grid">${list.slice(0, MAX_CARDS).map((d) => card(d, lang, day)).join('\n')}</div>
-    <a class="reset" href="/?lang=${lang}#promos">${esc(w.app)}</a>${known.length ? `\n    <h2 class="also">${esc(GAME_WORDS[lang].known)}</h2>\n    <nav class="topics">${gameLinks(known, lang)}</nav>` : ''}` };
+    <a class="reset" href="/?lang=${lang}#promos">${esc(w.app)}</a>\n    ${findBox(lang)}${known.length ? `\n    <h2 class="also">${esc(GAME_WORDS[lang].known)}</h2>\n    <nav class="topics">${gameLinks(known, lang)}</nav>` : ''}` };
 }
 function page(topic, lang, { heading, title, text, usd, index, image, body, data }, stamp, csp) {
   if (lang === 'fr') { const keep = (s) => s.replace(/ ([:;?!])/g, '\u00a0$1'); heading = keep(heading); text = text.map(keep); } // no line starts with a colon

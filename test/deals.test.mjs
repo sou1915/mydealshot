@@ -24,6 +24,7 @@ import { visitUrl, withoutSource } from '../public/visits.js';
 import { linkDeals, readShop, updateGames } from '../src/games.mjs';
 import { gameTopic, pathOf } from '../public/topics.js';
 import { world } from '../src/game-page.mjs';
+import { STORES, byName, findGames, parse as parseSearch, tier, wordsOf } from '../public/search.js';
 
 const now = Date.parse('2026-12-24T12:00:00Z');
 const deal = (o) => makeDeal({ source: 's', id: 1, title: 'A', store: 'X', category: 'Tech', price: 40, oldPrice: 100, url: 'https://x.test/a', ...o });
@@ -258,4 +259,29 @@ test('game list: every address is unique and safe', () => {
   const list = JSON.parse(readFileSync(new URL('../data/game-list.json', import.meta.url), 'utf8'));
   for (const k of ['id', 'cheapshark', 'slug']) assert.equal(new Set(list.map((g) => g[k])).size, list.length, k);
   for (const g of list) assert.match(g.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+});
+test('search: words as players type them', () => {
+  const w = (q) => wordsOf(q).join(' ');
+  assert.deepEqual(['GTA 5', 'gta5', 'rdr2', 're4', 're 4', 'reach', 're', 'ac', 'Baldur’s Gate 3', 'Pokémon', 'S.T.A.L.K.E.R. 2', '  '].map(w), ['grand theft auto 5', 'grand theft auto 5', 'red dead redemption 2', 'resident evil 4', 'resident evil 4', 'reach', 're', 'ac', 'baldurs gate 3', 'pokemon', 'stalker 2', '']);
+  const t = (title, q) => tier(title, wordsOf(q));
+  assert.deepEqual([t('Hades', 'hades'), t('Hades II', 'hades'), t('Tower of Shades', 'hades'), t('Marvel’s Spider-Man', 'spiderman'), t('ELDEN RING', 'elden ri'), t('A', '')], [0, 1, -1, 2, 1, -1]);
+  const games = ['The Witcher', 'Witchers', 'The Witcher 3: Wild Hunt'].map((title) => ({ title, reviews: 1, discount: 0 }));
+  assert.equal(games.sort(byName(wordsOf('the witcher wild hunt')))[0].title, 'The Witcher 3: Wild Hunt');
+});
+const row = (o) => ({ dealID: 'x', gameID: '1', storeID: '3', title: 'A', salePrice: '10.00', normalPrice: '20.00', thumb: 'https://x.test/a.jpg', steamAppID: '7', steamRatingPercent: '90', steamRatingCount: '100', ...o });
+test('search: known stores only, cheapest offer of each, games at full price kept', () => {
+  assert.equal(Object.keys(STORES).length, 13); // the texts say Steam, GOG, Epic and 10 others
+  const r = parseSearch([row(), row({ salePrice: '9.00' }), row({ storeID: '99', salePrice: '1.00' }), row({ storeID: '7', salePrice: '20.00', thumb: 'javascript:alert(1)' }), row({ storeID: '1', salePrice: '12.00' }), row({ storeID: '2', salePrice: '30.00' })], { 7: ['a', 1200] });
+  assert.deepEqual(r.map((d) => [d.store, d.price, d.discount, d.appId, d.page]), [['GreenManGaming', 9, 55, undefined, 'a'], ['GOG', 20, 0, undefined, 'a'], ['Steam', 12, 40, 7, 'a']]);
+  assert.equal(r[1].image, null); assert.equal(parseSearch([row({ storeID: '1' })], { 7: ['a', 1200] })[0].appId, undefined); // another US price: not surely the same game
+});
+test('search: tries Roman numbers, then fewer words, and stops at the first answer', async () => {
+  const asked = [], find = (q, answers) => { asked.length = 0; return findGames(wordsOf(q), { fetch: async (w) => { asked.push(w.join(' ')); return answers[w.join(' ')] ?? []; } }); };
+  assert.equal((await find('gta 5', { 'grand theft auto v': [row({ title: 'Grand Theft Auto V' })] })).length, 1); assert.deepEqual(asked, ['grand theft auto 5', 'grand theft auto v']);
+  assert.equal((await find('hades', { hades: [row({ title: 'Tower of Shades' })] })).length, 0); assert.deepEqual(asked, ['hades']);
+  assert.equal((await find('the witcher wild hunt', { 'the witcher': [row({ title: 'The Witcher 3: Wild Hunt' })] })).length, 1); assert.deepEqual(asked, ['the witcher wild hunt', 'the witcher wild', 'the witcher']);
+});
+test('search: only the main page may reach the stores', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /connect-src 'self' https:\/\/www\.cheapshark\.com;/);
 });

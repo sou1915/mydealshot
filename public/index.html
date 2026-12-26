@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://www.cheapshark.com; img-src 'self' https:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MyDealShot, jeux PC à -50 % et plus</title>
 <meta name="description" content="Les jeux PC à moitié prix ou moins, avec le meilleur prix trouvé pour chaque jeu, et les jeux gratuits du moment.">
@@ -29,7 +29,8 @@
   <div class="lead">
     <div>
       <h1 id="headline">Les jeux PC à moitié prix ou moins</h1>
-      <p data-t="tagline">Pour chaque jeu, le meilleur prix trouvé.</p>
+      <p data-t="tagline">Tapez le nom d’un jeu : on compare son prix chez Steam, GOG, Epic et 10 autres magasins.</p>
+      <form class="find" id="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Chercher n’importe quel jeu PC" aria-label="Chercher n’importe quel jeu PC" autocomplete="off" spellcheck="false"></form>
       <p id="status" role="status">Chargement des promos…</p>
       <img class="shooter" src="shooter.svg?v=__V__" alt="" width="866" height="340">
     </div>
@@ -42,11 +43,10 @@
     <div class="scroll" id="free" tabindex="0" role="group" aria-labelledby="free-title"></div>
   </section>
   <section class="band" id="promos">
-    <h2 data-t="dealsTitle">Toutes les promos</h2>
+    <h2 id="deals-title">Toutes les promos</h2>
     <label class="country"><span data-t="steamFor">Prix Steam pour</span><select id="country"></select></label>
     <p id="rate"></p>
-    <form id="filters" role="search">
-      <input id="q" type="search" placeholder="Chercher un jeu" aria-label="Chercher un jeu" autocomplete="off">
+    <form id="filters">
       <select id="store" aria-label="Magasin"><option value="" data-t="store">Magasins</option></select>
       <select id="sort" aria-label="Trier"><option value="known" data-t="known">Les plus connus</option><option value="discount" data-t="discount">Plus grosse remise</option><option value="price" data-t="price">Prix le plus bas</option><option value="rating" data-t="rating">Mieux notés</option></select>
       <div class="scroll chips genres" id="genres" role="group"></div>
@@ -54,6 +54,7 @@
     </form>
     <p id="count" aria-live="polite"></p>
     <div id="grid"></div>
+    <p class="hint" id="hint" data-t="steamHint" hidden></p>
     <button id="more" type="button" data-t="more" hidden>Voir plus de promos</button>
     <nav class="topics" id="topics"><!--TOPICS--></nav>
     <noscript>Activez JavaScript pour voir les promos.</noscript>
@@ -64,6 +65,7 @@
   <p data-t="note">Prix Steam de votre pays ; pour les autres magasins, prix américain converti au taux du jour. Relevés automatiquement plusieurs fois par jour. Vérifiez le prix final chez le magasin avant d’acheter.</p>
   <p><span data-t="sources">Données :</span> <a href="https://www.cheapshark.com">CheapShark</a>, <a href="https://www.gamerpower.com">GamerPower</a>, <a href="https://store.steampowered.com">Steam</a>, <a href="https://store.epicgames.com">Epic Games</a></p>
   <p data-t="independent">MyDealShot n’est affilié à aucun de ces sites.</p>
+  <p data-t="privacy"></p>
   <p id="visits" data-t="visits" hidden></p>
 </footer>
 <script type="module" src="app.js?v=__V__"></script>
