@@ -108,6 +108,12 @@
   ],
   "at": 1798139491692
  },
+ "battlefield 6": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798251081888
+ },
  "before your eyes": {
   "genres": [
    "adventure",
@@ -143,6 +149,12 @@
    "rpg"
   ],
   "at": 1798139498289
+ },
+ "call of duty modern warfare iii": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798251081888
  },
  "captain tsubasa rise of new champions ultimate edition": {
   "genres": [
@@ -248,6 +260,16 @@
    "sports"
   ],
   "at": 1798139491692
+ },
+ "eiyuden chronicle hundred heroes deluxe edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "indie",
+   "rpg",
+   "strategy"
+  ],
+  "at": 1798251081888
  },
  "eiyuden chronicle hundred heroes digital deluxe edition": {
   "genres": [
@@ -479,6 +501,15 @@
   ],
   "at": 1798139498289
  },
+ "need for speed heat": {
+  "genres": [
+   "action",
+   "adventure",
+   "racing",
+   "sports"
+  ],
+  "at": 1798251081888
+ },
  "need for speed heat deluxe edition": {
   "genres": [
    "action",
@@ -566,6 +597,14 @@
    "strategy"
   ],
   "at": 1798139498289
+ },
+ "peak": {
+  "genres": [
+   "action",
+   "adventure",
+   "indie"
+  ],
+  "at": 1798251081888
  },
  "picayune dreams": {
   "genres": [
@@ -708,11 +747,24 @@
   ],
   "at": 1798139498289
  },
+ "soul hackers 2 premium edition": {
+  "genres": [
+   "rpg"
+  ],
+  "at": 1798251081888
+ },
  "soulcalibur vi deluxe edition": {
   "genres": [
    "action"
   ],
   "at": 1798139491692
+ },
+ "star wars battlefront ii": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798251081888
  },
  "star wars outlaws deluxe edition": {
   "genres": [
@@ -929,5 +981,21 @@
  "x4 community of planets edition": {
   "genres": [],
   "at": 1798139522116
+ },
+ "yakuza kiwami": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798251081888
+ },
+ "yakuza kiwami 2": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798251081888
  }
 }
