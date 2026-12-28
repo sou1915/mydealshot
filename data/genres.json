@@ -48,6 +48,13 @@
   ],
   "at": 1798139491692
  },
+ "against the storm": {
+  "genres": [
+   "simulation",
+   "strategy"
+  ],
+  "at": 1798461549204
+ },
  "as long as youre here": {
   "genres": [
    "adventure",
@@ -352,6 +359,13 @@
   ],
   "at": 1798139491692
  },
+ "far cry 3": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798461549204
+ },
  "far cry 5 and far cry new dawn deluxe edition bundle": {
   "genres": [],
   "at": 1798458733499
@@ -362,6 +376,27 @@
    "adventure"
   ],
   "at": 1798458733499
+ },
+ "far cry 6 deluxe edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798461549204
+ },
+ "far cry 6 game of the year edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798461549204
+ },
+ "far cry 6 gold edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798461549204
  },
  "far cry new dawn ultimate edition": {
   "genres": [
@@ -462,6 +497,14 @@
  "il 2 sturmovik tank crew clash at prokhorovka": {
   "genres": [],
   "at": 1798139522116
+ },
+ "immortals fenyx rising": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798461549204
  },
  "immortals of aveum deluxe edition": {
   "genres": [
@@ -641,6 +684,14 @@
    "rpg"
   ],
   "at": 1798139491692
+ },
+ "old world": {
+  "genres": [
+   "rpg",
+   "simulation",
+   "strategy"
+  ],
+  "at": 1798461549204
  },
  "omega labyrinth life deluxe edition": {
   "genres": [
