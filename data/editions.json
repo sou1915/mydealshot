@@ -646,6 +646,7 @@
 "2228390": {"at":1798275160680,"sold":[[798804,"Fairy Fencer F: Refrain Chord"],[810153,"Fairy Fencer F: Refrain Chord - Deluxe Edition"]],"dlc":[]},
 "2231380": {"at":1798275160680,"sold":[[799885,"Tom Clancy's Ghost Recon® Breakpoint"],[799900,"Tom Clancy's Ghost Recon® Breakpoint - Deluxe Edition"],[799903,"Tom Clancy's Ghost Recon® Breakpoint - Gold Edition"],[799906,"Tom Clancy's Ghost Recon® Breakpoint - Ultimate Edition"]],"dlc":[[2231410,"Tom Clancy’s Ghost Recon® Breakpoint Year 1 Pass"]]},
 "2231450": {"at":1798275160680,"sold":[[799915,"Pizza Tower"]],"dlc":[[2250640,"Pizza Tower Soundtrack"]]},
+"2239550": {"at":1798458722672,"sold":[[802978,"Watch Dogs: Legion"],[802987,"Watch Dogs: Legion Deluxe Edition"],[802984,"Watch Dogs: Legion Gold Edition"],[802993,"Watch Dogs: Legion Ultimate Edition"]],"dlc":[[2239575,"Watch Dogs : Legion - Season Pass"],[2239577,"Watch Dogs Legion : Bloodline"]]},
 "2239670": {"at":1798275160680,"sold":[[803041,"Glory to the Heroes"]],"dlc":[[5406580,"Glory to the Heroes - Field Edition Upgrade"],[5406590,"Glory to the Heroes - Supporter Edition Upgrade"],[5408470,"Glory to the Heroes Soundtrack"]]},
 "2239710": {"at":1798275160680,"sold":[[803059,"Into the Dead: Our Darkest Days"]],"dlc":[]},
 "2240620": {"at":1798275160680,"sold":[[803375,"UNBEATABLE"]],"dlc":[[4796640,"UNBEATABLE - The Jamie Paige Content Companion"],[3951650,"UNBEATABLE - Breakout Edition Upgrade"]]},
@@ -1035,7 +1036,9 @@
 "atomic heart ultimate": 1798424343042,
 "atomic heart premium": 1798424343042,
 "unite special": 1798432779569,
-"for honor year 8 ultimate": 1798455909246
+"for honor year 8 ultimate": 1798455909246,
+"far cry new dawn ultimate": 1798458722672,
+"watch dogs 2 gold": 1798458722672
 },
 "prices": {
 "half life": [[70,199,999]],
@@ -7683,6 +7686,12 @@
 "ghost recon breakpoint year 1 pass": [[2231410,999,3999]],
 "pizza tower": [[2231450,999,1999]],
 "pizza tower soundtrack": [[2250640,499,999]],
+"watch dogs legion": [[2239550,899,5999]],
+"watch dogs legion deluxe": [["sub/802987",1049,6999]],
+"watch dogs legion gold": [["sub/802984",1999,9999]],
+"watch dogs legion ultimate": [["sub/802993",2399,11999]],
+"watch dogs legion season pass": [[2239575,1199,3999]],
+"watch dogs legion bloodline": [[2239577,449,1499]],
 "glory to heroes": [[2239670,2099,2999]],
 "glory to heroes field upgrade": [[5406580,1000,1000]],
 "glory to heroes supporter upgrade": [[5406590,3000,3000]],
