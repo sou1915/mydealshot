@@ -26,6 +26,13 @@
   ],
   "at": 1798139498289
  },
+ "a plague tale innocence": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798424354482
+ },
  "a space for the unbound": {
   "genres": [
    "adventure",
@@ -76,6 +83,22 @@
   ],
   "at": 1798139491692
  },
+ "atomic heart premium edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798424354482
+ },
+ "atomic heart ultimate edition": {
+  "genres": [
+   "action",
+   "adventure",
+   "rpg"
+  ],
+  "at": 1798424354482
+ },
  "back 4 blood deluxe": {
   "genres": [
    "action"
@@ -113,6 +136,12 @@
    "action"
   ],
   "at": 1798251081888
+ },
+ "battlefleet gothic armada": {
+  "genres": [
+   "strategy"
+  ],
+  "at": 1798424354482
  },
  "before your eyes": {
   "genres": [
