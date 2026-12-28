@@ -269,6 +269,10 @@
   ],
   "at": 1798139491692
  },
+ "egosoft collection": {
+  "genres": [],
+  "at": 1798420463328
+ },
  "eiyuden chronicle hundred heroes deluxe edition": {
   "genres": [
    "action",
@@ -288,6 +292,15 @@
    "strategy"
   ],
   "at": 1798139498289
+ },
+ "eldest souls": {
+  "genres": [
+   "action",
+   "adventure",
+   "indie",
+   "rpg"
+  ],
+  "at": 1798420463328
  },
  "epic battle fantasy 5": {
   "genres": [
@@ -734,6 +747,13 @@
    "adventure"
   ],
   "at": 1798255164723
+ },
+ "roki": {
+  "genres": [
+   "adventure",
+   "indie"
+  ],
+  "at": 1798420463328
  },
  "sam and max beyond time and space": {
   "genres": [
