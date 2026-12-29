@@ -296,6 +296,7 @@
 "883710": {"at":1798275160680,"sold":[[280800,"RESIDENT EVIL 2 / BIOHAZARD RE:2 Standard Edition"],[281610,"RESIDENT EVIL 2 / BIOHAZARD RE:2 Deluxe Edition"],[597332,"RACCOON CITY EDITION"],[1142889,"Resident Evil Remake Trilogy"]],"dlc":[[920560,"Resident Evil 2 - Leon Costume: Arklay Sheriff"],[920561,"Resident Evil 2 - Leon Costume: Noir"],[920562,"Resident Evil 2 - Claire Costume: Military"],[920563,"Resident Evil 2 - Claire Costume: Noir"],[920564,"Resident Evil 2 - Claire Costume: Elza Walker"],[920570,"Resident Evil 2 - Deluxe Weapon: Samurai Edge - Chris Model"],[920569,"Resident Evil 2 - Deluxe Weapon: Samurai Edge - Jill Model"],[920568,"Resident Evil 2 - Deluxe Weapon: Samurai Edge - Albert Model"],[920567,"Resident Evil 2 - Original Ver. Soundtrack Swap"],[920571,"Resident Evil 2 - All In-game Rewards Unlocked"],[1335170,"Resident Evil 2 Original Soundtrack"]]},
 "892970": {"at":1798275160680,"sold":[[285032,"Valheim"]],"dlc":[[1620250,"Valheim Soundtrack"]]},
 "895870": {"at":1798275160680,"sold":[[286240,"Project Wingman"]],"dlc":[[1476780,"Project Wingman Soundtrack"],[2536180,"Project Wingman: Frontline-59 Campaign"]]},
+"897450": {"at":1798566170427,"sold":[[286966,"The Survivalists"],[1535500,"The Survivalists - Deluxe Edition"],[1506626,"The Survivalists - Complete Edition"]],"dlc":[[4094590,"The Survivalists - Frostbite Fortress"],[1256750,"The Survivalists - Monkey Business Pack"],[1378760,"The Survivalists - Digital Artbook"],[1377870,"The Survivalists Soundtrack"]]},
 "916440": {"at":1798275160680,"sold":[[799852,"Anno 1800"],[935343,"Anno 1800 - Year 5 Gold Edition"],[935346,"Anno 1800 - Definitive Annoversary"]],"dlc":[[1933240,"Anno 1800™ - Season 4 Pass"],[1530880,"Anno 1800™ - Season 3 Pass"],[1247710,"Anno 1800™ - Season 2 Pass"],[1066850,"Anno 1800™ - Season 1 Pass"],[3256930,"Anno 1800 - End of an Era Pack"],[3113620,"Anno 1800 - Pirate Cove Pack"],[2830580,"Anno 1800 - Steampunk Pack"],[2622040,"Anno 1800 - Eldritch Pack"],[2504950,"Anno 1800™ National Park Pack"],[2400950,"Anno 1800™ Fiesta Pack"],[1933242,"Anno 1800 Cosmetic Pack Bundle #1"],[2622020,"Anno 1800 Cosmetic Pack Bundle #2"],[2277980,"Anno 1800™ Dragon Garden Pack"],[2222650,"Anno 1800 - Old Town Pack"],[2055760,"Anno 1800 - Industrial Zone Pack"],[1803742,"Anno 1800 - Vibrant Cities Pack"],[1704690,"Anno 1800 - Pedestrian Zone Pack"],[1626972,"Anno 1800 - Vehicle Liveries"],[1465650,"Anno 1800 - City Lights Pack"],[1383240,"Anno 1800 - Amusements Pack"],[1210040,"Anno 1800 – Holiday pack"],[1881100,"Anno 1800 - Seasonal Decorations Pack"],[1125790,"Anno 1800 - Sunken Treasure"],[1125792,"Anno 1800 - Botanica"],[1125794,"Anno 1800 - The Passage"],[1247680,"Anno 1800 - Seat of Power"],[1314950,"Anno 1800 - Bright Harvest"],[1442810,"Anno 1800 - Land of Lions"],[1530882,"Anno 1800 - Docklands"],[1626970,"Anno 1800 - Tourist Season"],[1704680,"Anno 1800 - The High Life"],[1933244,"Anno 1800 - Seeds of Change"],[2074410,"Anno 1800 - Empire of the Skies"],[2222640,"Anno 1800 – New World Rising"],[1066852,"Anno 1800 - Deluxe Pack"]]},
 "920210": {"at":1798275160680,"sold":[[296489,"LEGO® Star Wars™: The Skywalker Saga"],[699932,"LEGO® Star Wars™:The Skywalker Saga Deluxe Edition"],[785847,"LEGO® Star Wars™: The Skywalker Saga Galactic Edition"]],"dlc":[[2194991,"LEGO® Star Wars™: The Skywalker Saga Character Collection 1 & 2"],[1353941,"LEGO® Star Wars™: The Skywalker Saga Classic Character Pack"],[1353942,"LEGO® Star Wars™: The Mandalorian Season 1 Pack"],[1353943,"LEGO® Star Wars™: The Mandalorian Season 2 Character Pack"],[1353944,"LEGO® Star Wars™: Rogue One: A Star Wars Story Character Pack"],[1353945,"LEGO® Star Wars™: Solo: A Star Wars Story Character Pack"],[1353946,"LEGO® Star Wars™: The Skywalker Saga Trooper Pack"],[1414630,"LEGO® Star Wars™: The Bad Batch Character Pack"],[1941590,"LEGO® Star Wars™: The Skywalker Saga Character Collection 1"],[2150630,"LEGO® Star Wars™: The Skywalker Saga Summer Vacation Pack"],[2150631,"LEGO® Star Wars™: The Skywalker Saga Rebels Pack"],[2150632,"LEGO® Star Wars™: The Skywalker Saga Book of Boba Fett Pack"],[2150633,"LEGO® Star Wars™: The Skywalker Saga Obi-Wan Kenobi Pack"],[2150634,"LEGO® Star Wars™: The Skywalker Saga The Clone Wars Pack"],[2150635,"LEGO® Star Wars™: The Skywalker Saga Andor Pack"],[2194990,"LEGO® Star Wars™: The Skywalker Saga Character Collection 2"]]},
 "921570": {"at":1798275160680,"sold":[[366869,"OCTOPATH TRAVELER"]],"dlc":[]},
@@ -1040,7 +1041,8 @@
 "unite special": 1798432779569,
 "for honor year 8 ultimate": 1798455909246,
 "far cry new dawn ultimate": 1798458722672,
-"watch dogs 2 gold": 1798458722672
+"watch dogs 2 gold": 1798458722672,
+"secret doctrine": 1798566170427
 },
 "prices": {
 "half life": [[70,199,999]],
@@ -5229,6 +5231,13 @@
 "project wingman": [[895870,1249,2499]],
 "project wingman soundtrack": [[1476780,599,1199]],
 "project wingman frontline 59 campaign": [[2536180,399,499]],
+"the survivalists": [[897450,249,2499]],
+"the survivalists deluxe": [["sub/1535500",269,2699]],
+"the survivalists complete": [["sub/1506626",599,2999]],
+"survivalists frostbite fortress": [[4094590,319,399]],
+"survivalists monkey business pack": [[1256750,149,299]],
+"the survivalists artbook": [[1378760,149,299]],
+"the survivalists soundtrack": [[1377870,199,399]],
 "anno 1800": [[916440,1499,5999]],
 "anno 1800 year 5 gold": [["sub/935343",4999,9999]],
 "anno 1800 definitive annoversary": [["sub/935346",6499,12999]],
