@@ -230,6 +230,13 @@
   ],
   "at": 1798139491692
  },
+ "crayon physics deluxe": {
+  "genres": [
+   "casual",
+   "indie"
+  ],
+  "at": 1798606938646
+ },
  "crime scene cleaner": {
   "genres": [
    "action",
@@ -426,6 +433,15 @@
   ],
   "at": 1798455916994
  },
+ "fury unleashed": {
+  "genres": [
+   "action",
+   "adventure",
+   "indie",
+   "rpg"
+  ],
+  "at": 1798606938646
+ },
  "ghost of tsushima directors cut": {
   "genres": [
    "action",
@@ -456,6 +472,14 @@
    "rpg"
   ],
   "at": 1798139491692
+ },
+ "grip combat racing": {
+  "genres": [
+   "action",
+   "indie",
+   "racing"
+  ],
+  "at": 1798606938646
  },
  "guilty gear xrd sign": {
   "genres": [
@@ -582,6 +606,14 @@
    "indie"
   ],
   "at": 1798139498289
+ },
+ "lumote the mastermote chronicles": {
+  "genres": [
+   "adventure",
+   "casual",
+   "indie"
+  ],
+  "at": 1798606938646
  },
  "mad father": {
   "genres": [
@@ -985,6 +1017,14 @@
    "adventure"
   ],
   "at": 1798139498289
+ },
+ "starpoint gemini 2": {
+  "genres": [
+   "action",
+   "rpg",
+   "simulation"
+  ],
+  "at": 1798606938646
  },
  "stellaris": {
   "genres": [
