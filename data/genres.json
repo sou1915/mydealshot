@@ -200,6 +200,15 @@
   ],
   "at": 1798251081888
  },
+ "captain tsubasa rise of new champions": {
+  "genres": [
+   "action",
+   "casual",
+   "rpg",
+   "sports"
+  ],
+  "at": 1798771254037
+ },
  "captain tsubasa rise of new champions ultimate edition": {
   "genres": [
    "action",
@@ -277,6 +286,12 @@
    "rpg"
   ],
   "at": 1798139491692
+ },
+ "digimon survive": {
+  "genres": [
+   "rpg"
+  ],
+  "at": 1798771254037
  },
  "disco elysium the final cut": {
   "genres": [
@@ -448,6 +463,13 @@
    "adventure"
   ],
   "at": 1798342323743
+ },
+ "god eater 2 rage burst": {
+  "genres": [
+   "action",
+   "rpg"
+  ],
+  "at": 1798771254037
  },
  "gotham knights deluxe": {
   "genres": [
@@ -945,6 +967,13 @@
   ],
   "at": 1798139491692
  },
+ "sd gundam battle alliance deluxe edition": {
+  "genres": [
+   "action",
+   "rpg"
+  ],
+  "at": 1798771254037
+ },
  "secret doctrine": {
   "genres": [],
   "at": 1798566179040
@@ -1088,6 +1117,12 @@
    "indie"
   ],
   "at": 1798417654243
+ },
+ "tales of zestiria": {
+  "genres": [
+   "rpg"
+  ],
+  "at": 1798771254037
  },
  "tekken 7 definitive edition": {
   "genres": [
