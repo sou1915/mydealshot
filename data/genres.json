@@ -194,6 +194,12 @@
   ],
   "at": 1798139498289
  },
+ "call of duty black ops 6": {
+  "genres": [
+   "action"
+  ],
+  "at": 1798856324656
+ },
  "call of duty modern warfare iii": {
   "genres": [
    "action"
@@ -665,6 +671,13 @@
    "indie"
   ],
   "at": 1798142958491
+ },
+ "mafia ii definitive edition": {
+  "genres": [
+   "action",
+   "adventure"
+  ],
+  "at": 1798856324656
  },
  "mahouteq": {
   "genres": [
@@ -1277,6 +1290,12 @@
    "strategy"
   ],
   "at": 1798139491692
+ },
+ "train simulator classic": {
+  "genres": [
+   "simulation"
+  ],
+  "at": 1798856324656
  },
  "trombone champ": {
   "genres": [
